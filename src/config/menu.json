@@ -26,6 +26,11 @@
           "url": "/404"
         }
       ]
+    },
+    {
+      "name": "Game",
+      "url": "/darkforest",
+      "newTab": true
     }
   ],
   "footer": []
