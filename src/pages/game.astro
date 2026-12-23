@@ -1,0 +1,335 @@
+---
+import Base from "@/layouts/Base.astro";
+import cover from "../assets/game/guideng.webp";
+
+const games = [
+  {
+    id: "guideng",
+    name: "三国破阵 · 归灯传",
+    genre: "横版动作",
+    controls: "键盘 / 触屏",
+    description: "化身三国名将，寻回十八片碎玉，送小雨回家。",
+  },
+  {
+    id: "darkforest",
+    name: "幽暗密林",
+    genre: "像素射击",
+    controls: "键盘",
+    description: "带小狐狸躲开史莱姆，站稳脚步再开火。",
+  },
+];
+---
+
+<Base
+  title="我的游戏 | 乌日其浪的法师塔"
+  description="我制作的两款网页游戏，《三国破阵 · 归灯传》和《幽暗密林》。"
+  canonical="https://wuriqilang.com/game/"
+>
+  <section class="games" lang="zh-CN" aria-labelledby="games-heading">
+    <h1 id="games-heading">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 28 20"
+        fill="currentColor"
+        shape-rendering="crispEdges"
+      >
+        <path
+          d="M6 2h16v2h3v3h1v4h1v6h-2v2h-4v-2h-2v-2H9v2H7v2H3v-2H1v-6h1V7h1V4h3z"
+        ></path>
+        <path
+          fill="#a9afc4"
+          d="M6 4h16v2h2v5h1v5h-3v-2h-2v-2H8v2H6v2H3v-5h1V6h2z"></path>
+        <path fill="#e8ebf4" d="M6 4h16v2h2v4h-2v1H6v-1H4V6h2z"></path>
+        <path fill="#242331" d="M7 5h2v2h2v2H9v2H7V9H5V7h2zM13 9h3v1h-3z"
+        ></path>
+        <path fill="#ed554c" d="M20 5h3v3h-3z"></path>
+        <path fill="#4675dc" d="M17 8h3v3h-3z"></path>
+      </svg>
+      我的游戏
+    </h1>
+    <div class="shelf">
+      {
+        games.map(({ id, name, genre, controls, description }) => (
+          <a
+            class="game"
+            href={`/${id}/`}
+            data-astro-reload
+            data-astro-prefetch="false"
+            aria-labelledby={`title-${id} play-${id}`}
+          >
+            <div class:list={["cover", id]} aria-hidden="true">
+              {id === "guideng" ? (
+                <img
+                  src={cover.src}
+                  width={cover.width}
+                  height={cover.height}
+                  alt=""
+                  decoding="async"
+                  loading="eager"
+                />
+              ) : (
+                <>
+                  <span class="fox" />
+                  <span class="shot" />
+                  <span class="slime" />
+                  <span class="slime near" />
+                </>
+              )}
+            </div>
+            <div class="details">
+              <h2 id={`title-${id}`}>{name}</h2>
+              <p>{description}</p>
+              <div class="actions">
+                <span class="info">
+                  {genre} <span aria-hidden="true">·</span> {controls}
+                </span>
+                <span class="play" id={`play-${id}`}>
+                  <svg
+                    aria-hidden="true"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                  >
+                    <path d="M3 2.7C3 1.6 4.14.97 5 1.5l9 5.3c.9.54.9 1.86 0 2.4l-9 5.3c-.86.53-2-.1-2-1.2z" />
+                  </svg>
+                  开始游戏
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .games {
+    margin: 0 auto;
+    width: min(1080px, 100% - 4rem);
+    min-height: calc(100svh - 148px);
+    padding: clamp(2rem, 6vh, 5rem) 0 5rem;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin-bottom: 0.85em;
+  }
+
+  h1 svg {
+    width: 1.3em;
+  }
+  .shelf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+
+  .game {
+    @apply border border-border bg-body dark:border-darkmode-border dark:bg-darkmode-theme-light;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px #14172c0a;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .game:focus-visible {
+    outline: 3px solid #5486ef;
+    outline-offset: 5px;
+  }
+  .cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .guideng img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 21%;
+    transition: transform 0.6s;
+  }
+
+  .details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+  }
+  p {
+    margin: 0.6rem 0 1.5rem;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .info {
+    @apply text-sm text-light dark:text-darkmode-light;
+  }
+  .info span {
+    margin: 0 0.25em;
+  }
+  .play {
+    @apply bg-primary text-white dark:bg-white dark:text-dark;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* Original pixel sprites. Keep the atlas frames at their native proportions. */
+  .darkforest {
+    background: #10282d url("../assets/game/ForestBackground.png") center 81% /
+      cover;
+    image-rendering: pixelated;
+  }
+
+  .darkforest span {
+    position: absolute;
+    background-repeat: no-repeat;
+  }
+  .fox {
+    width: 26%;
+    aspect-ratio: 33 / 32;
+    left: 12%;
+    bottom: 20%;
+    background-image: url("../assets/game/Foxy.png");
+    background-size: 600% 1200%;
+  }
+  .slime {
+    width: 27%;
+    aspect-ratio: 41 / 38;
+    left: 53%;
+    bottom: 24%;
+    background-image: url("../assets/game/Slimer.png");
+    background-size: 800% 100%;
+  }
+  .near {
+    left: 69%;
+    bottom: 8%;
+    width: 32%;
+    background-position-x: 42.857%;
+  }
+  .shot {
+    width: 5%;
+    aspect-ratio: 2;
+    left: 43%;
+    bottom: 35%;
+    background: url("../assets/game/Bullet.png") center / contain;
+    filter: drop-shadow(0 0 5px #ff794d);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .game:is(:hover, :focus-visible) {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px #14172c1a;
+    }
+    .game:is(:hover, :focus-visible) img {
+      transform: scale(1.045);
+    }
+    .game:is(:hover, :focus-visible) .fox {
+      animation: idle 0.52s steps(4) infinite;
+    }
+    .game:is(:hover, :focus-visible) .slime {
+      animation: bounce 0.75s steps(8) infinite;
+    }
+    .game:is(:hover, :focus-visible) .near {
+      animation-delay: -0.32s;
+    }
+    .game:is(:hover, :focus-visible) .shot {
+      animation: fire 0.9s linear infinite;
+    }
+  }
+  @keyframes idle {
+    from {
+      background-position-x: 0;
+    }
+    to {
+      background-position-x: 80%;
+    }
+  }
+  @keyframes bounce {
+    from {
+      background-position-x: 0;
+    }
+    to {
+      background-position-x: 114.2857%;
+    }
+  }
+  @keyframes fire {
+    0% {
+      left: 32%;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    78% {
+      left: 59%;
+      opacity: 1;
+    }
+    80%,
+    100% {
+      left: 59%;
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :global(footer.h-10) {
+      height: auto;
+      padding-block: 0.75rem;
+    }
+    .games {
+      width: min(34rem, 100% - 2rem);
+      padding: 1.25rem 0 3rem;
+    }
+    .shelf {
+      grid-template-columns: 1fr;
+    }
+    .details {
+      padding: 1.1rem;
+    }
+    .info {
+      font-size: 0.8rem;
+    }
+    .play {
+      padding: 0.6rem 0.9rem;
+    }
+    p {
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+  }
+  @media (max-width: 359px) {
+    :global(.header .navbar) {
+      padding-inline: 1rem;
+    }
+    .play {
+      font-size: 0.825rem;
+      padding-inline: 0.7rem;
+    }
+    .info span {
+      margin: 0;
+    }
+  }
+</style>

@@ -29,8 +29,7 @@
     },
     {
       "name": "Game",
-      "url": "/darkforest",
-      "newTab": true
+      "url": "/game"
     }
   ],
   "footer": []
