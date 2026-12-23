@@ -21,6 +21,7 @@ export interface Props {
   image?: string;
   noindex?: boolean;
   canonical?: string;
+  immersive?: boolean;
 }
 
 // distructure frontmatters
@@ -145,11 +146,11 @@ const { title, meta_title, description, image, noindex, canonical } =
   </head>
   <body>
     <TwSizeIndicator />
-    <Header />
+    {!Astro.props.immersive && <Header />}
     <SearchModal client:load />
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    {!Astro.props.immersive && <Footer />}
   </body>
 </html>

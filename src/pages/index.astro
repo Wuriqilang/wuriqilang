@@ -2,414 +2,268 @@
 import Base from "@/layouts/Base.astro";
 import { getEntry } from "astro:content";
 import { getSinglePage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import { sortByDate } from "@/lib/utils/sortFunctions";
+import { rooms } from "@/tower/rooms";
+import "../tower/style.css";
 
-const { banner, features } = (await getEntry("homepage", "-index"))!.data;
-const notes = sortByDate(await getSinglePage("blog"));
-const topics = [
-  ["前端拾遗", "前端", "/categories/前端拾遗"],
-  ["Go", "Go", "/tags/go"],
-  ["Agent", "Agent", "/tags/agent"],
-];
+const { banner, biography } = (await getEntry("homepage", "-index"))!.data;
+const notes = await getSinglePage("blog");
+const picks = [
+  "claude-project-deal",
+  "agent-recall",
+  "web-scale",
+  "go-append",
+].map((id) => notes.find((p) => p.id === id)!);
 ---
 
-<Base image={banner.image} description={banner.content + features[0].content}>
-  <section id="tower" aria-label="法师塔">
-    <img class="land" src={banner.image} alt="" fetchpriority="high" />
-    <div class="sparks" aria-hidden="true">
-      {
-        Array.from({ length: 44 }, (_, i) => (
-          <i
-            style={`left:${(i * 37) % 100}%;top:${(i * 57 + 13) % 100}%;animation-delay:-${i * 0.61}s`}
-          />
-        ))
-      }
-    </div>
-    <div class="intro">
-      <small>✦　WURIQILANG’S MAGE TOWER</small>
-      <h1>{banner.title}</h1>
-      <p>{banner.content}</p>
-      <div class="actions">
-        <a href={banner.button.link}>{banner.button.label}　→</a>
+<Base
+  title={banner.title}
+  image={banner.image}
+  description={biography.lead + biography.paragraphs[1]}
+  immersive
+>
+  <mage-room class="arcana">
+    <section id="tower" aria-label="法师塔的书房">
+      <img src={banner.image} fetchpriority="high" class="chamber" alt="" />
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="poster" aria-hidden="true"></div>
+      <canvas id="workbench" aria-hidden="true"></canvas>
+      <header class="tower-header">
+        <a class="monogram" href="/" aria-label="乌日其浪的法师塔首页">
+          <svg
+            width="42"
+            height="50"
+            viewBox="0 0 48 56"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path
+              d="M24 2v8m-4-5h8M18 45l1-18-7 3 12-20 12 20-7-3 1 18M14 46h20M19 27l5-4 5 4M24 31v6M17 50l7 3 7-3"
+            ></path>
+            <path
+              d="M13 13a18 18 0 0 0 1 30m20 0a18 18 0 0 0 1-30M9 38c-12-5 26-21 33-17 8 4-15 15-28 16"
+            ></path>
+          </svg>
+          <span>WURIQILANG</span>
+        </a>
+        <nav aria-label="站点导航">
+          <a href="#about">关于我</a>
+          <a href="/blog">研究笔记</a>
+          <a href="/game">游戏室</a>
+          <button
+            type="button"
+            data-search-trigger
+            aria-label="搜索文章"
+            title="搜索文章"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              ><circle cx="10" cy="10" r="7.3"></circle><path d="m16 16 6 6"
+              ></path></svg
+            >
+          </button>
+        </nav>
+      </header>
+      <div class="invitation">
+        <h1>{banner.title}</h1>
+        <p>{banner.content}</p>
+      </div>
+      <div class="locations" role="group" aria-label="选择法器，探索项目">
+        {
+          rooms.map((room, i) => (
+            <button
+              type="button"
+              data-room={i}
+              aria-expanded="false"
+              aria-controls="project"
+              style={`--x:${22 + i * 28}%;--gem:${room.color}`}
+            >
+              <span class="rune">
+                <i />
+              </span>
+              <strong>{room.title}</strong>
+              <span class="pieces">{room.label}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="mobile-browse">
+        <button type="button" data-step="-1" aria-label="上一件法器">‹</button>
+        <button type="button" data-step="1" aria-label="下一件法器">›</button>
+      </div>
+      <p class="instructions">
+        <svg
+          width="36"
+          height="16"
+          viewBox="0 0 36 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.3"
+          aria-hidden="true"
+          ><path d="m6 4-4 4 4 4M2 8h10m12 0h10m-4-4 4 4-4 4"></path><circle
+            cx="18"
+            cy="8"
+            r="3"></circle></svg
+        >
+        <span>拖动环视，点击法器探索</span>
+      </p>
+      <div class="utilities">
         <button
+          id="light"
           type="button"
-          id="draw"
-          data-notes={JSON.stringify(
-            notes.map(({ id, data }) => [id, data.title]),
-          )}>✧　随机抽一篇</button
+          aria-label="点亮星空"
+          title="点亮星空"
+          aria-pressed="false"
         >
-      </div>
-      <div class="result" aria-live="polite"><a id="picked"></a></div>
-    </div>
-    <button id="light" type="button" aria-pressed="false">☽　点亮星空</button>
-  </section>
-  <div class="library">
-    <section id="about">
-      <div><small>01　/　THE MAGE</small><h2>塔主其人</h2></div>
-      <div>
-        <p>{features[0].content}</p>
-        <a href="/blog/xiangmu">我做过哪些项目？ →</a>
-      </div>
-    </section>
-    <section class="desk">
-      <div>
-        <small>02　/　NOTEBOOKS</small><h2>研究笔记</h2><a href="/blog"
-          >全部 {notes.length} 篇 →</a
+          <svg
+            width="21"
+            height="21"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+            ><path
+              d="M19.4 15.9A9.1 9.1 0 0 1 8.1 4.6 9.25 9.25 0 1 0 19.4 15.9Z"
+            ></path><path
+              d="m16 3 1.1 3.9L21 8l-3.9 1.1L16 13l-1.1-3.9L11 8l3.9-1.1Z"
+            ></path></svg
+          >
+        </button>
+        <button
+          id="motion"
+          type="button"
+          aria-label="暂停动态效果"
+          title="暂停动态效果"
+          aria-pressed="false"
         >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+            ><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"></path><path
+              class="play"
+              d="M6 4v16l14-8z"></path></svg
+          >
+        </button>
       </div>
-      <div>
-        {
-          topics.map(([tag, name, link]) => {
-            const post = notes.find(
-              ({ data }) =>
-                data.tags.includes(tag) || data.categories.includes(tag),
-            );
-            return (
-              post && (
-                <div class="entry">
-                  <a href={link}>{name}</a>
-                  <a href={`/blog/${post.id}`}>{post.data.title} ↗</a>
-                </div>
-              )
-            );
-          })
-        }
-      </div>
+      <a class="descend" href="#about">认识塔主 <span>↓</span></a>
+      <section aria-label="作品手记" id="project" hidden>
+        <div class="project-top">
+          <button type="button" class="back" aria-label="返回书房"
+            >←　返回书房</button
+          >
+          <div class="jump">
+            <button type="button" data-step="-1" aria-label="上个房间">‹</button
+            >
+            <span id="room-title"></span>
+            <button type="button" data-step="1" aria-label="下个房间">›</button>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="project-index" role="group" aria-label="切换作品"></div>
+          <div class="entry-copy" aria-live="polite">
+            <h2 id="work-name"></h2><p class="work-tag"></p>
+            <p class="work-story"></p>
+          </div>
+          <div class="tryout"><h3>交互示意</h3><div id="experiment"></div></div>
+          <div class="project-links">
+            <button type="button" id="original">查看原图 ↗</button>
+            <a href="/blog/xiangmu">项目手记 →</a>
+          </div>
+        </div>
+      </section>
+      <dialog id="snapshot">
+        <form method="dialog">
+          <a href="#" target="_blank" rel="noopener noreferrer"
+            >在新窗口看原图 ↗</a
+          ><button type="submit" aria-label="关闭截图">关闭　×</button>
+        </form>
+        <img alt="" />
+        <p role="status"></p>
+      </dialog>
+      <noscript
+        ><a href="/blog/xiangmu" class="no-js">翻开塔主的项目手记 →</a
+        ></noscript
+      >
     </section>
-    <section>
-      <div>
-        <small>03　/　WORKSHOP</small><h2>塔里的收藏</h2><a href="/game"
-          >玩玩我的游戏 →</a
-        >
+    <section id="about" class="atelier">
+      <div class="chapter">
+        <div class="marginal">
+          <span>Ⅰ　/　塔主自述</span><h2>乌日其浪</h2><a href="/blog/xiangmu"
+            >读我的项目手记　↗</a>
+        </div>
+        <div class="letter">
+          <h3>{biography.lead}</h3>
+          {biography.paragraphs.map((p: string) => <p>{p}</p>)}
+          <a href="/game">去玩我做的游戏 →</a>
+        </div>
       </div>
-      <div>
-        {
-          features.map(
-            (
-              feature: {
-                title: string;
-                content: string;
-                bulletpoints: string[];
-              },
-              i: number,
-            ) => (
-              <details>
-                <summary>{feature.title}</summary>
-                {i > 0 && <p>{feature.content}</p>}
-                <ul>
-                  {feature.bulletpoints.map((point) => (
-                    <li set:html={markdownify(point)} />
-                  ))}
-                </ul>
-              </details>
-            ),
-          )
-        }
+      <div class="chapter catalogue">
+        <div class="marginal">
+          <span>Ⅱ　/　造物目录</span><h2>作品</h2><p>
+            随手挑一件，回桌边试试。
+          </p>
+        </div>
+        <div class="register">
+          {
+            rooms.map((r, i) => (
+              <div>
+                <>
+                  <h3>{r.title}</h3>
+                  <div>
+                    {r.projects.map((p, j) => (
+                      <button type="button" data-jump={`${i}-${j}`}>
+                        {p.name} ↗
+                      </button>
+                    ))}
+                  </div>
+                </>
+              </div>
+            ))
+          }
+        </div>
       </div>
+      <div class="chapter">
+        <div class="marginal">
+          <span>Ⅲ　/　藏书阁</span><h2>研究笔记</h2><a href="/blog"
+            >全部 {notes.length} 篇　↗</a>
+        </div>
+        <div class="journal">
+          {
+            picks.map((p) => (
+              <a href={`/blog/${p.id}`}>
+                <span>{p.data.categories[0]}</span>
+                {p.data.title}
+              </a>
+            ))
+          }
+          <div class="draw-line">
+            <button
+              type="button"
+              id="draw"
+              data-notes={JSON.stringify(
+                notes.map((p) => [p.id, p.data.title]),
+              )}>✧　随机抽一篇</button
+            >
+            <span aria-live="polite"><a id="picked"></a></span>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <a href="#tower">↑　回到书房</a><a href="https://github.com/wuriqilang"
+          >GitHub ↗</a
+        ><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"
+          >蒙ICP备 19002373号-1</a>
+      </footer>
     </section>
-  </div>
+  </mage-room>
 </Base>
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const hero = document.querySelector<HTMLElement>("#tower");
-    if (!hero) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const move = (x: number, y: number) => {
-      hero.style.setProperty("--x", x + "px");
-      hero.style.setProperty("--y", y + "px");
-    };
-    hero.onpointermove = (e) => {
-      if (reduced.matches || e.pointerType === "touch") return;
-      const r = hero.getBoundingClientRect();
-      move(
-        ((e.clientX - r.left) / r.width - 0.5) * 20,
-        ((e.clientY - r.top) / r.height - 0.5) * 12,
-      );
-    };
-    hero.onpointerleave = () => move(0, 0);
-    const light = hero.querySelector("button#light")!;
-    light.addEventListener("click", () => {
-      const lit = hero.classList.toggle("lit");
-      light.setAttribute("aria-pressed", String(lit));
-      light.textContent = lit ? "✦　收起星光" : "☽　点亮星空";
-    });
-    const draw = hero.querySelector<HTMLButtonElement>("#draw")!;
-    const picked = hero.querySelector<HTMLAnchorElement>("#picked")!;
-    const all: [string, string][] = JSON.parse(draw.dataset.notes!);
-    let notes = [...all];
-    draw.onclick = () => {
-      if (!notes.length) notes = [...all];
-      const index = Math.floor(Math.random() * notes.length);
-      const [id, title] = notes[index];
-      notes.splice(index, 1);
-      picked.href = "/blog/" + id;
-      picked.textContent = title + "　↗";
-      if (!reduced.matches)
-        picked.animate(
-          [
-            { opacity: 0, transform: "translateY(6px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          350,
-        );
-    };
-  });
+  import "../tower/controller";
 </script>
-<style>
-  #tower {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: grid;
-    align-items: center;
-    min-height: clamp(470px, 41vw, 790px);
-    color: #fff9eb;
-    background: #081730;
-    --x: 0px;
-    --y: 0px;
-  }
-  .land,
-  .sparks,
-  #tower:before {
-    position: absolute;
-    pointer-events: none;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -3;
-  }
-  .land {
-    object-fit: cover;
-    object-position: 76% top;
-    transform: translate(var(--x), var(--y)) scale(1.025);
-    transition: transform 0.45s ease-out;
-  }
-  #tower:before {
-    content: "";
-    background: linear-gradient(90deg, #031124b0, transparent 70%);
-    z-index: -2;
-  }
-  .sparks {
-    z-index: -1;
-    transform: translate(calc(-3 * var(--x)), calc(-3 * var(--y)));
-    transition: 0.6s;
-    opacity: 0.45;
-  }
-  .sparks i {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    border-radius: 100%;
-    background: #fff7ce;
-    box-shadow: 0 0 7px 2px #ffce77;
-    animation: float 6s ease-in-out infinite alternate;
-  }
-  .lit .sparks {
-    opacity: 1;
-    background:
-      radial-gradient(ellipse at 70% 35%, #ffcc662b, transparent 42%),
-      linear-gradient(145deg, transparent 25%, #34ffd833, transparent 62%);
-  }
-  .lit i {
-    width: 5px;
-    height: 5px;
-    box-shadow:
-      0 0 12px 4px #ffc149,
-      12px -32px 2px #fff;
-  }
-  @keyframes float {
-    to {
-      transform: translate(16px, -52px);
-      opacity: 0.22;
-    }
-  }
-  .intro {
-    padding: 48px 0 18px;
-    margin-left: max(7vw, (100vw - 1180px)/2);
-    width: min(47vw, 620px);
-    text-shadow: 0 2px 10px #061428;
-  }
-  small {
-    font:
-      600 12px/1.5 Georgia,
-      serif;
-    letter-spacing: 0.19em;
-    color: #ffda94;
-  }
-  h1,
-  h2 {
-    font-family: "Songti SC", "STSong", serif;
-  }
-  h1 {
-    color: inherit;
-    font-size: clamp(36px, 4.6vw, 80px);
-    line-height: 1.35;
-    margin: 16px 0;
-  }
-  .intro p {
-    font-size: clamp(16px, 1.22vw, 21px);
-    max-width: 24em;
-    line-height: 1.9;
-    text-wrap: pretty;
-  }
-  .actions {
-    display: flex;
-    gap: 14px;
-    margin-top: 30px;
-  }
-  .actions a,
-  button {
-    padding: 11px 20px;
-    border: 1px solid #ffe5ae88;
-    border-radius: 7px;
-    background: #08172ba8;
-    font-size: 15px;
-    transition: 0.2s;
-  }
-  .actions a,
-  button:hover,
-  .lit #light {
-    color: #10203b;
-    background: #ffdb95;
-    text-shadow: none;
-  }
-  .actions a:hover {
-    background: #ffecc7;
-  }
-  #light {
-    position: absolute;
-    bottom: 22px;
-    right: 4%;
-    font-size: 13px;
-    padding: 9px 16px;
-    border-radius: 30px;
-  }
-  .result {
-    min-height: 62px;
-    padding-top: 16px;
-    color: #ffe0a6;
-  }
-  #picked {
-    display: inline-block;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-  .library {
-    margin: auto;
-    width: min(86%, 1120px);
-    padding: 16px 0 64px;
-  }
-  .library section {
-    display: grid;
-    grid-template-columns: 31% 1fr;
-    gap: 28px;
-    padding: 52px 0;
-    border-bottom: 1px solid #8999ad44;
-    scroll-margin-top: 80px;
-  }
-  .library small {
-    color: #957036;
-  }
-  :global(.dark) .library small {
-    color: #ffd48b;
-  }
-  h2 {
-    font-size: 32px;
-    margin: 10px 0 16px;
-  }
-  .library p,
-  li {
-    font-size: 17px;
-    line-height: 2;
-    margin-bottom: 12px;
-  }
-  .library a {
-    font-weight: 600;
-  }
-  .library a:hover {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-  }
-  .entry {
-    display: grid;
-    grid-template-columns: 5em 1fr;
-    gap: 12px;
-    padding: 14px 0;
-  }
-  .entry a:first-child {
-    font:
-      italic 18px Georgia,
-      serif;
-    color: #997337;
-  }
-  :global(.dark) .entry a:first-child {
-    color: #ffda94;
-  }
-  summary {
-    cursor: pointer;
-    padding: 12px 0;
-    font-size: 18px;
-  }
-  ul {
-    list-style: disc;
-    margin-left: 1.2em;
-  }
-  @media (max-width: 760px) {
-    #tower {
-      align-items: end;
-      min-height: 640px;
-    }
-    .land {
-      height: 385px;
-      object-position: 89% top;
-    }
-    #tower:before {
-      background: linear-gradient(transparent 33%, #081730 59%);
-    }
-    .intro {
-      width: 90%;
-      margin: 0 auto;
-      padding: 290px 0 24px;
-    }
-    .intro p {
-      font-size: 15px;
-    }
-    h1 {
-      font-size: clamp(28px, 8.6vw, 46px);
-    }
-    .actions {
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .actions a,
-    button {
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-    #light {
-      left: 5%;
-      right: auto;
-      bottom: auto;
-      top: 20px;
-    }
-    .library section {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 32px 0;
-    }
-    .entry {
-      grid-template-columns: 3.6em 1fr;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sparks i {
-      animation: none;
-    }
-    .land,
-    .sparks,
-    button {
-      transition: none;
-    }
-  }
-</style>

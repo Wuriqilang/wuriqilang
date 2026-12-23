@@ -33,7 +33,7 @@ image: https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/zhi-neng-z
 AOI Monitor 在设计之初是单纯为日常 Monitor 工作服务的，所以采用了单一数据源 —— DFS
 
 - DFS 是公司提供的分布式文件存储服务，对于我们业务部门来说，其使用体验等同于共享。
-- 目前 DFS 的统一访问地址是   10.120.8.52  账号是 dfssrv2\cifsa  密码是 cifsa
+- 共享目录的访问方式和账号由内部管理员维护。
 - 注意：AOI Monitor 为访问 Inform 等常用功能开放了快捷方式，后续担当可以根据业务需求修改
 
 ![图片.png](https://cdn.nlark.com/yuque/0/2019/png/332465/1567584769308-57815052-ea59-4897-8f98-fb85eaaac450.png#align=left&display=inline&height=192&name=%E5%9B%BE%E7%89%87.png&originHeight=192&originWidth=226&size=7897&status=done&width=226)   ![图片.png](https://cdn.nlark.com/yuque/0/2019/png/332465/1567584583410-1027da76-f284-42dd-93d9-7359c56a053f.png#align=left&display=inline&height=178&name=%E5%9B%BE%E7%89%87.png&originHeight=178&originWidth=404&size=39133&status=done&width=404)
@@ -49,10 +49,10 @@ IM Monitor 的数据来源如下：
 - DFS   包含了用户查询的 IM Monitor 图片信息
 - FTP   IM 监控电脑不能访问共享，所以提交 Abnormal 时会先将 Abnormal 数据传到
 
-  > FTP://10.120.9.22/【7】IM Abnormal
+  > 内部异常记录目录（地址已省略）
 
 - 共享   所有的 Abnormal 图片都会在存储在新共享
-  > \\10.120.21.123\Photo 共享\42.Photo 工程部工作优化小组\Array 智造\MuraHistor
+  > 工程部内部共享目录（地址已省略）
 
 所以 IM Monitor 的数据流向如下
 ![图片.png](https://cdn.nlark.com/yuque/0/2019/png/332465/1567586067028-e975c41e-9c89-48cc-9b56-597a0626b153.png#align=left&display=inline&height=349&name=%E5%9B%BE%E7%89%87.png&originHeight=349&originWidth=1096&size=11649&status=done&width=1096)
