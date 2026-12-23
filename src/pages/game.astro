@@ -1,7 +1,12 @@
 ---
 import Base from "@/layouts/Base.astro";
+import { pixelPreview } from "../lib/pixelPreview";
 import cover from "../assets/game/guideng.webp";
 
+const [fair, coverPreview] = await Promise.all([
+  pixelPreview("public/images/pixel/fair.webp"),
+  pixelPreview("src/assets/game/guideng.webp", 128),
+]);
 const games = [
   {
     id: "guideng",
@@ -27,7 +32,7 @@ const games = [
   description="我制作的两款网页游戏，《三国：破阵归途》和《幽暗密林》。"
   canonical="https://wuriqilang.com/game/"
 >
-  <div class="fair">
+  <div class="fair" style={`--sky:${fair};--cover:${coverPreview}`}>
     <a class="back" href="/#tower">← 返回魔法塔</a>
     <section class="games" lang="zh-CN" aria-labelledby="games-heading">
       <h1 id="games-heading">
@@ -156,6 +161,9 @@ const games = [
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 9;
+  }
+  .guideng {
+    background: var(--cover) center 21% / cover;
   }
   .guideng img {
     width: 100%;
@@ -358,7 +366,9 @@ const games = [
   }
   .fair:before {
     content: "";
-    background: #14104b url(/images/pixel/fair.webp) center / cover;
+    background:
+      url(/images/pixel/fair.webp) center/cover,
+      var(--sky) center/cover #14104b;
     position: fixed;
     inset: 0;
     z-index: -1;

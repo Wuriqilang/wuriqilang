@@ -60,24 +60,15 @@ const SearchModal = () => {
     const searchInput = document.getElementById("searchInput");
     const searchModalOverlay = document.getElementById("searchModalOverlay");
     const searchResultItems = document.querySelectorAll("#searchItem");
-    const searchModalTriggers = document.querySelectorAll(
-      "[data-search-trigger]",
-    );
-
     const controller = new AbortController();
     const { signal } = controller;
-    // search modal open
-    searchModalTriggers.forEach((button) => {
-      button.addEventListener(
-        "click",
-        function () {
-          const searchModal = document.getElementById("searchModal");
-          searchModal!.classList.add("show");
-          searchInput!.focus();
-        },
-        { signal },
-      );
-    });
+    const openSearch = () => {
+      delete document.body.dataset.requestSearch;
+      searchModal!.classList.add("show");
+      searchInput!.focus();
+    };
+    document.addEventListener("tower:search", openSearch, { signal });
+    if (document.body.dataset.requestSearch) openSearch();
 
     // search modal close
     searchModalOverlay!.addEventListener(
@@ -187,9 +178,9 @@ const SearchModal = () => {
           </label>
           <input
             id="searchInput"
-            placeholder="Search..."
+            placeholder="搜索文章…"
             className="search-wrapper-header-input"
-            type="input"
+            type="search"
             name="search"
             value={searchString}
             onChange={handleSearch}

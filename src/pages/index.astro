@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import { getEntry } from "astro:content";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { pixelPreview } from "../lib/pixelPreview";
 import Mage from "../pixel/Mage.astro";
 import {
   destinations,
@@ -22,6 +23,11 @@ const books = notes.sort(
 );
 const picks = books.filter((p) => p.data.series);
 const categories = [...new Set(tools.map(([c]) => c))];
+const [sky, hall, forge] = await Promise.all(
+  ["exterior", "atrium", "forge"].map((name) =>
+    pixelPreview("public/images/pixel/" + name + ".webp"),
+  ),
+);
 const colors = destinations.map((d) => d.color);
 ---
 
@@ -32,7 +38,11 @@ const colors = destinations.map((d) => d.color);
   canonical="https://wuriqilang.com/"
   immersive
 >
-  <div class="quest" data-zone="gate">
+  <div
+    class="quest"
+    data-zone="gate"
+    style={`--sky:${sky};--hall:${hall};--forge:${forge}`}
+  >
     <section class="landscape" data-screen="gate" aria-label="魔法塔外">
       <div class="horizon">
         <img
@@ -57,13 +67,15 @@ const colors = destinations.map((d) => d.color);
       </div>
       <footer>
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"
-          >蒙ICP备 19002373号-1</a>
+          >蒙ICP备 19002373号-1</a
+        >
       </footer>
     </section>
     <section data-screen="tower" class="floor" hidden aria-label="塔内大厅">
       <div class="plan">
         <img
           class="stone"
+          fetchpriority="low"
           src="/images/pixel/atrium.webp"
           width="1536"
           height="1024"
@@ -401,7 +413,8 @@ const colors = destinations.map((d) => d.color);
     <noscript
       ><nav class="plain">
         <a href="/blog/">图书馆</a> · <a href="/game/">游乐场</a> · <a
-          href="/blog/xiangmu/">项目手记</a>
+          href="/blog/xiangmu/">项目手记</a
+        >
       </nav></noscript
     >
   </div>

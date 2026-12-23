@@ -66,6 +66,18 @@ const { title, meta_title, description, image, noindex, canonical } =
       content="width=device-width, initial-scale=1, maximum-scale=5"
     />
 
+    <script is:inline>
+      // A visitor can tap the server-rendered search icon before React is ready.
+      if (!window.towerSearchTrigger) {
+        window.towerSearchTrigger = true;
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest?.("[data-search-trigger]")) return;
+          document.body.dataset.requestSearch = "true";
+          document.dispatchEvent(new Event("tower:search"));
+        });
+      }
+    </script>
+
     <!-- title -->
     <title>
       {plainify(meta_title ? meta_title : title ? title : config.site.title)}
