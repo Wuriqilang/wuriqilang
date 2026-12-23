@@ -1,0 +1,44 @@
+<svg
+  class="astrolabe"
+  viewBox="0 0 256 76"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+>
+  <g stroke-width=".9">
+    <circle cx="128" cy="38" r="32" stroke-dasharray="1 3"></circle>
+    <circle cx="128" cy="38" r="27.5"></circle>
+    <circle cx="128" cy="38" r="24"></circle>
+    <path d="M128 13 150 51H106zM128 63 106 25h44z" opacity=".65"></path>
+    <path d="M128 0v15m0 46v15M91 38h17m40 0h17"></path>
+    <path d="M128 5l2 5-2 5-2-5zM128 61l2 5-2 5-2-5z" fill="currentColor"
+    ></path>
+    {
+      [0, 1].map((side) => (
+        <g transform={side ? "translate(256 0) scale(-1 1)" : ""}>
+          <path d="M98 33C74 30 70 49 50 45Q37 43 34 30Q32 19 42 22Q50 25 44 31Q40 34 39 29M94 44Q84 37 73 47Q57 63 50 53Q47 49 50 48M23 38H2 M56 35q8-20 20-9q6 5 0 7q-6 0-4-4" />
+          <path
+            d="M37 38Q31 29 22 28Q24 36 37 38M53 43Q44 40 47 34Q55 34 53 43M58 42Q69 41 69 32Q61 32 58 42M90 30Q83 30 81 20Q90 22 90 30M77 48Q85 46 90 53Q80 54 77 48M66 53Q70 52 74 58Q67 60 66 53M36 41Q30 48 22 45Q25 39 36 41"
+            fill="currentColor"
+          />
+          <path
+            d="M12 32l2 5 5 1-5 1-2 5-1-5-5-1 5-1zM58 17l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM96 53l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"
+            fill="currentColor"
+            stroke="none"
+          />
+          <>
+            <circle cx="24" cy="22" r="1.4" />
+            <circle cx="43" cy="52" r="1" />
+            <circle cx="91" cy="14" r="1" />
+          </>
+        </g>
+      ))
+    }
+  </g>
+  <path d="M128 16l4 16 16 6-16 5-4 17-4-17-16-5 16-6z" fill="var(--page)"
+  ></path>
+  <path d="m128 20 3 15 13 3-14 3-2 15-3-15-13-3 13-3z" fill="currentColor"
+  ></path>
+  <path d="M128 31l5 7-5 7-5-7z" fill="var(--berry)" stroke="var(--page)"
+  ></path>
+</svg>

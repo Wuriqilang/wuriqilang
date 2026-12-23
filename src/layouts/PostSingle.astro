@@ -1,287 +1,221 @@
 ---
 import Mage from "../pixel/Mage.astro";
-import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
-import { render } from "astro:content";
-import BlogCard from "@/components/BlogCard.astro";
+import Celestial from "../reader/Celestial.astro";
+import "../reader/volume.css";
+import { render, type CollectionEntry } from "astro:content";
 import Share from "@/components/Share.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
+import { sortByDate } from "@/lib/utils/sortFunctions";
 
-import {
-  FaRegClock,
-  FaRegFolder,
-  FaRegUserCircle,
-} from "react-icons/fa/index.js";
-
-const COLLECTION_FOLDER = "blog";
+interface Props {
+  post: CollectionEntry<"blog">;
+}
 const { post } = Astro.props;
-
-const posts = await getSinglePage(COLLECTION_FOLDER);
-const { series, part } = post.data;
-const siblings = series ? posts.filter((p) => p.data.series === series) : [];
-const prev = siblings.find((p) => p.data.part === part - 1);
-const next = siblings.find((p) => p.data.part === part + 1);
-const similarPosts = similarItems(
+const posts = sortByDate(await getSinglePage("blog"));
+const index = posts.findIndex((p) => p.id === post.id);
+const neighbors = [posts[index - 1], posts[index + 1]];
+const related = similarItems(
   post,
-  posts.filter((p) => p !== prev && p !== next),
+  posts.filter((p) => !neighbors.includes(p)),
 );
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
+const chapters = headings.filter((h) => h.depth <= 3);
+const contents = [
+  { slug: "frontispiece", text: "扉页", depth: 1 },
+  ...chapters,
+  { slug: "colophon", text: "卷末 · 延伸阅读", depth: 1 },
+];
 ---
 
-{
-  series && (
-    <header class="book-hud">
-      <nav>
-        <a href="/#library" data-astro-reload>
-          <Mage />← 图书馆
-        </a>
-        <div>
-          <>
-            <a href="/blog/">全部文章</a>
-            <button type="button" data-search-trigger>
-              搜索
-            </button>
-            <ThemeSwitcher />
-          </>
-        </div>
-      </nav>
-    </header>
-  )
-}
-<section class="section pt-7">
-  <div class="container">
-    <div class="row justify-center">
-      <article class:list={["lg:col-10", { notebook: series }]}>
+<div class="codex" data-book={post.id}>
+  <div class="embers" aria-hidden="true"></div>
+  <nav class="deskbar" aria-label="阅读工具">
+    <a class="return" href="/#library"><Mage />← 图书馆</a>
+    <a href="/blog/" class="archive-link">全部文章</a>
+    <div class="book-tools">
+      <button type="button" data-index aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"></path></svg
+        >
+        目录
+      </button>
+      <button type="button" data-mode>
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M5 4h13a3 3 0 0 1 3 3v1h-4m0-4v13a3 3 0 0 1-3 3H5m2-4V7a3 3 0 0 0-3-3H3v4h4m-4 8h10v1a3 3 0 0 0 3 3M3 16v1a3 3 0 0 0 3 3M10 9h4m-4 3h4"
+          ></path></svg
+        >
+        <span>连续阅读</span>
+      </button>
+      <button
+        type="button"
+        data-search-trigger
+        aria-label="搜索文章"
+        title="搜索文章"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"
+          ></path></svg
+        >
+      </button>
+      <button type="button" data-light aria-label="切换夜读" title="切换夜读">
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            class="luna"
+            d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z M17 3v5m-2.5-2.5h5"
+          ></path><g class="sol"
+            ><circle cx="12" cy="12" r="4"></circle><path
+              d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+            ></path></g
+          ></svg
+        >
+      </button>
+    </div>
+  </nav>
+  <div class="binding">
+    <div class="paper">
+      <div class="leaf-art" aria-hidden="true">
         {
-          !series && image && (
-            <div class="mb-10">
-              <img
-                src={image}
-                height={500}
-                width={1200}
-                alt={post.data.imageAlt ?? title}
-                class="w-full h-auto rounded"
-                fetchpriority="high"
-              />
+          [0, 1].map(() => (
+            <div class="vellum">
+              <>
+                <i />
+                <i />
+                <i />
+                <i />
+              </>
+              <span class="folio-no" />
             </div>
-          )
+          ))
         }
-        {
-          series && (
-            <p class="mb-3">
-              {series} · 第 {part} 篇
-            </p>
-          )
-        }
-        <h1 set:html={markdownify(title)} class="h2 mb-4" />
-        <ul class="mb-4">
-          <li class="mr-4 inline-block">
-            <a href="/#about">
-              <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
-              {humanize(author)}
-            </a>
-          </li>
-          <li class="mr-4 inline-block">
-            <FaRegFolder className={"mr-2 -mt-1 inline-block"} />
+      </div>
+      <div class="gutter" aria-hidden="true"></div>
+      <button
+        class="ribbon"
+        type="button"
+        aria-label="在此页夹书签"
+        title="在此页夹书签"
+        aria-pressed="false"
+      >
+        <svg viewBox="0 0 28 32" aria-hidden="true"
+          ><path d="M14 1l2.4 10L25 15l-8.6 3L14 30l-2.5-12L3 15l8.5-4z"
+          ></path><circle cx="14" cy="15" r="3.2" fill="var(--ribbon)"
+          ></circle></svg
+        >
+      </button>
+      <article class="leaves" aria-labelledby="book-title">
+        <header class="title-leaf" id="frontispiece">
+          <Celestial />
+          <div class="subject">
             {
-              categories.map((category: string, index: number) => (
-                <a href={`/categories/${slugify(category)}`}>
-                  {humanize(category)}
-                  {index !== categories.length - 1 && ","}
-                </a>
+              categories.map((c, i) => (
+                <>
+                  <a href={`/categories/${slugify(c)}/`}>{humanize(c)}</a>
+                  {i < categories.length - 1 && " · "}
+                </>
               ))
             }
-          </li>
-          <li class="mr-4 inline-block">
-            <FaRegClock className={"mr-2 -mt-1 inline-block"} />
-            {dateFormat(date)}
-          </li>
-        </ul>
-        {
-          !series && (
-            <a
-              href="/#library"
-              data-astro-reload
-              class="mb-6 inline-block underline"
-            >
-              ← 回塔内图书馆
-            </a>
-          )
-        }
-        {
-          series && image && (
-            <div class="mt-7 mb-7">
-              <img
-                src={image}
-                height={500}
-                width={1200}
-                alt={post.data.imageAlt ?? title}
-                class="w-full h-auto rounded"
-                fetchpriority="high"
-              />
-            </div>
-          )
-        }
-        <div class="content mb-10">
-          <Content />
-        </div>
-        {
-          series && (
-            <nav
-              aria-label={series}
-              class="mb-10 grid gap-5 border-y py-6 md:grid-cols-2"
-            >
-              <div>
-                {prev && (
-                  <a href={`/blog/${prev.id}`}>← 上一篇　{prev.data.title}</a>
-                )}
-              </div>
-              <div class="md:text-right">
-                {next && (
-                  <a href={`/blog/${next.id}`}>下一篇　{next.data.title} →</a>
-                )}
-              </div>
-            </nav>
-          )
-        }
-        <div class="row items-start justify-between">
-          <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
-            <h5 class="mr-3 whitespace-nowrap">标签</h5>
-            <ul>
-              {
-                tags.map((tag: string) => (
-                  <li class="inline-block">
-                    <a
-                      class="m-1 block rounded bg-theme-light px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-theme-light dark:hover:bg-darkmode-primary dark:hover:text-dark"
-                      href={`/tags/${slugify(tag)}`}
-                    >
-                      {humanize(tag)}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
           </div>
-          <div class="flex items-center lg:col-4">
-            <h5 class="mr-3 whitespace-nowrap">分享</h5>
+          <h1 id="book-title" set:html={markdownify(title)} />
+          <div class="byline">
+            <a href="/#about">{humanize(author)}</a>
+            {
+              date && (
+                <>
+                  <>
+                    <span>✦</span>
+                    <time datetime={date.toISOString()}>
+                      {dateFormat(date, "yyyy 年 M 月 d 日")}
+                    </time>
+                  </>
+                </>
+              )
+            }
+          </div>
+          <div class="quatrefoil" aria-hidden="true">◆</div>
+        </header>
+        <div class="manuscript"><Content /></div>
+        <footer class="colophon" id="colophon">
+          <div class="quatrefoil" aria-hidden="true">✦</div>
+          <div class="inscription">
+            <div>
+              {tags.map((t) => <a href={`/tags/${slugify(t)}/`}>#{t}</a>)}
+            </div>
+            {
+              image && (
+                <a href={image} data-plate>
+                  封面原图
+                </a>
+              )
+            }
             <Share
-              className="social-icons"
               title={title}
               description={description}
+              className="share-ink"
               slug={`blog/${post.id}`}
             />
           </div>
-        </div>
+          <h2>延伸阅读</h2>
+          {
+            neighbors.map(
+              (p, i) =>
+                p && (
+                  <a class="next-book" href={`/blog/${p.id}/`}>
+                    <small>{i ? "下一篇" : "上一篇"}</small>
+                    {p.data.title}
+                  </a>
+                ),
+            )
+          }
+          {
+            related.map((p) => (
+              <a class="next-book" href={`/blog/${p.id}/`}>
+                <small>相关</small>
+                {p.data.title}
+              </a>
+            ))
+          }
+          <a class="shelve" href="/blog/">返回全部文章 ↗</a>
+        </footer>
       </article>
+      <div class="turn" aria-hidden="true"><Celestial /></div>
     </div>
-
-    <!-- Related posts -->
-    {
-      similarPosts.length > 0 && (
-        <div class="section pb-0 row justify-center">
-          <h2 class="h3 mb-12 text-center">相关阅读</h2>
-          <div class="row justify-center lg:col-10">
-            {similarPosts.map((post) => (
-              <div class="lg:col-4">
-                <BlogCard data={post} />
-              </div>
-            ))}
-          </div>
-        </div>
-      )
-    }
   </div>
-</section>
-
-<style>
-  @font-face {
-    font-family: Tower;
-    src: url(/fonts/tower.woff2) format("woff2");
-    font-display: swap;
-  }
-  .book-hud {
-    background: #151334;
-    border-bottom: 3px solid #ce9f57;
-    color: #fff0c8;
-  }
-  .book-hud nav,
-  .book-hud a,
-  .book-hud nav > div {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .book-hud nav {
-    width: min(calc(100% - 2.2rem), 47rem);
-    margin: auto;
-    justify-content: space-between;
-    min-height: 64px;
-  }
-  .book-hud nav > a {
-    font: 22px Tower;
-    gap: 0.5rem;
-  }
-  .book-hud nav > a :global(svg) {
-    width: 30px;
-  }
-  .book-hud a,
-  .book-hud button {
-    color: inherit;
-  }
-  .book-hud a:hover,
-  .book-hud button:hover {
-    color: #ffcd57;
-  }
-  .book-hud nav > div {
-    font-size: 14px;
-  }
-  @media (max-width: 390px) {
-    .book-hud nav > div {
-      gap: 10px;
-    }
-    .book-hud nav > a {
-      font-size: 19px;
-    }
-  }
-
-  .notebook {
-    max-width: 50rem;
-    overflow-wrap: anywhere;
-  }
-  .notebook h1 {
-    text-wrap: balance;
-    font-size: clamp(1.7rem, 4vw, 2.45rem);
-    line-height: 1.35;
-  }
-  .notebook .content :global(h2) {
-    font-size: clamp(1.32rem, 3vw, 1.66rem);
-    line-height: 1.45;
-    margin: 2.15em 0 0.7em;
-  }
-  .notebook .content :global(p),
-  .notebook .content :global(li) {
-    font-size: 1.056rem;
-    line-height: 1.95;
-  }
-  .notebook .content :global(pre) {
-    line-height: 1.7;
-  }
-  .notebook .content :global(pre code) {
-    padding: 0;
-  }
-  .notebook .content :global(table) {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  .notebook .content :global(td),
-  .notebook .content :global(th) {
-    min-width: 6em;
-    line-height: 1.6;
-    word-break: normal;
-    overflow-wrap: normal;
-  }
-</style>
+  <nav class="leafnav" aria-label="翻页">
+    <button type="button" data-back><span>‹</span> 上一页</button>
+    <div class="folio-range">
+      <input type="range" min="1" max="1" value="1" aria-label="跳到指定书页" />
+      <output aria-live="polite"></output>
+    </div>
+    <button type="button" data-forward>下一页 <span>›</span></button>
+  </nav>
+  <div class="announcer" role="status"></div>
+  <dialog class="book-index" aria-label="文章目录">
+    <form method="dialog"><button aria-label="关闭目录">×</button></form>
+    <h2>目录</h2>
+    <button type="button" class="saved" hidden>✦ 回到书签</button>
+    <nav>
+      {
+        contents.map((h) => (
+          <a href={"#" + h.slug} class:list={[{ nested: h.depth > 2 }]}>
+            {h.text}
+            <span />
+          </a>
+        ))
+      }
+    </nav>
+    <a href="/blog/">全部文章 ↗</a>
+  </dialog>
+  <dialog class="plate" aria-label="查看插图">
+    <form method="dialog"><button aria-label="关闭插图">×</button></form>
+    <img alt="" />
+    <a target="_blank" rel="noopener">查看原图 ↗</a>
+  </dialog>
+</div>
+<script>
+  import "../reader/volume";
+</script>
