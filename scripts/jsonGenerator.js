@@ -28,7 +28,7 @@ const getData = (folder, groupDepth) => {
         : removeExtension
             .split("/")
             .slice(CONTENT_DEPTH, removeExtension.split("/").length)
-            .join("/");
+            .join("/").toLowerCase();
 
       const group = removeExtension.split("/")[Number(groupDepth)];
 
@@ -76,5 +76,5 @@ try {
   const search = [...posts];
   fs.writeFileSync(`${JSON_FOLDER}/search.json`, JSON.stringify(search));
 } catch (err) {
-  console.error(err);
+  throw err;
 }

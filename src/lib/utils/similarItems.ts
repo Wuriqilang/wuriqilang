@@ -25,7 +25,7 @@ const similarItems = (currentItem: any, allItems: any[]) => {
 
   // 查找两个arr的交集
   const intersection = filterByCategories.filter((item) => {
-    return filterByTags.some((item2) => item.slug === item2.slug);
+    return filterByTags.some((item2) => item.id === item2.id);
   });
 
   // merged after filter
@@ -35,7 +35,7 @@ const similarItems = (currentItem: any, allItems: any[]) => {
 
   // filter by slug
   const filterBySlug = mergedItems.filter(
-    (product) => product.slug !== currentItem.slug,
+    (product) => product.id !== currentItem.id,
   );
 
   // 如果超过3项，就截取前3项

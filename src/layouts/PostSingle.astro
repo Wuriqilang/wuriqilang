@@ -1,11 +1,12 @@
 ---
+import { render } from "astro:content";
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
-import { Image } from "astro:assets";
+
 import {
   FaRegClock,
   FaRegFolder,
@@ -17,7 +18,7 @@ const { post } = Astro.props;
 
 const posts = await getSinglePage(COLLECTION_FOLDER);
 const similarPosts = similarItems(post, posts);
-const { Content } = await post.render();
+const { Content } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
 ---
 
@@ -28,13 +29,13 @@ const { title, description, author, categories, image, date, tags } = post.data;
         {
           image && (
             <div class="mb-10">
-              <Image
+              <img
                 src={image}
                 height={500}
                 width={1200}
                 alt={title}
-                class="w-full rounded"
-                format="webp"
+                class="w-full h-auto rounded"
+                loading="lazy"
               />
             </div>
           )
@@ -42,7 +43,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
         <h1 set:html={markdownify(title)} class="h2 mb-4" />
         <ul class="mb-4">
           <li class="mr-4 inline-block">
-            <a href={`/authors/${slugify(author)}`}>
+            <a href="/#about">
               <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
               {humanize(author)}
             </a>
@@ -90,7 +91,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
               className="social-icons"
               title={title}
               description={description}
-              slug={post.slug}
+              slug={`blog/${post.id}`}
             />
           </div>
         </div>

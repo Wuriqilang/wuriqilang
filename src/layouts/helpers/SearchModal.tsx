@@ -1,9 +1,18 @@
-import searchData from ".json/search.json";
 import React, { useEffect, useState } from "react";
-import SearchResult, { type ISearchItem } from "./SearchResult";
+import SearchResult, { type ISearchItem, escapeQuery } from "./SearchResult";
 
 const SearchModal = () => {
   const [searchString, setSearchString] = useState("");
+
+  const [searchData, setSearchData] = useState<ISearchItem[]>([]);
+  const [failed, setFailed] = useState(false);
+  const loadIndex = () => {
+    if (searchData.length) return;
+    setFailed(false);
+    import(".json/search.json")
+      .then(({ default: posts }) => setSearchData(posts as ISearchItem[]))
+      .catch(() => setFailed(true));
+  };
 
   // handle input change
   const handleSearch = (e: React.FormEvent<HTMLInputElement>) => {
@@ -12,7 +21,7 @@ const SearchModal = () => {
 
   // generate search result
   const doSearch = (searchData: ISearchItem[]) => {
-    const regex = new RegExp(`${searchString}`, "gi");
+    const regex = new RegExp(escapeQuery(searchString), "gi");
     if (searchString === "") {
       return [];
     } else {
@@ -55,19 +64,29 @@ const SearchModal = () => {
       "[data-search-trigger]",
     );
 
+    const controller = new AbortController();
+    const { signal } = controller;
     // search modal open
     searchModalTriggers.forEach((button) => {
-      button.addEventListener("click", function () {
-        const searchModal = document.getElementById("searchModal");
-        searchModal!.classList.add("show");
-        searchInput!.focus();
-      });
+      button.addEventListener(
+        "click",
+        function () {
+          const searchModal = document.getElementById("searchModal");
+          searchModal!.classList.add("show");
+          searchInput!.focus();
+        },
+        { signal },
+      );
     });
 
     // search modal close
-    searchModalOverlay!.addEventListener("click", function () {
-      searchModal!.classList.remove("show");
-    });
+    searchModalOverlay!.addEventListener(
+      "click",
+      function () {
+        searchModal!.classList.remove("show");
+      },
+      { signal },
+    );
 
     // keyboard navigation
     let selectedIndex = -1;
@@ -87,40 +106,47 @@ const SearchModal = () => {
       });
     };
 
-    document.addEventListener("keydown", function (event) {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-        searchModal!.classList.add("show");
-        searchInput!.focus();
-        updateSelection();
-      }
-
-      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-        event.preventDefault();
-      }
-
-      if (event.key === "Escape") {
-        searchModal!.classList.remove("show");
-      }
-
-      if (event.key === "ArrowUp" && selectedIndex > 0) {
-        selectedIndex--;
-      } else if (
-        event.key === "ArrowDown" &&
-        selectedIndex < searchResultItems.length - 1
-      ) {
-        selectedIndex++;
-      } else if (event.key === "Enter") {
-        const activeLink = document.querySelector(
-          ".search-result-item-active a",
-        ) as HTMLAnchorElement;
-        if (activeLink) {
-          activeLink?.click();
+    document.addEventListener(
+      "keydown",
+      function (event) {
+        if ((event.metaKey || event.ctrlKey) && event.key === "k") {
+          event.preventDefault();
+          searchModal!.classList.add("show");
+          searchInput!.focus();
+          updateSelection();
         }
-      }
 
-      updateSelection();
-    });
-  }, [searchString]);
+        if (!searchModal!.classList.contains("show")) return;
+        if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+          event.preventDefault();
+        }
+
+        if (event.key === "Escape") {
+          searchModal!.classList.remove("show");
+        }
+
+        if (event.key === "ArrowUp" && selectedIndex > 0) {
+          selectedIndex--;
+        } else if (
+          event.key === "ArrowDown" &&
+          selectedIndex < searchResultItems.length - 1
+        ) {
+          selectedIndex++;
+        } else if (event.key === "Enter") {
+          const activeLink = document.querySelector(
+            ".search-result-item-active a",
+          ) as HTMLAnchorElement;
+          if (activeLink) {
+            activeLink?.click();
+          }
+        }
+
+        updateSelection();
+      },
+      { signal },
+    );
+    return () => controller.abort();
+  }, [searchString, searchData]);
 
   return (
     <div id="searchModal" className="search-modal">
@@ -167,11 +193,20 @@ const SearchModal = () => {
             name="search"
             value={searchString}
             onChange={handleSearch}
-            autoFocus
+            onFocus={loadIndex}
             autoComplete="off"
           />
         </div>
-        <SearchResult searchResult={searchResult} searchString={searchString} />
+        {failed ? (
+          <button onClick={loadIndex}>索引加载失败，点击重试</button>
+        ) : searchString && !searchData.length ? (
+          <p>正在加载笔记…</p>
+        ) : (
+          <SearchResult
+            searchResult={searchResult}
+            searchString={searchString}
+          />
+        )}
         <div className="search-wrapper-footer">
           <span className="flex items-center">
             <kbd>

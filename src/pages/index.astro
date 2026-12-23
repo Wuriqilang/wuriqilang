@@ -1,90 +1,411 @@
 ---
 import Base from "@/layouts/Base.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import CallToAction from "@/partials/CallToAction.astro";
-import Testimonial from "@/partials/Testimonial.astro";
-import type { Button, Feature } from "@/types";
-import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
-import { FaCheck } from "react-icons/fa/index.js";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { sortByDate } from "@/lib/utils/sortFunctions";
 
-interface Homepage {
-  banner: {
-    title: string;
-    content: string;
-    image: string;
-    button: Button;
-  };
-  features: Feature[];
-}
-
-const homepage = await getEntry("homepage", "-index");
-const testimonial = await getEntry("sections", "testimonial");
-const call_to_action = await getEntry("sections", "call-to-action");
-const { banner, features }: Homepage = homepage.data;
+const { banner, features } = (await getEntry("homepage", "-index"))!.data;
+const notes = sortByDate(await getSinglePage("blog"));
+const topics = [
+  ["前端拾遗", "前端", "/categories/前端拾遗"],
+  ["Go", "Go", "/tags/go"],
+  ["Agent", "Agent", "/tags/agent"],
+];
 ---
 
-<Base>
-  <!-- Banner -->
-  <section class="section pt-14 pb-8">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="mb-8 text-center lg:col-7">
-          <h1 set:html={markdownify(banner.title)} class="mb-4" />
-          <p set:html={markdownify(banner.content)} class="mb-8" />
-          {
-            banner.button.enable && (
-              <a class="btn btn-primary" href={banner.button.link}>
-                {banner.button.label}
-              </a>
-            )
-          }
-        </div>
+<Base image={banner.image} description={banner.content + features[0].content}>
+  <section id="tower" aria-label="法师塔">
+    <img class="land" src={banner.image} alt="" fetchpriority="high" />
+    <div class="sparks" aria-hidden="true">
+      {
+        Array.from({ length: 44 }, (_, i) => (
+          <i
+            style={`left:${(i * 37) % 100}%;top:${(i * 57 + 13) % 100}%;animation-delay:-${i * 0.61}s`}
+          />
+        ))
+      }
+    </div>
+    <div class="intro">
+      <small>✦　WURIQILANG’S MAGE TOWER</small>
+      <h1>{banner.title}</h1>
+      <p>{banner.content}</p>
+      <div class="actions">
+        <a href={banner.button.link}>{banner.button.label}　→</a>
+        <button
+          type="button"
+          id="draw"
+          data-notes={JSON.stringify(
+            notes.map(({ id, data }) => [id, data.title]),
+          )}>✧　随机抽一篇</button
+        >
+      </div>
+      <div class="result" aria-live="polite"><a id="picked"></a></div>
+    </div>
+    <button id="light" type="button" aria-pressed="false">☽　点亮星空</button>
+  </section>
+  <div class="library">
+    <section id="about">
+      <div><small>01　/　THE MAGE</small><h2>塔主其人</h2></div>
+      <div>
+        <p>{features[0].content}</p>
+        <a href="/blog/xiangmu">我做过哪些项目？ →</a>
+      </div>
+    </section>
+    <section class="desk">
+      <div>
+        <small>02　/　NOTEBOOKS</small><h2>研究笔记</h2><a href="/blog"
+          >全部 {notes.length} 篇 →</a>
+      </div>
+      <div>
         {
-          banner.image && (
-            <div class="col-12">
-              <Image src={banner.image} height={380} width={1200} alt="banner image" format="webp" />
-            </div>
+          topics.map(([tag, name, link]) => {
+            const post = notes.find(
+              ({ data }) =>
+                data.tags.includes(tag) || data.categories.includes(tag),
+            );
+            return (
+              post && (
+                <div class="entry">
+                  <a href={link}>{name}</a>
+                  <a href={`/blog/${post.id}`}>{post.data.title} ↗</a>
+                </div>
+              )
+            );
+          })
+        }
+      </div>
+    </section>
+    <section>
+      <div>
+        <small>03　/　WORKSHOP</small><h2>塔里的收藏</h2><a href="/game"
+          >玩玩我的游戏 →</a>
+      </div>
+      <div>
+        {
+          features.map(
+            (
+              feature: {
+                title: string;
+                content: string;
+                bulletpoints: string[];
+              },
+              i: number,
+            ) => (
+              <details>
+                <summary>{feature.title}</summary>
+                {i > 0 && <p>{feature.content}</p>}
+                <ul>
+                  {feature.bulletpoints.map((point) => (
+                    <li set:html={markdownify(point)} />
+                  ))}
+                </ul>
+              </details>
+            ),
           )
         }
       </div>
-    </div>
-  </section>
-  <!-- /Banner -->
-
-  <!-- Features -->
-  {
-    features.map((feature, index: number) => (
-      <section class={`section-sm ${index % 2 !== 0 && "bg-gradient"}`}>
-        <div class="container">
-          <div class="row items-center justify-between">
-            <div class={`mb:md-0 mb-6 md:col-5 ${index % 2 !== 0 && "md:order-2"}`}>
-              <Image src={feature.image} height={480} width={520} alt={feature.title} format="webp" />
-            </div>
-            <div class={`md:col-7 lg:col-6 ${index % 2 !== 0 && "md:order-1"}`}>
-              <h2 set:html={markdownify(feature.title)} class="mb-4" />
-              <p set:html={markdownify(feature.content)} class="mb-8 text-lg" />
-              <ul>
-                {feature.bulletpoints.map((bullet: string) => (
-                  <li class="relative mb-4 pl-6">
-                    <FaCheck className={"absolute left-0 top-1.5"} />
-                    <span set:html={markdownify(bullet)} />
-                  </li>
-                ))}
-              </ul>
-              {feature.button.enable && (
-                <a class="btn btn-primary mt-5" href={feature.button.link}>
-                  {feature.button.label}
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-    ))
-  }
-  <!-- /Features -->
-
-  <Testimonial testimonial={testimonial} />
-  <CallToAction call_to_action={call_to_action} />
+    </section>
+  </div>
 </Base>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const hero = document.querySelector<HTMLElement>("#tower");
+    if (!hero) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const move = (x: number, y: number) => {
+      hero.style.setProperty("--x", x + "px");
+      hero.style.setProperty("--y", y + "px");
+    };
+    hero.onpointermove = (e) => {
+      if (reduced.matches || e.pointerType === "touch") return;
+      const r = hero.getBoundingClientRect();
+      move(
+        ((e.clientX - r.left) / r.width - 0.5) * 20,
+        ((e.clientY - r.top) / r.height - 0.5) * 12,
+      );
+    };
+    hero.onpointerleave = () => move(0, 0);
+    const light = hero.querySelector("button#light")!;
+    light.addEventListener("click", () => {
+      const lit = hero.classList.toggle("lit");
+      light.setAttribute("aria-pressed", String(lit));
+      light.textContent = lit ? "✦　收起星光" : "☽　点亮星空";
+    });
+    const draw = hero.querySelector<HTMLButtonElement>("#draw")!;
+    const picked = hero.querySelector<HTMLAnchorElement>("#picked")!;
+    const notes: [string, string][] = JSON.parse(draw.dataset.notes!);
+    draw.onclick = () => {
+      const index = Math.floor(Math.random() * notes.length);
+      const [id, title] = notes[index];
+      if (notes.length > 1) notes.splice(index, 1);
+      picked.href = "/blog/" + id;
+      picked.textContent = title + "　↗";
+      if (!reduced.matches)
+        picked.animate(
+          [
+            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          350,
+        );
+    };
+  });
+</script>
+<style>
+  #tower {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: clamp(470px, 41vw, 790px);
+    color: #fff9eb;
+    background: #081730;
+    --x: 0px;
+    --y: 0px;
+  }
+  .land,
+  .sparks,
+  #tower:before {
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+  }
+  .land {
+    object-fit: cover;
+    object-position: 76% top;
+    transform: translate(var(--x), var(--y)) scale(1.025);
+    transition: transform 0.45s ease-out;
+  }
+  #tower:before {
+    content: "";
+    background: linear-gradient(90deg, #031124b0, transparent 70%);
+    z-index: -2;
+  }
+  .sparks {
+    z-index: -1;
+    transform: translate(calc(-3 * var(--x)), calc(-3 * var(--y)));
+    transition: 0.6s;
+    opacity: 0.45;
+  }
+  .sparks i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 100%;
+    background: #fff7ce;
+    box-shadow: 0 0 7px 2px #ffce77;
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .lit .sparks {
+    opacity: 1;
+    background:
+      radial-gradient(ellipse at 70% 35%, #ffcc662b, transparent 42%),
+      linear-gradient(145deg, transparent 25%, #34ffd833, transparent 62%);
+  }
+  .lit i {
+    width: 5px;
+    height: 5px;
+    box-shadow:
+      0 0 12px 4px #ffc149,
+      12px -32px 2px #fff;
+  }
+  @keyframes float {
+    to {
+      transform: translate(16px, -52px);
+      opacity: 0.22;
+    }
+  }
+  .intro {
+    padding: 48px 0 18px;
+    margin-left: max(7vw, (100vw - 1180px)/2);
+    width: min(47vw, 620px);
+    text-shadow: 0 2px 10px #061428;
+  }
+  small {
+    font:
+      600 12px/1.5 Georgia,
+      serif;
+    letter-spacing: 0.19em;
+    color: #ffda94;
+  }
+  h1,
+  h2 {
+    font-family: "Songti SC", "STSong", serif;
+  }
+  h1 {
+    color: inherit;
+    font-size: clamp(36px, 4.6vw, 80px);
+    line-height: 1.35;
+    margin: 16px 0;
+  }
+  .intro p {
+    font-size: clamp(16px, 1.22vw, 21px);
+    max-width: 24em;
+    line-height: 1.9;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .actions a,
+  button {
+    padding: 11px 20px;
+    border: 1px solid #ffe5ae88;
+    border-radius: 7px;
+    background: #08172ba8;
+    font-size: 15px;
+    transition: 0.2s;
+  }
+  .actions a,
+  button:hover,
+  .lit #light {
+    color: #10203b;
+    background: #ffdb95;
+    text-shadow: none;
+  }
+  .actions a:hover {
+    background: #ffecc7;
+  }
+  #light {
+    position: absolute;
+    bottom: 22px;
+    right: 4%;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 30px;
+  }
+  .result {
+    min-height: 62px;
+    padding-top: 16px;
+    color: #ffe0a6;
+  }
+  #picked {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .library {
+    margin: auto;
+    width: min(86%, 1120px);
+    padding: 16px 0 64px;
+  }
+  .library section {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    gap: 28px;
+    padding: 52px 0;
+    border-bottom: 1px solid #8999ad44;
+    scroll-margin-top: 80px;
+  }
+  .library small {
+    color: #957036;
+  }
+  :global(.dark) .library small {
+    color: #ffd48b;
+  }
+  h2 {
+    font-size: 32px;
+    margin: 10px 0 16px;
+  }
+  .library p,
+  li {
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  .library a {
+    font-weight: 600;
+  }
+  .library a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 5em 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .entry a:first-child {
+    font:
+      italic 18px Georgia,
+      serif;
+    color: #997337;
+  }
+  :global(.dark) .entry a:first-child {
+    color: #ffda94;
+  }
+  summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-size: 18px;
+  }
+  ul {
+    list-style: disc;
+    margin-left: 1.2em;
+  }
+  @media (max-width: 760px) {
+    #tower {
+      align-items: end;
+      min-height: 640px;
+    }
+    .land {
+      height: 385px;
+      object-position: 89% top;
+    }
+    #tower:before {
+      background: linear-gradient(transparent 33%, #081730 59%);
+    }
+    .intro {
+      width: 90%;
+      margin: 0 auto;
+      padding: 290px 0 24px;
+    }
+    .intro p {
+      font-size: 15px;
+    }
+    h1 {
+      font-size: clamp(28px, 8.6vw, 46px);
+    }
+    .actions {
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .actions a,
+    button {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    #light {
+      left: 5%;
+      right: auto;
+      bottom: auto;
+      top: 20px;
+    }
+    .library section {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 32px 0;
+    }
+    .entry {
+      grid-template-columns: 3.6em 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sparks i {
+      animation: none;
+    }
+    .land,
+    .sparks,
+    button {
+      transition: none;
+    }
+  }
+</style>
