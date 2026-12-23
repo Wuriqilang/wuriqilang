@@ -64,7 +64,7 @@ export function experiment(
     };
     slider.oninput = () => read(true);
     read(false);
-    next("把这次读数交给咒书", 1, 0);
+    next("交给 Workflow 判断", 1, 0);
   }
   if (section === 0 && index === 1) {
     const data = [
@@ -180,7 +180,7 @@ export function experiment(
     const result = memory.decision;
     const v = result?.value ?? curve[memory.sample];
     const warn = result?.warn ?? v > 35;
-    area.innerHTML = `<div class="bench-caption"><span>${result ? "咒书上次运行" : "星盘采样"} · ${v}°C</span><span>${result ? status(warn) : "参考上限 35°C"}</span></div>
+    area.innerHTML = `<div class="bench-caption"><span>${result ? "工作流上次运行" : "设备采样"} · ${v}°C</span><span>${result ? status(warn) : "参考上限 35°C"}</span></div>
       <div class="diagram"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       <div class="tools"><button type="button" class="cast">＋ 添加仪表</button><button type="button" id="undo">撤销</button><button type="button" id="reset">重置</button></div>`;
     const board = $(".diagram");
@@ -292,7 +292,7 @@ export function experiment(
     populate();
   }
   if (section === 2 && index === 1) {
-    const lines = memory.modules ?? ["塔主自述", "研究笔记", "游戏室"];
+    const lines = memory.modules ?? ["关于塔主", "图书馆", "游乐场"];
     area.innerHTML =
       '<p class="bench-caption">点击上移，调整首页预览</p><div class="modules"></div>';
     const render = () => {

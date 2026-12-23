@@ -1,8 +1,8 @@
 ---
 banner:
-  title: 乌日其浪的法师塔
-  content: 我把做过的产品，藏进了桌上的三件法器。
-  image: /images/tower/observatory.webp
+  title: 乌日其浪的魔法塔
+  content: 沿着石阶进塔，找找我做过的产品、写下的笔记，还有一道通往游乐场的传送门。
+  image: /images/pixel/exterior.webp
 biography:
   lead: 我叫乌日其浪，是个喜欢给人做工具的程序员。
   paragraphs:

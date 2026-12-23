@@ -1,0 +1,1202 @@
+@font-face {
+  font-family: Tower;
+  src: url("/fonts/tower.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.quest {
+  --ink: #100d2e;
+  --gold: #ffdc8f;
+  --gem: #a3e9ff;
+  --px: Tower, "PingFang SC", sans-serif;
+  --bar: clamp(66px, 9vh, 96px);
+  min-height: 100svh;
+  color: #fff1d1;
+  background: #090a32;
+  font:
+    16px/1.65 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.quest :is(h1, h2, h3, b, strong, summary) {
+  font-family: var(--px);
+  color: inherit;
+  font-weight: 400;
+}
+.quest :is(a, button, summary) {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+.quest :is(a, button, input, summary, select, textarea):focus-visible {
+  outline: 3px solid #ffdc70;
+  outline-offset: 4px;
+}
+.quest :is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+.quest [hidden] {
+  display: none !important;
+}
+.quest [data-screen] {
+  min-height: 100svh;
+  position: relative;
+  outline: 0;
+}
+.quest [data-screen]:not(.landscape) {
+  background: radial-gradient(
+    ellipse at center,
+    #332667 0%,
+    #15133f 55%,
+    #080721 96%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--bar) 0 55px;
+}
+.quest .hud {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bar);
+  padding: 0 4%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  color: #fff2bf;
+  font: 21px/1 var(--px);
+  text-shadow:
+    0 3px #1b123c,
+    0 0 10px #150c3b;
+}
+.quest .hud :is(button, a) {
+  pointer-events: auto;
+}
+.quest .mark,
+.quest .hud nav,
+.quest .escape,
+.quest .sound {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.quest .mark {
+  letter-spacing: 0.09em;
+}
+.quest .mark svg {
+  width: 38px;
+  height: auto;
+  filter: drop-shadow(0 3px #0d093c);
+}
+.quest .hud nav {
+  gap: 1.35em;
+}
+.quest .sound {
+  background: #100f3bcf;
+  box-shadow:
+    0 0 0 2px #b5a8e4,
+    0 0 0 4px #161337,
+    0 4px 0 4px #0708276e;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+}
+.quest .sound[aria-pressed="true"] .muted,
+.quest .sound[aria-pressed="false"] .audible,
+.quest[data-zone="gate"] .escape,
+.quest:not([data-zone="gate"]) .mark,
+.quest[data-zone="about"] .keeper {
+  display: none;
+}
+.quest .hud :is(a, button):hover {
+  color: white;
+  filter: drop-shadow(0 0 6px #ffcf5b);
+}
+.quest .where {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, 3.6vh, 34px);
+}
+.quest .landscape {
+  height: 100svh;
+  min-height: 490px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #060a3c;
+}
+.quest .horizon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  min-width: 162svh;
+  height: 100%;
+  min-height: 56.25vw;
+  transform-origin: 71.5% 68%;
+  transition:
+    transform 0.48s cubic-bezier(0.4, 0, 0.7, 1),
+    filter 0.44s;
+}
+.quest .mountain {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  max-width: none;
+}
+.quest .lantern {
+  position: absolute;
+  top: 57%;
+  left: 64.5%;
+  width: 14%;
+  height: 21%;
+  background: radial-gradient(ellipse, #ffcc6999, transparent 67%);
+  animation: flicker 3s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+.quest .comet {
+  position: absolute;
+  top: 9%;
+  left: 32%;
+  width: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, #fff9ca, transparent);
+  animation: meteor 10s infinite;
+}
+@keyframes meteor {
+  0%,
+  57% {
+    opacity: 0;
+    transform: rotate(-22deg) translateX(95%);
+  }
+  59% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: rotate(-22deg) translateX(-190%);
+  }
+}
+@keyframes flicker {
+  0%,
+  75% {
+    opacity: 0.28;
+  }
+  35%,
+  85% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+.quest .approach {
+  position: absolute;
+  inset: 0;
+}
+.quest .title-screen {
+  position: absolute;
+  left: 9.4%;
+  width: 36%;
+  top: 46%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  color: #fff3c9;
+}
+.quest .constellation {
+  width: 58%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  font:
+    clamp(21px, 2vw, 34px) / 1 Georgia,
+    serif;
+  color: #ffe580;
+  text-shadow: 0 0 12px #ffbb43;
+  margin-bottom: 1.65vh;
+}
+.quest .constellation i {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f4c26f);
+  flex: 1;
+  position: relative;
+}
+.quest .constellation i:last-child {
+  transform: scaleX(-1);
+}
+.quest .constellation i:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #ffe797;
+  position: absolute;
+  right: 0;
+  top: -2px;
+  transform: rotate(45deg);
+}
+.quest .title-screen h1 {
+  font-size: clamp(30px, 3.8vw, 72px);
+  letter-spacing: 0.105em;
+  line-height: 1.15;
+  text-shadow:
+    0 4px #5c3874,
+    3px 6px #130e3b;
+  white-space: nowrap;
+}
+.quest .title-screen strong {
+  display: block;
+  margin: 0.13em auto 0;
+  letter-spacing: 0.04em;
+  font-size: clamp(76px, 9.5vw, 19vh);
+  line-height: 1.12;
+  color: #ffdf84;
+  filter: drop-shadow(0 4px #210e49) drop-shadow(0 0 18px #28134588);
+  text-shadow:
+    0 -0.017em #fff5c0,
+    0 0.034em #c87237,
+    0.021em 0.056em #873e50,
+    0.049em 0.083em #281145;
+}
+.quest .pixel-btn {
+  font: clamp(24px, 2.05vw, 38px) / 1 var(--px);
+  color: #45243b;
+  letter-spacing: 0.08em;
+  position: relative;
+  display: inline-flex;
+  gap: 0.62em;
+  justify-content: center;
+  align-items: center;
+  background: #ffcd65;
+  border: 3px solid #522342;
+  box-shadow:
+    inset 0 4px #fff3bf,
+    inset 0 -5px #e19036,
+    0 0 0 3px #ffe2a0,
+    0 0 0 7px #20113b,
+    0 7px 0 6px #100c2ba6;
+  padding: 0.6em 1.2em 0.68em;
+  transition: transform 0.14s;
+  pointer-events: auto;
+}
+.quest .enter {
+  margin-top: 7vh;
+}
+.quest .play-mark {
+  background: currentColor;
+  width: 0.58em;
+  height: 0.76em;
+  clip-path: polygon(
+    0 0,
+    25% 0,
+    25% 12%,
+    50% 12%,
+    50% 25%,
+    75% 25%,
+    75% 38%,
+    100% 38%,
+    100% 62%,
+    75% 62%,
+    75% 75%,
+    50% 75%,
+    50% 88%,
+    25% 88%,
+    25% 100%,
+    0 100%
+  );
+}
+.quest .pixel-btn:hover {
+  transform: translateY(-4px);
+  background: #ffe080;
+}
+.quest .pixel-btn:active {
+  transform: translateY(3px);
+}
+.quest .landscape footer {
+  position: absolute;
+  left: 4%;
+  bottom: 2.5%;
+  font: 12px/1.5 sans-serif;
+  color: #dbdfffbd;
+  text-shadow: 1px 2px 3px #050522;
+}
+.quest[data-transit="gate"] .horizon {
+  transform: scale(2.25);
+  filter: brightness(1.75);
+}
+.quest[data-transit="gate"] .title-screen {
+  opacity: 0;
+}
+.quest .fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.quest .fireflies i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff5b2;
+  box-shadow: 0 0 8px #ffe48b;
+  animation: drift linear infinite;
+}
+.quest .fireflies i:nth-child(5n) {
+  box-shadow:
+    0 3px #fff2b8,
+    0 -3px #fff2b8,
+    3px 0 #fff2b8,
+    -3px 0 #fff2b8,
+    0 0 8px #ffdd80;
+}
+.quest:not(:is([data-zone="gate"], [data-zone="tower"], [data-zone="forge"]))
+  .fireflies {
+  display: none;
+}
+@keyframes drift {
+  from {
+    transform: translate(0, 32px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translate(16px, -25px);
+    opacity: 0;
+  }
+}
+.quest .plan,
+.quest .cabinet {
+  width: min(97vw, calc((100svh - var(--bar) - 68px) * 1.5));
+  min-width: min(700px, 97vw);
+  aspect-ratio: 1.5;
+  position: relative;
+  flex-shrink: 0;
+  filter: drop-shadow(0 9px 24px #05031d9e);
+  transition:
+    transform 0.4s,
+    filter 0.4s;
+}
+.quest .plan img,
+.quest .cabinet img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.quest .cabinet {
+  outline: 3px solid #bc8457;
+  box-shadow: 0 0 0 7px #1a0a21;
+}
+.quest .room-point,
+.quest .cabinet button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  height: 33%;
+  width: 36%;
+  transform: translate(-50%, -94%);
+  color: #fff1ce;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.quest .room-point span,
+.quest .cabinet button span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  position: relative;
+  padding: 6px 14px;
+  background: #100d27ed;
+  box-shadow:
+    0 0 0 2px var(--tint),
+    0 0 0 5px #110c26,
+    0 5px 0 5px #13072873;
+  white-space: nowrap;
+  transition: transform 0.16s;
+  line-height: 1.25;
+}
+.quest .room-point b,
+.quest .cabinet button span {
+  font-size: clamp(20px, 2.8vh, 32px);
+  color: var(--tint);
+}
+.quest .room-point small {
+  font: 14px/1.3 sans-serif;
+}
+.quest .room-point:is(:hover, :focus-visible, .chosen) span,
+.quest .cabinet button:is(:hover, :focus-visible) span {
+  transform: translateY(-5px);
+  background: #352258;
+  filter: drop-shadow(0 0 9px var(--tint));
+}
+.quest .room-point:is(:hover, :focus-visible, .chosen) span:before,
+.quest .cabinet button:is(:hover, :focus-visible) span:before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  top: -21px;
+  border: 8px solid transparent;
+  border-top: 10px solid #ffdb74;
+  animation: float 0.6s steps(3) infinite alternate;
+}
+.quest .point-portal {
+  width: 20%;
+  height: 24%;
+}
+.quest .point-portal span {
+  display: grid;
+  text-align: center;
+  gap: 1px;
+  transform: translateY(42%);
+}
+.quest .point-portal:is(:hover, :focus-visible, .chosen) span {
+  transform: translateY(34%);
+}
+.quest .vortex {
+  position: absolute;
+  left: 50%;
+  top: 45.5%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 10%;
+  height: 11%;
+  box-shadow:
+    inset 0 0 20px #dfb2ff,
+    0 0 42px #ca54ff;
+  background: radial-gradient(#fee4ff77, transparent);
+  animation: flicker 1.8s infinite alternate;
+}
+.quest[data-transit="portal"] .plan {
+  transform: scale(2);
+  filter: brightness(2.3) saturate(1.8);
+}
+.quest[data-transit]:not([data-transit="portal"]) .plan {
+  transform: scale(1.06);
+  filter: brightness(1.3);
+}
+.quest #wanderer {
+  position: absolute;
+  left: 50%;
+  top: 84%;
+  width: 5.65%;
+  transform: translate(-50%, -91%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px #1b103568);
+}
+.quest #wanderer:before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  bottom: -4%;
+  width: 80%;
+  height: 17%;
+  background: #0e0929a8;
+  border-radius: 50%;
+}
+.quest #wanderer svg {
+  width: 100%;
+  height: auto;
+  position: relative;
+  animation: float 1.5s steps(3) infinite alternate;
+}
+.quest #wanderer.walking svg {
+  animation: stride 0.12s steps(2) alternate infinite;
+}
+@keyframes float {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes stride {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+.quest .directions,
+.quest .bench {
+  position: absolute;
+  bottom: 1.7vh;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  color: #e5ddfa;
+  font-size: 15px;
+}
+.quest .directions em {
+  font: 13px var(--px);
+  color: var(--gold);
+}
+.quest .small-map,
+.quest .artifacts {
+  display: none;
+}
+.quest .cabinet button {
+  --tint: #ffdd96;
+  width: 23%;
+  height: 35%;
+  transform: translate(-50%, -94%);
+}
+.quest .cabinet button span {
+  padding: 3px 12px;
+  font: clamp(16px, 2.6vh, 26px) / 1.15 var(--px);
+  box-shadow: none;
+  background: #33191c9c;
+  text-shadow: 2px 2px #200a10;
+}
+.quest .bench a,
+.quest .bench button {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quest .folio,
+.quest .relic {
+  border: 3px solid #42293a;
+  outline: 3px solid #e9be72;
+  background: #151332;
+  box-shadow:
+    0 0 0 8px #100c29,
+    0 18px 35px #060316ab;
+  color: #f8f4ff;
+}
+.quest .folio {
+  width: min(1080px, 90vw);
+  height: min(780px, 100svh - var(--bar) - 55px);
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+}
+.quest .folio aside {
+  position: relative;
+  padding: 0 27px 24px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-height: 0;
+  background: linear-gradient(#281b49, #211835);
+  border-right: 2px solid #e9be7266;
+}
+.quest .vista {
+  width: calc(100% + 54px);
+  height: 48%;
+  background: url("/images/pixel/atrium.webp") 100% 0/255% auto no-repeat;
+  border-bottom: 3px solid var(--gold);
+  image-rendering: pixelated;
+}
+.quest [data-screen="tools"] .vista {
+  background-position: 0% 100%;
+}
+.quest [data-screen="library"] .vista {
+  background-position: 100% 100%;
+}
+.quest [data-screen="about"] .vista {
+  background-image: url("/images/pixel/exterior.webp");
+  background-position: 91% 28%;
+  background-size: cover;
+}
+.quest .crest {
+  font: 27px/34px Georgia;
+  color: var(--gold);
+  background: #211835;
+  transform: translateY(-50%) rotate(45deg);
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+}
+.quest .folio h2,
+.quest .relic h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.2;
+  color: var(--tint);
+}
+.quest .folio aside p {
+  line-height: 1.8;
+  font-size: 16px;
+  margin: 1.1em 0;
+  color: #eae3f1;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.quest .side-link,
+.quest .letter a {
+  color: var(--gold);
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.quest .reading-room {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px 0 10px;
+}
+.quest .tabs,
+.quest .photos,
+.quest .copyline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quest .tabs {
+  margin: 0 5% 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ada7dd52;
+}
+.quest .tabs :is(button, a),
+.quest .photos button,
+.quest .chip,
+.quest .to-original {
+  padding: 6px 12px;
+  line-height: 1.4;
+  font-size: 15px;
+  color: #e8e4fa;
+  background: #2b294c;
+}
+.quest .tabs a {
+  margin-left: auto;
+  color: var(--gold);
+}
+.quest .reading-room [aria-pressed="true"],
+.quest .photos [aria-pressed="true"],
+.quest .chip {
+  background: var(--tint);
+  color: #1a1031;
+  font-weight: 600;
+}
+.quest .tabs :is(a, button):hover,
+.quest .photos button:hover,
+.quest .chip:hover {
+  box-shadow: 0 0 0 2px var(--tint);
+}
+.quest .scroll {
+  padding: 0 5% 15px;
+  overflow: auto;
+  scrollbar-color: #71608e transparent;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.quest .spell,
+.quest .resource {
+  display: block;
+  position: relative;
+  padding: 18px 32px 18px 0;
+  border-bottom: 1px solid #ada7dd40;
+}
+.quest .spell {
+  padding-right: 0;
+}
+.quest .resource p {
+  font-size: 15px;
+  color: #cfccdf;
+  margin: 4px 0 0;
+}
+.quest .resource b,
+.quest .spell summary {
+  font:
+    600 18px/1.5 "PingFang SC",
+    sans-serif;
+  color: #fff4e3;
+  list-style: none;
+}
+.quest .spell summary::-webkit-details-marker {
+  display: none;
+}
+.quest .resource:is(:hover, :focus-visible) b,
+.quest .spell[open] summary,
+.quest .spell summary:hover {
+  color: var(--tint);
+}
+.quest .resource small,
+.quest .spell small {
+  font: 400 14px/1.45 sans-serif;
+  color: var(--tint);
+  margin-left: 12px;
+}
+.quest .resource.book small {
+  display: block;
+  margin: 0 0 5px;
+}
+.quest .spell small {
+  margin: 0 15px 0 0;
+}
+.quest .spell summary:after,
+.quest .resource:after {
+  content: "↗";
+  position: absolute;
+  right: 4px;
+  top: 18px;
+  color: var(--tint);
+  font-size: 20px;
+}
+.quest .spell summary:after {
+  content: "+";
+}
+.quest .spell[open] summary:after {
+  content: "–";
+}
+.quest .spell textarea,
+.quest #find-book,
+.quest .relic select {
+  background: #0d0c24;
+  color: #f1ebff;
+  border: 1px solid #575177;
+  line-height: 1.75;
+  padding: 12px 14px;
+  width: 100%;
+  resize: vertical;
+  display: block;
+  margin: 14px 0;
+}
+.quest #find-book {
+  width: 90%;
+  margin: 4px auto;
+  padding: 8px 14px;
+}
+.quest .none {
+  margin-top: 1em;
+}
+.quest .copyline {
+  justify-content: space-between;
+  color: var(--tint);
+}
+.quest .letter {
+  margin: auto 0;
+  padding: 6%;
+}
+.quest .letter h3 {
+  font-size: 26px;
+  color: var(--gold);
+  line-height: 1.5;
+}
+.quest .letter p {
+  line-height: 2;
+  margin: 1.15em 0;
+}
+.quest .letter a {
+  display: inline-block;
+  margin-right: 1.5em;
+}
+.quest .relic {
+  --tint: #ffdc8f;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(800px, 91vw);
+  max-height: 90dvh;
+  overflow: visible;
+}
+.quest .relic[open] {
+  display: flex;
+  flex-direction: column;
+}
+.quest .relic::backdrop {
+  background: #06041cce;
+}
+.quest .relic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #281e38;
+  border-bottom: 1px solid #ffd5825e;
+  padding: 10px 4%;
+}
+.quest .relic-head button {
+  font-size: 30px;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  color: var(--gold);
+}
+.quest .relic-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 4% 24px;
+}
+.quest .role {
+  color: var(--gold);
+  font-size: 14px;
+}
+.quest .story {
+  line-height: 1.8;
+  margin: 8px 0 15px;
+}
+.quest .shot {
+  display: block;
+  background: #07051c;
+  cursor: zoom-in;
+}
+.quest .shot img {
+  margin: auto;
+  max-height: 45dvh;
+  width: 100%;
+  object-fit: contain;
+}
+.quest .status {
+  font-size: 14px;
+  color: #dad6ec;
+}
+.quest .photos {
+  margin: 15px 0;
+}
+.quest .relic #experiment {
+  padding: 1rem;
+  background: #090922;
+  max-width: 475px;
+  margin: 12px auto;
+}
+.quest #demonstrator > p {
+  color: #ddd8ec;
+  font-size: 14px;
+}
+.quest #demonstrator select {
+  width: 100%;
+  color: white;
+}
+.quest .plain {
+  position: fixed;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #ffda97;
+  background: #16143b;
+  padding: 12px;
+  z-index: 9;
+}
+@media (max-aspect-ratio: 6/5) {
+  .quest .landscape {
+    min-height: 550px;
+  }
+  .quest .horizon {
+    top: auto;
+    bottom: 0;
+    right: min(0px, calc(50% - 34.72svh));
+    left: auto;
+    width: max(112svh, 110vw);
+    height: max(63svh, 61.88vw);
+    min-width: 0;
+    min-height: 0;
+  }
+  .quest .horizon:after {
+    content: "";
+    position: absolute;
+    inset: -1px 0 0;
+    background: linear-gradient(
+      #060a3c 0,
+      transparent 9%,
+      transparent 75%,
+      #03031e82 98%
+    );
+  }
+  .quest .title-screen {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    transform: none;
+    padding-top: clamp(80px, 13svh, 14svh);
+  }
+  .quest .constellation {
+    display: none;
+  }
+  .quest .title-screen h1 {
+    font-size: min(7vw, 5svh);
+  }
+  .quest .title-screen strong {
+    font-size: min(17vw, 11svh);
+  }
+  .quest .enter {
+    margin: 0;
+    position: absolute;
+    bottom: 10svh;
+    min-width: 195px;
+  }
+  .quest .landscape footer {
+    left: 0;
+    width: 100%;
+    text-align: center;
+    bottom: 1.4svh;
+  }
+  .quest .horizon .comet {
+    top: 15%;
+    left: 31%;
+  }
+}
+@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+  .quest {
+    --bar: 70px;
+  }
+  .quest .hud {
+    font-size: 18px;
+    padding-inline: 5%;
+  }
+  .quest .hud nav {
+    gap: 17px;
+  }
+  .quest .sound {
+    width: 29px;
+    height: 29px;
+  }
+  .quest .mark {
+    gap: 7px;
+    font-size: 17px;
+  }
+  .quest .mark svg {
+    width: 31px;
+  }
+  .quest .where {
+    font-size: 23px;
+  }
+  .quest .room-point span {
+    padding: 4px 7px;
+  }
+  .quest .room-point b {
+    font-size: 18px;
+  }
+  .quest .room-point small {
+    display: none;
+  }
+  .quest .cabinet button span {
+    font-size: 16px;
+  }
+  .quest .folio {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100svh - var(--bar) - 30px);
+  }
+  .quest .folio aside {
+    display: flex;
+    flex-direction: row;
+    padding: 0 18px 0 0;
+    gap: 14px;
+    height: 72px;
+    overflow: hidden;
+    border-bottom: 1px solid #e9be7266;
+  }
+  .quest .vista {
+    width: 94px;
+    height: 100%;
+    border: 0;
+    border-right: 1px solid #e9be7266;
+  }
+  .quest .crest,
+  .quest .folio aside p {
+    display: none;
+  }
+  .quest .folio h2 {
+    font-size: 26px;
+  }
+  .quest .side-link {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .quest .reading-room {
+    padding-top: 12px;
+  }
+  .quest [data-screen].wing {
+    padding-bottom: 24px;
+  }
+  .quest .tabs {
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+  .quest .tabs :is(button, a) {
+    padding: 5px 9px;
+    font-size: 14px;
+  }
+  .quest .spell textarea {
+    font-size: 16px;
+  }
+  .quest .letter h3 {
+    font-size: 23px;
+  }
+  .quest .letter p {
+    line-height: 1.85;
+  }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 620px) {
+  .quest [data-screen].floor,
+  .quest [data-screen].forge {
+    padding-bottom: 32px;
+    gap: min(4vh, 30px);
+  }
+  .quest .directions,
+  .quest .bench span {
+    display: none;
+  }
+  .quest .small-map,
+  .quest .artifacts {
+    z-index: 1;
+    width: min(91%, 680px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quest :is(.small-map a, .artifacts button) {
+    padding: 9px;
+    background: #221b45;
+    border: 2px solid #665184;
+    box-shadow: 0 3px #060519;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    line-height: 1.3;
+    color: #dcd7ed;
+    font-size: 14px;
+  }
+  .quest :is(.small-map a, .artifacts button) b {
+    color: var(--tint, var(--gold));
+    font-size: 21px;
+    margin-bottom: 2px;
+  }
+  .quest .small-map a:last-child,
+  .quest .artifacts button:last-child {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1em;
+  }
+  .quest .room-point b {
+    font-size: clamp(13px, 3.7vw, 21px);
+  }
+  .quest .room-point span {
+    box-shadow:
+      0 0 0 1px var(--tint),
+      0 0 0 3px var(--ink);
+    padding: 3px 5px;
+  }
+  .quest .point-portal {
+    width: 21%;
+  }
+  .quest .bench {
+    position: static;
+    gap: 2em;
+  }
+  .quest .cabinet {
+    max-width: 94vw;
+    min-width: 0;
+    width: min(94vw, 720px);
+  }
+  .quest .cabinet button span {
+    font-size: clamp(11px, 2.8vw, 18px);
+    padding: 1px 2px;
+  }
+  .quest #wanderer {
+    width: 7.5%;
+  }
+}
+@media (max-width: 580px) {
+  .quest:not([data-zone="gate"]) .keeper {
+    display: none;
+  }
+  .quest .escape {
+    font-size: 16px;
+  }
+  .quest .hud {
+    font-size: 17px;
+  }
+  .quest .tabs {
+    margin-inline: 4%;
+  }
+  .quest .folio {
+    width: 92vw;
+  }
+  .quest .folio aside {
+    padding-right: 9px;
+    gap: 9px;
+    height: 61px;
+  }
+  .quest .vista {
+    width: 72px;
+  }
+  .quest .folio h2 {
+    font-size: 22px;
+  }
+  .quest .tabs :is(button, a) {
+    padding: 5px 7px;
+    font-size: 13px;
+  }
+  .quest .spell summary,
+  .quest .resource b {
+    font-size: 16px;
+  }
+  .quest .resource small {
+    display: block;
+    margin: 5px 0;
+  }
+  .quest .spell {
+    padding-block: 15px;
+  }
+  .quest .copyline,
+  .quest .story {
+    font-size: 15px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .quest {
+    --bar: 52px;
+  }
+  .quest .landscape {
+    height: 100svh;
+    min-height: 340px;
+  }
+  .quest .title-screen h1 {
+    font-size: 6vh;
+  }
+  .quest .title-screen strong {
+    font-size: 16vh;
+  }
+  .quest .enter {
+    font-size: 20px;
+  }
+  .quest .plan,
+  .quest .cabinet {
+    min-width: 0;
+    width: min(94vw, calc((100svh - 100px) * 1.5));
+  }
+  .quest .folio {
+    min-height: 320px;
+  }
+  .quest .room-point b,
+  .quest .cabinet button span {
+    font-size: 14px;
+  }
+  .quest .room-point small {
+    display: none;
+  }
+  .quest .directions,
+  .quest .bench {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest *,
+  .quest *:before,
+  .quest *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

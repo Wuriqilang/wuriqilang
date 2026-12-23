@@ -1,0 +1,148 @@
+---
+const { id } = Astro.props;
+const experiments = {
+  "agent-repeat": {
+    title: "八次尝试中，成功几次？",
+    min: 0,
+    max: 8,
+    start: 6,
+    unit: "次",
+    legend: "不放回抽取四次，共有 70 种组合。",
+  },
+  "kv-cache-ledger": {
+    title: "十个请求能共用多长的前缀？",
+    min: 0,
+    max: 8,
+    start: 6,
+    unit: "K",
+    legend:
+      "每路 8K，1K 按 1024 个 token 计算。假设每个 token 占 128 KiB，共用的前缀只存一份。",
+  },
+  "qwen-image-layered": {
+    title: "把前景移开，底色还有多亮？",
+    min: 0,
+    max: 100,
+    start: 40,
+    unit: "",
+    legend:
+      "固定前景不透明度为 50%，调节背景灰度。前景自动反向调整，让结果保持在 100。",
+  },
+};
+const lab = experiments[id as keyof typeof experiments];
+---
+
+{
+  lab && (
+    <tower-experiment data-kind={id} data-unit={lab.unit}>
+      <label for="lab-control">{lab.title}</label>
+      <p>{lab.legend}</p>
+      <div class="control">
+        <>
+          <input
+            type="range"
+            min={lab.min}
+            max={lab.max}
+            value={lab.start}
+            id="lab-control"
+          />
+          <b />
+        </>
+      </div>
+      <div class="swatches" aria-hidden="true">
+        {[1, 2, 3].map(() => (
+          <span />
+        ))}
+      </div>
+      <output for="lab-control" />
+    </tower-experiment>
+  )
+}
+<script>
+  class TowerExperiment extends HTMLElement {
+    connectedCallback() {
+      const slider = this.querySelector("input")!;
+      const display = this.querySelector("output")!;
+      const samples = this.querySelectorAll("span");
+      const choose = (n: number) =>
+        n < 4 ? 0 : (n * (n - 1) * (n - 2) * (n - 3)) / 24;
+      const update = () => {
+        const v = Number(slider.value);
+        this.querySelector("b")!.textContent = v + this.dataset.unit!;
+        if (this.dataset.kind === "agent-repeat") {
+          display.textContent =
+            "至少一次成功　" +
+            (70 - choose(8 - v)) +
+            " / 70　　四次全对　" +
+            choose(v) +
+            " / 70";
+        } else if (this.dataset.kind === "kv-cache-ledger") {
+          const gib = (v + 10 * (8 - v)) / 8;
+          display.textContent =
+            "共享后 " + gib + " GiB　　比各存一份节省 " + (10 - gib) + " GiB";
+        } else {
+          const values = [200 - v, v, 100];
+          samples.forEach(
+            (s, i) =>
+              (s.style.backgroundColor =
+                "rgb(" + Array(3).fill(values[i]).join(",") + ")"),
+          );
+          display.textContent =
+            "前景 " + values[0] + "　　背景 " + v + "　　合成 100";
+        }
+      };
+      slider.oninput = update;
+      update();
+    }
+  }
+  if (!customElements.get("tower-experiment"))
+    customElements.define("tower-experiment", TowerExperiment);
+</script>
+<style>
+  tower-experiment {
+    display: block;
+    background: #1a1839;
+    color: #fff4d4;
+    padding: 1.4em 1.6em;
+    border-left: 5px solid #edbf71;
+    margin: 0 0 2rem;
+    line-height: 1.8;
+  }
+  tower-experiment label {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  tower-experiment p {
+    color: #dcd8f0;
+    font-size: 15px;
+    margin: 0.5em 0;
+  }
+  .control {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 0.6em 0;
+  }
+  .control b {
+    min-width: 3ch;
+  }
+  .control input {
+    flex: 1;
+    min-width: 0;
+    accent-color: #ffd689;
+    cursor: pointer;
+  }
+  output {
+    display: block;
+    color: #ffdc8f;
+  }
+  .swatches {
+    display: none;
+  }
+  [data-kind="qwen-image-layered"] .swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    height: 50px;
+    margin: 1em 0;
+  }
+</style>

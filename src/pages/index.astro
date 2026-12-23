@@ -2,268 +2,410 @@
 import Base from "@/layouts/Base.astro";
 import { getEntry } from "astro:content";
 import { getSinglePage } from "@/lib/contentParser.astro";
-import { rooms } from "@/tower/rooms";
-import "../tower/style.css";
-
+import Mage from "../pixel/Mage.astro";
+import {
+  destinations,
+  works,
+  spells,
+  skills,
+  tools,
+} from "../pixel/collection";
+import { rooms } from "../tower/rooms";
+import "../tower/experiments.css";
+import "../pixel/tower.css";
 const { banner, biography } = (await getEntry("homepage", "-index"))!.data;
 const notes = await getSinglePage("blog");
-const picks = [
-  "claude-project-deal",
-  "agent-recall",
-  "web-scale",
-  "go-append",
-].map((id) => notes.find((p) => p.id === id)!);
+const books = notes.sort(
+  (a, b) =>
+    (a.data.part ?? 999) - (b.data.part ?? 999) ||
+    (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
+);
+const picks = books.filter((p) => p.data.series);
+const categories = [...new Set(tools.map(([c]) => c))];
+const colors = destinations.map((d) => d.color);
 ---
 
 <Base
   title={banner.title}
+  description={banner.content}
   image={banner.image}
-  description={biography.lead + biography.paragraphs[1]}
+  canonical="https://wuriqilang.com/"
   immersive
 >
-  <mage-room class="arcana">
-    <section id="tower" aria-label="法师塔的书房">
-      <img src={banner.image} fetchpriority="high" class="chamber" alt="" />
-      <div class="aurora" aria-hidden="true"></div>
-      <div class="poster" aria-hidden="true"></div>
-      <canvas id="workbench" aria-hidden="true"></canvas>
-      <header class="tower-header">
-        <a class="monogram" href="/" aria-label="乌日其浪的法师塔首页">
-          <svg
-            width="42"
-            height="50"
-            viewBox="0 0 48 56"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path
-              d="M24 2v8m-4-5h8M18 45l1-18-7 3 12-20 12 20-7-3 1 18M14 46h20M19 27l5-4 5 4M24 31v6M17 50l7 3 7-3"
-            ></path>
-            <path
-              d="M13 13a18 18 0 0 0 1 30m20 0a18 18 0 0 0 1-30M9 38c-12-5 26-21 33-17 8 4-15 15-28 16"
-            ></path>
-          </svg>
-          <span>WURIQILANG</span>
-        </a>
-        <nav aria-label="站点导航">
-          <a href="#about">关于我</a>
-          <a href="/blog">研究笔记</a>
-          <a href="/game">游戏室</a>
-          <button
-            type="button"
-            data-search-trigger
-            aria-label="搜索文章"
-            title="搜索文章"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              ><circle cx="10" cy="10" r="7.3"></circle><path d="m16 16 6 6"
-              ></path></svg
-            >
-          </button>
-        </nav>
-      </header>
-      <div class="invitation">
-        <h1>{banner.title}</h1>
-        <p>{banner.content}</p>
+  <div class="quest" data-zone="gate">
+    <section class="landscape" data-screen="gate" aria-label="魔法塔外">
+      <div class="horizon">
+        <img
+          src={banner.image}
+          class="mountain"
+          alt="星空下的魔法塔，石阶一直通向亮着灯的木门"
+          width="1672"
+          height="941"
+          fetchpriority="high"
+        />
+        <i class="lantern"></i>
+        <i class="comet"></i>
       </div>
-      <div class="locations" role="group" aria-label="选择法器，探索项目">
+      <a href="#tower" class="approach" aria-label="沿石阶进塔" tabindex="-1"
+      ></a>
+      <div class="title-screen">
+        <div class="constellation" aria-hidden="true"><i></i>✦<i></i></div>
+        <h1>乌日其浪的<strong>魔法塔</strong></h1>
+        <a class="enter pixel-btn" href="#tower"
+          ><b class="play-mark" aria-hidden="true"></b>进入魔法塔</a
+        >
+      </div>
+      <footer>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"
+          >蒙ICP备 19002373号-1</a>
+      </footer>
+    </section>
+    <section data-screen="tower" class="floor" hidden aria-label="塔内大厅">
+      <div class="plan">
+        <img
+          class="stone"
+          src="/images/pixel/atrium.webp"
+          width="1536"
+          height="1024"
+          alt="四间工作室围着中央的传送门"
+          decoding="async"
+        />
+        <i class="vortex" aria-hidden="true"></i>
         {
-          rooms.map((room, i) => (
-            <button
-              type="button"
-              data-room={i}
-              aria-expanded="false"
-              aria-controls="project"
-              style={`--x:${22 + i * 28}%;--gem:${room.color}`}
+          destinations.map(({ key, title, note, x, y, color }, i) => (
+            <a
+              class={"room-point point-" + key}
+              data-walk={i}
+              style={`--x:${x}%;--y:${y}%;--tint:${color}`}
+              href={key === "portal" ? "/game/" : "#" + key}
+              aria-label={title + " · " + note}
+              data-astro-reload
             >
-              <span class="rune">
-                <i />
+              <span>
+                <>
+                  <b>{title}</b>
+                  <small>{note}</small>
+                </>
               </span>
-              <strong>{room.title}</strong>
-              <span class="pieces">{room.label}</span>
+            </a>
+          ))
+        }
+        <div id="wanderer" aria-hidden="true"><Mage /></div>
+      </div>
+      <div class="small-map" aria-label="房间列表">
+        {
+          destinations.map(({ key, title, note, color }, i) => (
+            <a
+              href={key === "portal" ? "/game/" : "#" + key}
+              data-walk={i}
+              style={"--tint:" + color}
+            >
+              <b>{title}</b>
+              {note}
+            </a>
+          ))
+        }
+      </div>
+      <p class="directions">点击房间探索 <em>◆</em> 方向键选择，回车进入</p>
+    </section>
+    <section data-screen="forge" class="forge" hidden aria-label="炼金造物">
+      <div class="cabinet">
+        <img
+          src="/images/pixel/forge.webp"
+          alt="陈列着五件炼金造物的木柜"
+          width="1536"
+          height="1024"
+          loading="lazy"
+        />
+        {
+          works.map((w, i) => (
+            <button
+              data-work={i}
+              aria-label={w.short + " · " + w.name}
+              style={`--x:${w.x}%;--y:${w.y}%`}
+            >
+              <span>{w.name}</span>
             </button>
           ))
         }
       </div>
-      <div class="mobile-browse">
-        <button type="button" data-step="-1" aria-label="上一件法器">‹</button>
-        <button type="button" data-step="1" aria-label="下一件法器">›</button>
+      <div class="artifacts">
+        {
+          works.map((w, i) => (
+            <button data-work={i}>
+              <b>{w.short}</b>
+              {w.name} ↗
+            </button>
+          ))
+        }
       </div>
-      <p class="instructions">
-        <svg
-          width="36"
-          height="16"
-          viewBox="0 0 36 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.3"
-          aria-hidden="true"
-          ><path d="m6 4-4 4 4 4M2 8h10m12 0h10m-4-4 4 4-4 4"></path><circle
-            cx="18"
-            cy="8"
-            r="3"></circle></svg
-        >
-        <span>拖动环视，点击法器探索</span>
-      </p>
-      <div class="utilities">
-        <button
-          id="light"
-          type="button"
-          aria-label="点亮星空"
-          title="点亮星空"
-          aria-pressed="false"
-        >
-          <svg
-            width="21"
-            height="21"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linejoin="round"
-            ><path
-              d="M19.4 15.9A9.1 9.1 0 0 1 8.1 4.6 9.25 9.25 0 1 0 19.4 15.9Z"
-            ></path><path
-              d="m16 3 1.1 3.9L21 8l-3.9 1.1L16 13l-1.1-3.9L11 8l3.9-1.1Z"
-            ></path></svg
-          >
-        </button>
-        <button
-          id="motion"
-          type="button"
-          aria-label="暂停动态效果"
-          title="暂停动态效果"
-          aria-pressed="false"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
-            ><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"></path><path
-              class="play"
-              d="M6 4v16l14-8z"></path></svg
-          >
-        </button>
-      </div>
-      <a class="descend" href="#about">认识塔主 <span>↓</span></a>
-      <section aria-label="作品手记" id="project" hidden>
-        <div class="project-top">
-          <button type="button" class="back" aria-label="返回书房"
-            >←　返回书房</button
-          >
-          <div class="jump">
-            <button type="button" data-step="-1" aria-label="上个房间">‹</button
-            >
-            <span id="room-title"></span>
-            <button type="button" data-step="1" aria-label="下个房间">›</button>
-          </div>
-        </div>
-        <div class="sheet">
-          <div class="project-index" role="group" aria-label="切换作品"></div>
-          <div class="entry-copy" aria-live="polite">
-            <h2 id="work-name"></h2><p class="work-tag"></p>
-            <p class="work-story"></p>
-          </div>
-          <div class="tryout"><h3>交互示意</h3><div id="experiment"></div></div>
-          <div class="project-links">
-            <button type="button" id="original">查看原图 ↗</button>
-            <a href="/blog/xiangmu">项目手记 →</a>
-          </div>
-        </div>
-      </section>
-      <dialog id="snapshot">
-        <form method="dialog">
-          <a href="#" target="_blank" rel="noopener noreferrer"
-            >在新窗口看原图 ↗</a
-          ><button type="submit" aria-label="关闭截图">关闭　×</button>
-        </form>
-        <img alt="" />
-        <p role="status"></p>
-      </dialog>
-      <noscript
-        ><a href="/blog/xiangmu" class="no-js">翻开塔主的项目手记 →</a
-        ></noscript
-      >
+      <nav class="bench">
+        <span>点选造物，翻看项目原图</span><button data-demo="0-0"
+          >动手试试</button
+        ><a href="/blog/xiangmu/">项目手记 ↗</a>
+      </nav>
     </section>
-    <section id="about" class="atelier">
-      <div class="chapter">
-        <div class="marginal">
-          <span>Ⅰ　/　塔主自述</span><h2>乌日其浪</h2><a href="/blog/xiangmu"
-            >读我的项目手记　↗</a>
-        </div>
-        <div class="letter">
-          <h3>{biography.lead}</h3>
-          {biography.paragraphs.map((p: string) => <p>{p}</p>)}
-          <a href="/game">去玩我做的游戏 →</a>
-        </div>
-      </div>
-      <div class="chapter catalogue">
-        <div class="marginal">
-          <span>Ⅱ　/　造物目录</span><h2>作品</h2><p>
-            随手挑一件，回桌边试试。
-          </p>
-        </div>
-        <div class="register">
-          {
-            rooms.map((r, i) => (
-              <div>
+    {
+      ["spells", "tools", "library", "about"].map((zone, j) => (
+        <section
+          class="wing"
+          data-screen={zone}
+          hidden
+          aria-label={
+            destinations[j + 1]?.title && j < 3
+              ? destinations[j + 1].title
+              : "关于塔主"
+          }
+          style={"--tint:" + (j < 3 ? colors[j + 1] : "#ffda87")}
+        >
+          <div class="folio">
+            <aside>
+              <>
+                <div class="vista" />
+                <div class="crest">✦</div>
+              </>
+              <h2>{["咒语研究", "魔法研究", "图书馆", "乌日其浪"][j]}</h2>
+              <p>
+                {
+                  [
+                    "写下要解决的问题，带一条咒语回去试试。",
+                    "按手头的任务，挑一件趁手的 AI 工具。",
+                    "我的编程笔记、AI 阅读和检索实验。",
+                    biography.lead,
+                  ][j]
+                }
+              </p>
+              {zone === "library" && (
+                <a class="side-link" href="/lab/retrieval/">
+                  去检索实验室 ↗
+                </a>
+              )}
+              {zone === "about" && (
+                <a
+                  class="side-link"
+                  href="https://github.com/Wuriqilang"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub ↗
+                </a>
+              )}
+            </aside>
+            <div class="reading-room">
+              {zone === "spells" && (
                 <>
-                  <h3>{r.title}</h3>
-                  <div>
-                    {r.projects.map((p, j) => (
-                      <button type="button" data-jump={`${i}-${j}`}>
-                        {p.name} ↗
-                      </button>
+                  <nav class="tabs" aria-label="咒语类型">
+                    <button data-filter="prompt" aria-pressed="true">
+                      Prompt · {spells.length}
+                    </button>
+                    <button data-filter="skill" aria-pressed="false">
+                      Skill · {skills.length}
+                    </button>
+                  </nav>
+                  <div class="scroll">
+                    {spells.map((s, i) => (
+                      <details data-group="prompt" class="spell" open={i === 0}>
+                        <summary>
+                          <small>{s.kind}</small>
+                          {s.title}
+                        </summary>
+                        <textarea aria-label={s.title} rows="6">
+                          {s.body}
+                        </textarea>
+                        <div class="copyline">
+                          <button data-reset={i}>还原</button>
+                          <button class="chip" data-copy>
+                            复制咒语
+                          </button>
+                        </div>
+                      </details>
+                    ))}
+                    {skills.map(([name, source, desc, url]) => (
+                      <a
+                        class="resource"
+                        data-group="skill"
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                      >
+                        <b>
+                          {name} <small>{source}</small>
+                        </b>
+                        <p>{desc}</p>
+                      </a>
                     ))}
                   </div>
                 </>
-              </div>
-            ))
-          }
-        </div>
+              )}
+              {zone === "tools" && (
+                <>
+                  <nav class="tabs" aria-label="AI 工具类别">
+                    {["全部", ...categories].map((c, i) => (
+                      <button data-filter={c} aria-pressed={String(i === 0)}>
+                        {c}
+                      </button>
+                    ))}
+                  </nav>
+                  <div class="scroll">
+                    {tools.map(([c, n, url, d]) => (
+                      <a
+                        class="resource"
+                        data-group={c}
+                        href={url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <b>
+                          {n}
+                          <small>{c}</small>
+                        </b>
+                        <p>{d}</p>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+              {zone === "library" && (
+                <>
+                  <nav class="tabs" aria-label="藏书分区">
+                    <button data-filter="picks" aria-pressed="true">
+                      精选 · {picks.length}
+                    </button>
+                    <button data-filter="archive" aria-pressed="false">
+                      旧文 · {books.length - picks.length}
+                    </button>
+                    <a href="/blog/">全部文章 ↗</a>
+                  </nav>
+                  <input
+                    id="find-book"
+                    type="search"
+                    placeholder="查找书名、主题或标签"
+                    aria-label="查找藏书"
+                  />
+                  <div class="scroll">
+                    {books.map(({ data, id }) => (
+                      <a
+                        class="resource book"
+                        data-group={data.series ? "picks" : "archive"}
+                        data-tags={data.tags.join(" ")}
+                        href={"/blog/" + id + "/"}
+                        hidden={!data.series}
+                      >
+                        <small>
+                          {data.categories[0]}　{data.date?.getFullYear()}
+                        </small>
+                        <b>{data.title}</b>
+                        {data.description && <p>{data.description}</p>}
+                      </a>
+                    ))}
+                    <p class="none" hidden>
+                      这层书架没找到，试试换个词或切换分区。
+                    </p>
+                  </div>
+                </>
+              )}
+              {zone === "about" && (
+                <div class="scroll letter">
+                  <h3>{biography.lead}</h3>
+                  {biography.paragraphs.map((t: string) => (
+                    <p>{t}</p>
+                  ))}
+                  <a href="/blog/xiangmu/">读我的项目手记 ↗</a>
+                  <a href="#forge">去看炼金造物 →</a>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+    <div class="fireflies" aria-hidden="true">
+      {
+        Array.from({ length: 40 }, (_, i) => (
+          <i
+            style={`left:${(i * 41.87 + 3) % 99}%;top:${(i * 23.58 + 8) % 94}%;animation-delay:-${i * 0.73}s;animation-duration:${4 + (i % 5)}s`}
+          />
+        ))
+      }
+    </div>
+    <header class="hud">
+      <a class="mark" href="#gate" aria-label="回到塔外"
+        ><Mage /><span>WURIQILANG</span></a
+      >
+      <a class="escape" href="#tower">← <span>返回大厅</span></a>
+      <b class="where" aria-live="polite"></b>
+      <nav>
+        <a href="#about" class="keeper">关于塔主</a>
+        <button
+          class="sound"
+          aria-label="开启音效"
+          title="开启音效"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="currentColor"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path d="M2 9H6V7H8V5H11V19H8V17H6V15H2Z"></path>
+            <path
+              class="muted"
+              d="M14 9h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2Z"></path>
+            <path
+              class="audible"
+              d="M14 8h2v8h-2ZM18 5h2v3h2v8h-2v3h-2v-3h2V8h-2Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <dialog class="relic" aria-labelledby="project-title">
+      <div class="relic-head">
+        <h2 id="project-title"></h2><form method="dialog">
+          <button aria-label="关闭">×</button>
+        </form>
       </div>
-      <div class="chapter">
-        <div class="marginal">
-          <span>Ⅲ　/　藏书阁</span><h2>研究笔记</h2><a href="/blog"
-            >全部 {notes.length} 篇　↗</a>
-        </div>
-        <div class="journal">
-          {
-            picks.map((p) => (
-              <a href={`/blog/${p.id}`}>
-                <span>{p.data.categories[0]}</span>
-                {p.data.title}
-              </a>
-            ))
-          }
-          <div class="draw-line">
-            <button
-              type="button"
-              id="draw"
-              data-notes={JSON.stringify(
-                notes.map((p) => [p.id, p.data.title]),
-              )}>✧　随机抽一篇</button
-            >
-            <span aria-live="polite"><a id="picked"></a></span>
+      <div class="relic-body">
+        <p class="role"></p><p class="story"></p>
+        <div id="originals">
+          <a class="shot" target="_blank" rel="noopener noreferrer"
+            ><img alt="" /></a
+          >
+          <p class="status" role="status"></p>
+          <div class="photos"></div>
+          <div class="copyline">
+            <a class="zoomlink" target="_blank" rel="noopener noreferrer"
+              >查看原图 ↗</a
+            ><button class="chip" data-demo="">动手试试</button>
           </div>
         </div>
+        <div id="demonstrator" hidden>
+          <select aria-label="选择交互示意"
+            >{
+              rooms.map((r, i) =>
+                r.projects.map((p, j) => (
+                  <option value={i + "-" + j}>{p.name}</option>
+                )),
+              )
+            }</select
+          >
+          <p>交互示意 · 本地模拟数据</p>
+          <div id="experiment"></div>
+          <button class="to-original">返回项目原图</button>
+        </div>
       </div>
-      <footer>
-        <a href="#tower">↑　回到书房</a><a href="https://github.com/wuriqilang"
-          >GitHub ↗</a
-        ><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"
-          >蒙ICP备 19002373号-1</a>
-      </footer>
-    </section>
-  </mage-room>
+    </dialog>
+    <noscript
+      ><nav class="plain">
+        <a href="/blog/">图书馆</a> · <a href="/game/">游乐场</a> · <a
+          href="/blog/xiangmu/">项目手记</a>
+      </nav></noscript
+    >
+  </div>
 </Base>
 <script>
-  import "../tower/controller";
+  import "../pixel/visit";
 </script>

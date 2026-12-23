@@ -85,7 +85,18 @@ const { title, meta_title, description, image, noindex, canonical } =
       )}
     />
 
-    <ClientRouter />
+    {!Astro.props.immersive && <ClientRouter />}
+    {
+      Astro.props.immersive && (
+        <link
+          rel="preload"
+          href="/fonts/tower.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
+      )
+    }
 
     <!-- author from config.json -->
     <meta name="author" content={config.metadata.meta_author} />

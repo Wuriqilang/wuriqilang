@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Wuriqilang's MageTower | 乌日其浪的法师塔",
+    "title": "乌日其浪的魔法塔",
     "base_url": "https://wuriqilang.com",
     "base_path": "/",
     "trailing_slash": false,
@@ -26,12 +26,12 @@
   },
   "navigation_button": {
     "enable": true,
-    "label": "Give me a Star!",
+    "label": "作者的 GitHub",
     "link": "https://github.com/wuriqilang"
   },
   "metadata": {
     "meta_author": "乌日其浪",
-    "meta_image": "/images/og-image.png",
-    "meta_description": "乌日其浪的法师塔,在这里研究失传已久的程序魔法"
+    "meta_image": "/images/pixel/exterior.webp",
+    "meta_description": "乌日其浪的魔法塔，收藏项目、编程笔记、AI 工具和独立游戏。"
   }
 }

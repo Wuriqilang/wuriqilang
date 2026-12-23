@@ -1,9 +1,9 @@
 ---
-title: "拖拽到一半，手指滑出画布了，谁来收拾残局？"
-description: "用五组输入重放拖拽。补上取消、丢失捕获和第二根手指，再决定一次操作应该留下几条撤销记录。"
+title: "点了一次星盘，为什么打开了第三个项目"
+description: "一次真实的触屏回归。沿着 pointerup 和 click 的目标往下查，看看新弹出的按钮怎样接走了同一根手指的点击。"
 date: 2026-12-23
-series: "前后端工程"
-part: 8
+series: "塔主精选"
+part: 7
 image: "/images/lab/web-pointer.svg"
 imageAlt: "一次拖动只准有一个结局。按下 记住指针 7 保存起点。移动 7 更新预览 忽略 8。正常松手 提交一次 丢失捕获不再提交。意外中断 撤销预览 历史不增加"
 author: "乌日其浪"
@@ -11,45 +11,53 @@ categories: ["前端拾遗"]
 tags: ["工程实践", "前端", "交互设计"]
 ---
 
-做拖拽，一开始大家都很有信心。按下的时候记个坐标，移动的时候加上差值，松开的时候把 dragging 改回 false。
+上一版法师塔的桌上放着星盘、咒书和炼金瓶。手机上先看到咒书，往右划，星盘转到正中间。点它应该打开第一个项目 Industry Eyes。
 
-触屏一上来，第二根手指往屏幕上一放。请问，dragging 现在是谁的？
+有一轮测试一直等不到温度曲线。截图里星盘端端正正，单看屏幕我以为射线没打中球。把事件目标和当前项目一起记下来，才发现面板开了，打开的是第三个项目“数据透明化平台”。
 
-## 先别急着画，拿事件序列做个测试
-
-下面用 d、m、u、c、l 分别代表按下、移动、松开、取消、丢失捕获。后面的数字是指针编号。只考虑单指拖拽，第二根手指进来不接管。
-
-```js
-function replay(seq){
-  let owner=null, moved=false, edits=0
-  for(const token of seq.split(" ")){
-    const op=token[0], id=token.slice(1)
-    if(op==="d" && owner===null){ owner=id; moved=false }
-    if(id!==owner) continue
-    if(op==="m") moved=true
-    if(op==="u" && moved) edits++
-    if("ucl".includes(op)) owner=null
-  }
-  return [edits,owner]
-}
-for(const s of ["d7 u7","d7 m7 u7 l7","d7 m7 c7",
-  "d7 m7 l7 u7","d7 d8 m7 u8 u7"]) console.log(s,replay(s))
-```
+这是当时 Chrome 触屏模拟里的一段记录。我把无关的列去掉了，坐标用 CSS 像素。
 
 ```text
-d7 u7 [ 0, null ]
-d7 m7 u7 l7 [ 1, null ]
-d7 m7 c7 [ 0, null ]
-d7 m7 l7 u7 [ 0, null ]
-d7 d8 m7 u8 u7 [ 1, null ]
+pointerdown    workbench    195 423
+pointerup      workbench    195 423
+click          （无 id）    195 423
+面板可见        true         数据透明化平台
 ```
 
-普通松手后跟着一次丢失捕获，不能写两条历史。反过来，捕获先丢，我这里选择取消预览。最后那条里，八号松开的时候七号还在干活，不能一刀切掉整个手势。
+同一对坐标，前两个事件落在画布上，最后那个事件换了目标。看过手机布局就懂了。面板从下面弹出来，第三个标签正好盖在手指离开的地方。
 
-## 把事件接回浏览器
+## 为什么此前的测试都过了
 
-按下时对真正负责拖动的元素调用 [setPointerCapture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture)，后续指针跑到元素边界以外，仍能把这一串动作送回来。它不能替你决定浏览器什么时候接手滚动。触摸区域要结合 [Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) 和 touch-action 设计，侧边栏能正常滚动跟画布能自由拖动都得保住。
+桌面版的作品面板从右边出现，离鼠标还远。更要命的是，我给测试浏览器配了手机尺寸和触摸能力，最后点画布那一下却用了 `mouse.click`。屏幕确实变窄了，输入设备还是鼠标。
 
-上面的 moved 也只是一个占位。鼠标轻轻抖一下，再回到原处，真实编辑器应该比较吸附后的起点和终点。两边相同，什么也别往历史栈里塞。
+换成 `touchscreen.tap`，横滑之后的第一次点按就能把问题带出来。再把每次命中后的项目标题记下来，才能看清页面已经往前走了两步。这条记录只说明当时的浏览器和布局确实出现了这个序列，换设备仍值得单独测。
 
-我觉得一个拖拽功能做得好，最舒服的地方是，手一滑，按一次撤销，正好回到我下手之前。中间那一百多个 move，用户从来没想过要挨个撤一遍。
+## 抬手的时候，先别把新按钮塞进来
+
+原来的 `pointerup` 既判断手势，又立即改界面。修复时把它们分开。抬手只保留命中哪件法器，等画布收到这次 [click](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event) 再打开面板。事件已经有了目标，新插入的按钮就接不到这次点击了。
+
+下面把[当时的实现](https://github.com/Wuriqilang/wuriqilang/blob/e898309/src/tower/controller.ts)缩到只剩这次交接。真实版本还会按指针编号跟踪位移，识别横滑并处理浏览器取消手势。
+
+```js
+let pending = -1
+function begin() { pending = -1 }
+function release(moved, hit) {
+  if (!moved) pending = hit
+}
+function click() {
+  if (pending < 0) return
+  const room = pending
+  pending = -1
+  console.log("打开", room)
+}
+begin(); release(false, 0); click(); click()
+begin(); release(true, 2); click()
+```
+
+这两行调用只应打印一次“打开 0”。清空放在执行动作之前，第二次 click 就没有可消费的命中。真机上如果浏览器为了滚动发出 [pointercancel](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event)，要清理正在跟踪的指针，别替用户提交一次拖动。
+
+## 这条测试我想多留一句断言
+
+“点击星盘，面板可见”在出错的版本也成立。更有用的写法是，滑到星盘，用触摸点中心，等交互结束，读当前项目的名称，再确认旁边两个标签都没有被选中。
+
+后来我把首页换成了像素塔，桌子撤了。这个用例还值得留。点一下陈列柜里的机械眼，弹出的应该是设备监控的第一张原图。至于手指下面多出来的“下一张”，那得等我再点一次。

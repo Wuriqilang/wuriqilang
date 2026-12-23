@@ -1,9 +1,9 @@
 ---
-title: "订单号还没到浏览器，Go 网关已经替它改了一位"
-description: "用三种方式读同一段 JSON。通用日志脱敏、协议转发和按字段计算，为什么不该共用一份 map。"
+title: "同一个订单号，经过 Go 网关以后少了 1"
+description: "追踪 9007199254740993 走过的三条路径，看看哪一次类型转换先丢了信息，以及为什么给前端加 BigInt 已经太晚。"
 date: 2026-12-23
-series: "前后端工程"
-part: 17
+series: "塔主精选"
+part: 9
 image: "/images/lab/go-number.svg"
 imageAlt: "同一串数字，经过三条路径。进入网关 9007199254740993。通用 map 9007199254740992。保留数字文本 9007199254740993。原始消息 9007199254740993"
 author: "乌日其浪"
@@ -11,62 +11,54 @@ categories: ["后端工程"]
 tags: ["工程实践", "Go", "JSON"]
 ---
 
-[前端那篇](/blog/web-json)说过，订单号到了 JavaScript 里有可能丢最后一位。于是我们打开浏览器的网络面板，看原始响应。坏消息，里面就已经错了。
+假设客服发过来一张截图。订单详情页末尾是 92，仓库贴纸末尾是 93。更糟的是，末尾 92 的那张订单也存在。
 
-去问负责订单的同学，他拿出一份服务日志。尾数明明是 3。
+听上去像前端面试题。JavaScript 的 Number 不能精确表示所有大整数，把订单号改成字符串就行。
 
-中间还有谁碰过它？
-
-## 写一个什么也不干的网关
+我想先请浏览器休息一下。下面这段程序只要有 Go 就能跑。
 
 ```go
 package main
 
 import (
-	"bytes"
-	"encoding/json"
-	"fmt"
+    "bytes"
+    "encoding/json"
+    "fmt"
 )
 
 func main() {
-	raw := []byte(`{"id":9007199254740993,"name":"a"}`)
-	var a, b map[string]any
-	var c map[string]json.RawMessage
-	if err := json.Unmarshal(raw, &a); err != nil {
-		panic(err)
-	}
-	d := json.NewDecoder(bytes.NewReader(raw))
-	d.UseNumber()
-	if err := d.Decode(&b); err != nil {
-		panic(err)
-	}
-	if err := json.Unmarshal(raw, &c); err != nil {
-		panic(err)
-	}
-	for _, v := range []any{a, b, c} {
-		out, err := json.Marshal(v)
-		if err != nil {
-			panic(err)
-		}
-		fmt.Println(string(out))
-	}
+    input := []byte(`{"id":9007199254740993}`)
+    for _, mode := range []string{"any", "number", "raw"} {
+        d := json.NewDecoder(bytes.NewReader(input))
+        var dst any = &map[string]any{}
+        if mode == "number" { d.UseNumber() }
+        if mode == "raw" { dst = &map[string]json.RawMessage{} }
+        if err := d.Decode(dst); err != nil { panic(err) }
+        b, err := json.Marshal(dst)
+        if err != nil { panic(err) }
+        fmt.Printf("%s %s\n", mode, b)
+    }
 }
 ```
 
-```text
-{"id":9007199254740992,"name":"a"}
-{"id":9007199254740993,"name":"a"}
-{"id":9007199254740993,"name":"a"}
-```
+第一行末尾是 92，后面两行是 93。常见的网关插件为了往消息里加一个追踪字段，会把整段 JSON 拆成通用 map，改一处，再拼回去。哪怕一行代码都没读过 id，它也可能被改掉。
 
-第一行已经改成了 2。程序连 id 字段叫什么都不知道，更没给它做过加减法。问题出在目标类型上。[encoding/json](https://pkg.go.dev/encoding/json) 把数字放进空接口，默认选用 float64。到序列化那一步，只能忠实地把手头这个近似值再写出来。
+## 信息第一次丢在哪里
 
-## 很少有网关真的什么也不干
+[encoding/json](https://pkg.go.dev/encoding/json#Unmarshal) 解码到空接口时，默认把 JSON 数字放进 float64。上面的整数刚好是 2 的 53 次方加一。在这个区间里，相邻的两个可表示整数是 9007199254740992 和 9007199254740994。中间那个落在正中央，按就近取偶的规则舍入到了前者。
 
-加一个追踪字段，过滤内部备注，或者为了记一份日志先解析再复用。同一个小动作放在所有接口前面，影响范围就比一段订单业务大多了。
+这一刻以后，92 和 93 进来，都可能得到同一份内存值。再转 int64、转字符串、发给支持大整数的客户端，谁也猜不出原来是哪一个。
 
-只关心顶层字段，可以把值保留成 RawMessage。需要按数字类型继续判断，UseNumber 让你把决定往后推。后面一旦又随手调了 Float64，刚才省下来的精度就全交回去了。明确知道它是范围内的整数，用有类型的结构体接，超出范围让解码报错，往往最省事。
+## 三个不同的接口约定
 
-这三种办法解决了网关改值的问题。输出的 JSON 里编号仍然是个裸数字，浏览器还有机会再错一次。要跨语言保住一个纯标识符，我倾向于把协议改成字符串，连样例也换成一串足够长的编号。
+**知道字段类型。** 如果这是订单服务自己的接口，订单号不参与算术，我更愿意把它定义成字符串。从产出方就加引号，前导零也能留下。已经有客户端按数字接收，就需要约定迁移时间，不能只改服务端结构体。
 
-还有一个边界，保住字段值跟保住原文的每个字节不一样。业务如果约定透明转发，解析一份副本做观察就好，真正发出去的那份原文别动。
+**还不知道这个数的用途。** 解到通用结构里用 [UseNumber](https://pkg.go.dev/encoding/json#Decoder.UseNumber)，先保留数字文本。确实要加减的时候再解析，检查范围。转回 JSON 仍是数字，浏览器如果照常 JSON.parse，问题会在下一站重演。
+
+**只负责转交。** 原样转发时可以直接保留请求体。需要读外层、内层不想过早解释时，RawMessage 可以延迟解码。但重新编码整个对象可能改变空白和字段顺序，别拿它承诺字节完全相同。
+
+## 回归测试里多放一个邻居
+
+只测一张大单，断言“查到了订单”，有可能一路绿灯。让末尾 92 和 93 两张单一起经过网关，给它们不同的收件人，再把返回结果按订单号建索引。最后检查索引里有两项，每个人还拿着自己的单。
+
+我更喜欢这个断言。以后谁把错误从 Go 挪到了浏览器，这个测试照样能抓到。

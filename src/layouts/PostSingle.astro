@@ -1,4 +1,7 @@
 ---
+import Mage from "../pixel/Mage.astro";
+import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
+import NotebookLab from "@/components/NotebookLab.astro";
 import { render } from "astro:content";
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
@@ -29,12 +32,32 @@ const { Content } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
 ---
 
+{
+  series && (
+    <header class="book-hud">
+      <nav>
+        <a href="/#library" data-astro-reload>
+          <Mage />← 图书馆
+        </a>
+        <div>
+          <>
+            <a href="/blog/">全部文章</a>
+            <button type="button" data-search-trigger>
+              搜索
+            </button>
+            <ThemeSwitcher />
+          </>
+        </div>
+      </nav>
+    </header>
+  )
+}
 <section class="section pt-7">
   <div class="container">
     <div class="row justify-center">
       <article class:list={["lg:col-10", { notebook: series }]}>
         {
-          image && (
+          !series && image && (
             <div class="mb-10">
               <img
                 src={image}
@@ -78,8 +101,34 @@ const { title, description, author, categories, image, date, tags } = post.data;
             {dateFormat(date)}
           </li>
         </ul>
+        {
+          !series && (
+            <a
+              href="/#library"
+              data-astro-reload
+              class="mb-6 inline-block underline"
+            >
+              ← 回塔内图书馆
+            </a>
+          )
+        }
+        {
+          series && image && (
+            <div class="mt-7 mb-7">
+              <img
+                src={image}
+                height={500}
+                width={1200}
+                alt={post.data.imageAlt ?? title}
+                class="w-full h-auto rounded"
+                fetchpriority="high"
+              />
+            </div>
+          )
+        }
         <div class="content mb-10">
           <Content />
+          <NotebookLab id={post.id} />
         </div>
         {
           series && (
@@ -150,6 +199,56 @@ const { title, description, author, categories, image, date, tags } = post.data;
 </section>
 
 <style>
+  @font-face {
+    font-family: Tower;
+    src: url(/fonts/tower.woff2) format("woff2");
+    font-display: swap;
+  }
+  .book-hud {
+    background: #151334;
+    border-bottom: 3px solid #ce9f57;
+    color: #fff0c8;
+  }
+  .book-hud nav,
+  .book-hud a,
+  .book-hud nav > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .book-hud nav {
+    width: min(calc(100% - 2.2rem), 47rem);
+    margin: auto;
+    justify-content: space-between;
+    min-height: 64px;
+  }
+  .book-hud nav > a {
+    font: 22px Tower;
+    gap: 0.5rem;
+  }
+  .book-hud nav > a :global(svg) {
+    width: 30px;
+  }
+  .book-hud a,
+  .book-hud button {
+    color: inherit;
+  }
+  .book-hud a:hover,
+  .book-hud button:hover {
+    color: #ffcd57;
+  }
+  .book-hud nav > div {
+    font-size: 14px;
+  }
+  @media (max-width: 390px) {
+    .book-hud nav > div {
+      gap: 10px;
+    }
+    .book-hud nav > a {
+      font-size: 19px;
+    }
+  }
+
   .notebook {
     max-width: 50rem;
     overflow-wrap: anywhere;

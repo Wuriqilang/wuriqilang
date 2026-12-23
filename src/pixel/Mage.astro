@@ -1,0 +1,63 @@
+---
+const sprite = [
+  "             xx      ",
+  "           xxbbx     ",
+  "         xxblwbx     ",
+  "        xblwwbbbx    ",
+  "       xblbbwxxbx    ",
+  "      xblbbbdx xx    ",
+  "      xbwbybbdx      ",
+  "    xxgyyggoooxxx    ",
+  "  xxllbbbbbbdddddxx  ",
+  " xbbbdddddddddpppppx ",
+  "  xxxppppppppppxxxx  ",
+  "    xppgpppgppx   g  ",
+  "    xppwpppwppx  gwg ",
+  "     xpppppppx   ogo ",
+  "    xgygggggygx   o  ",
+  "   xlbbygyybbbdx  o  ",
+  "  xlbbdbgydbbdddxoo  ",
+  "  xgydblgbddbbxgyxo  ",
+  "   xdbblgbbdddx   o  ",
+  "  xdlbbbybbddbdx  o  ",
+  "  xgyggggggggygx  o  ",
+  "   xxoooxxxooox   o  ",
+  "     xxx   xxx       ",
+];
+const colors = {
+  x: "#100c2b",
+  b: "#6450bd",
+  l: "#af9fff",
+  w: "#fffcce",
+  d: "#3e2f84",
+  g: "#ffba42",
+  y: "#ffed8b",
+  o: "#a55e2c",
+  p: "#211637",
+};
+---
+
+<svg
+  viewBox="0 0 21 23"
+  width="42"
+  height="46"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  {
+    Object.entries(colors).map(([color, fill]) => (
+      <path
+        fill={fill}
+        d={sprite
+          .map((row, y) =>
+            [...row]
+              .map((c, x) =>
+                c === color ? "M" + x + " " + y + "h1v1h-1z" : "",
+              )
+              .join(""),
+          )
+          .join("")}
+      />
+    ))
+  }
+</svg>

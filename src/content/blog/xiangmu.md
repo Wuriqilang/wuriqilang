@@ -10,7 +10,7 @@ imageAlt: 法师塔的藏书室，窗外是星空和远山
 
 我是乌日其浪，程序员。在阿里巴巴、字节跳动工作过。要是只给我看一张工作经历表，让我挑一段讲讲，我会从这张有点年头的图讲起。
 
-![Industry Eyes 设备智能管理系统的桌面界面](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153255940.png)
+![Industry Eyes 的桌面端界面](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589154078440.png)
 
 这是我在 2020 年写这篇文章时留下的截图。那时候我想，得把从 2014 年开始做过的项目、用过的框架、碰到的难点都记下来，免得以后忘了。现在回来翻，有些技术名字我已经很久不提了，倒是当时要解决的问题，换个地方又碰见了好几回。
 
@@ -22,7 +22,7 @@ imageAlt: 法师塔的藏书室，窗外是星空和远山
 
 我负责的 **Industry Eyes 设备智能管理系统**，就做设备监控、工艺监控和不良调查这几件事。从定需求、写程序到协调资源、推进使用，我都参与。桌面端用了 WinForms 和 LINQ，后面是 SQL Server，部分接口用 Spring Boot。遇到百万量级的数据，我把不少运算放到了客户端，接着又得想办法让界面在计算的时候还能点得动。
 
-[设备监控](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153107363.png)　·　[工艺监控](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153172425.png)　·　[不良调查](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153182823.png)
+[系统架构](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153255940.png)　·　[设备监控](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153107363.png)　·　[工艺监控](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153172425.png)　·　[不良调查](https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/1589153182823.png)
 
 同样是工厂里的数据，换成每天都有人要看的日报、月报，我又做了一套 Web 端的**数据透明化平台**。这次前后端都写，AngularJS、Spring Boot、Oracle，图表用 ECharts 和 D3。报表里的每一列最好今天、明天、下个月都在同一个位置。调查工具需要的那份自由，放在这里有时反而添乱。
 
@@ -44,7 +44,7 @@ imageAlt: 法师塔的藏书室，窗外是星空和远山
 
 参与 **IoT Studio** 时，画面又多了一层意思。那台泵在现场有自己的数据，仪表盘得知道订阅哪个字段，用户点下去又该发生什么。到了 **Workflow 引擎**，连线还能规定一件事做完以后该轮到谁。现在回头看，从监控设备到编排工作流，画布上的那根线已经从一段几何图形变成了一句可以执行的话。
 
-我在[法师塔](/#tower)里给这几个项目留了一组小实验。在星盘上拖到 14:35，把读数交给咒书，再去炼金台挪一下熔炉。数据是专门为演示编的，原来那些系统当然不会听这个网站的指挥。
+我把那几张老截图放进了[炼金室的陈列柜](/#forge)。点开机械眼，再选“动手试试”，把时间拨到 14:35，交给工作流判断，最后去马良挪一挪熔炉。这里用的是演示数据，原来那些系统当然不会听这个网站的指挥。
 
 ## 还有些工具，最好让人感觉不到它的存在
 

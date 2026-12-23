@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>两份榜单里的 Go 教程</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#292441"/><rect width="1200" height="500" fill="url(#p)"/>
 <text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">两份榜单里的 Go 教程</text>
-<text x="1149" y="69" text-anchor="end" font-size="26" fill="#d7baff">EVAL   /   12</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#d7baff">EVAL   /   04</text>
 <path d="M50 103h1100" stroke="#d7baff" opacity=".5"/>
 <text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#d7baff">只查标题</text>
 <rect x="263.0" y="137.6" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>

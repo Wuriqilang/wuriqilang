@@ -21,87 +21,92 @@ const games = [
 ---
 
 <Base
-  title="我的游戏 | 乌日其浪的法师塔"
+  title="游乐场 | 乌日其浪的魔法塔"
+  immersive
+  image="/images/pixel/fair.webp"
   description="我制作的两款网页游戏，《三国：破阵归途》和《幽暗密林》。"
   canonical="https://wuriqilang.com/game/"
 >
-  <section class="games" lang="zh-CN" aria-labelledby="games-heading">
-    <h1 id="games-heading">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 28 20"
-        fill="currentColor"
-        shape-rendering="crispEdges"
-      >
-        <path
-          d="M6 2h16v2h3v3h1v4h1v6h-2v2h-4v-2h-2v-2H9v2H7v2H3v-2H1v-6h1V7h1V4h3z"
-        ></path>
-        <path
-          fill="#a9afc4"
-          d="M6 4h16v2h2v5h1v5h-3v-2h-2v-2H8v2H6v2H3v-5h1V6h2z"></path>
-        <path fill="#e8ebf4" d="M6 4h16v2h2v4h-2v1H6v-1H4V6h2z"></path>
-        <path fill="#242331" d="M7 5h2v2h2v2H9v2H7V9H5V7h2zM13 9h3v1h-3z"
-        ></path>
-        <path fill="#ed554c" d="M20 5h3v3h-3z"></path>
-        <path fill="#4675dc" d="M17 8h3v3h-3z"></path>
-      </svg>
-      我的游戏
-    </h1>
-    <div class="shelf">
-      {
-        games.map(({ id, name, genre, controls, description }) => (
-          <a
-            class="game"
-            href={`/${id}/`}
-            data-astro-reload
-            data-astro-prefetch="false"
-            aria-labelledby={`title-${id} play-${id}`}
-          >
-            <div class:list={["cover", id]} aria-hidden="true">
-              {id === "guideng" ? (
-                <img
-                  src={cover.src}
-                  width={cover.width}
-                  height={cover.height}
-                  alt=""
-                  decoding="async"
-                  loading="eager"
-                />
-              ) : (
-                <>
-                  <span class="fox" />
-                  <span class="shot" />
-                  <span class="slime" />
-                  <span class="slime near" />
-                </>
-              )}
-            </div>
-            <div class="details">
-              <h2 id={`title-${id}`}>{name}</h2>
-              <p>{description}</p>
-              <div class="actions">
-                <span class="info">
-                  {genre} <span aria-hidden="true">·</span> {controls}
-                </span>
-                <span class="play" id={`play-${id}`}>
-                  <svg
-                    aria-hidden="true"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                  >
-                    <path d="M3 2.7C3 1.6 4.14.97 5 1.5l9 5.3c.9.54.9 1.86 0 2.4l-9 5.3c-.86.53-2-.1-2-1.2z" />
-                  </svg>
-                  开始游戏
-                </span>
+  <div class="fair">
+    <a class="back" href="/#tower">← 返回魔法塔</a>
+    <section class="games" lang="zh-CN" aria-labelledby="games-heading">
+      <h1 id="games-heading">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 28 20"
+          fill="currentColor"
+          shape-rendering="crispEdges"
+        >
+          <path
+            d="M6 2h16v2h3v3h1v4h1v6h-2v2h-4v-2h-2v-2H9v2H7v2H3v-2H1v-6h1V7h1V4h3z"
+          ></path>
+          <path
+            fill="#a9afc4"
+            d="M6 4h16v2h2v5h1v5h-3v-2h-2v-2H8v2H6v2H3v-5h1V6h2z"></path>
+          <path fill="#e8ebf4" d="M6 4h16v2h2v4h-2v1H6v-1H4V6h2z"></path>
+          <path fill="#242331" d="M7 5h2v2h2v2H9v2H7V9H5V7h2zM13 9h3v1h-3z"
+          ></path>
+          <path fill="#ed554c" d="M20 5h3v3h-3z"></path>
+          <path fill="#4675dc" d="M17 8h3v3h-3z"></path>
+        </svg>
+        游乐场
+      </h1>
+      <div class="shelf">
+        {
+          games.map(({ id, name, genre, controls, description }) => (
+            <a
+              class="game"
+              href={`/${id}/`}
+              data-astro-reload
+              data-astro-prefetch="false"
+              aria-labelledby={`title-${id} play-${id}`}
+            >
+              <div class:list={["cover", id]} aria-hidden="true">
+                {id === "guideng" ? (
+                  <img
+                    src={cover.src}
+                    width={cover.width}
+                    height={cover.height}
+                    alt=""
+                    decoding="async"
+                    loading="eager"
+                  />
+                ) : (
+                  <>
+                    <span class="fox" />
+                    <span class="shot" />
+                    <span class="slime" />
+                    <span class="slime near" />
+                  </>
+                )}
               </div>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+              <div class="details">
+                <h2 id={`title-${id}`}>{name}</h2>
+                <p>{description}</p>
+                <div class="actions">
+                  <span class="info">
+                    {genre} <span aria-hidden="true">·</span> {controls}
+                  </span>
+                  <span class="play" id={`play-${id}`}>
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path d="M3 2.7C3 1.6 4.14.97 5 1.5l9 5.3c.9.54.9 1.86 0 2.4l-9 5.3c-.86.53-2-.1-2-1.2z" />
+                    </svg>
+                    开始游戏
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
@@ -130,11 +135,13 @@ const games = [
   }
 
   .game {
-    @apply border border-border bg-body dark:border-darkmode-border dark:bg-darkmode-theme-light;
+    background: #1c1739;
+    color: #eee7ff;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: 18px;
+    border: 4px solid #623249;
+    outline: 3px solid #ffcb70;
     box-shadow: 0 6px 24px #14172c0a;
     transition:
       transform 0.25s,
@@ -180,17 +187,20 @@ const games = [
     margin-top: auto;
   }
   .info {
-    @apply text-sm text-light dark:text-darkmode-light;
+    font-size: 14px;
+    color: #dbd5ff;
   }
   .info span {
     margin: 0 0.25em;
   }
   .play {
-    @apply bg-primary text-white dark:bg-white dark:text-dark;
+    color: #381c35;
+    background: #ffd877;
+    box-shadow: inset 0 -4px #d98441;
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
-    border-radius: 999px;
+    border-radius: 1px;
     padding: 0.65rem 1.1rem;
     font-size: 0.9rem;
     font-weight: 600;
@@ -330,6 +340,92 @@ const games = [
     }
     .info span {
       margin: 0;
+    }
+  }
+  @font-face {
+    font-family: Tower;
+    src: url(/fonts/tower.woff2) format("woff2");
+    font-display: swap;
+  }
+  .fair {
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    padding: 60px 0 30px;
+    color: #ffecae;
+  }
+  .fair:before {
+    content: "";
+    background: #14104b url(/images/pixel/fair.webp) center / cover;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    image-rendering: pixelated;
+  }
+  .back {
+    position: absolute;
+    top: 22px;
+    left: 5%;
+    font: 21px Tower;
+    text-shadow: 2px 3px #100a28;
+    color: #fff3c0;
+  }
+  .games {
+    width: min(925px, 80vw);
+    min-height: 0;
+    padding: 12px 0 36px;
+  }
+  .shelf {
+    gap: 30px;
+  }
+  .game {
+    box-shadow:
+      0 0 0 8px #18081f,
+      0 14px #160924a6;
+  }
+  h1,
+  h2 {
+    font: clamp(38px, 4vw, 63px) / 1.2 Tower;
+    color: #ffdf88;
+  }
+  h1 {
+    text-shadow:
+      3px 4px #963d4d,
+      6px 7px #220f41;
+    justify-content: center;
+  }
+  h2 {
+    font-size: clamp(24px, 2.2vw, 34px);
+  }
+  .play {
+    font: 20px Tower;
+  }
+  .details {
+    padding: 18px 22px 22px;
+  }
+  @media (max-width: 767px) {
+    .games {
+      width: min(410px, 87vw);
+    }
+    .cover {
+      aspect-ratio: 2.45;
+    }
+    .details {
+      padding: 14px;
+    }
+    .play {
+      font-size: 17px;
+    }
+    .back {
+      font-size: 18px;
+    }
+    .info {
+      font-size: 12px;
+    }
+    p {
+      margin-bottom: 10px;
     }
   }
 </style>

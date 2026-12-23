@@ -1,34 +1,15 @@
 {
   "main": [
     {
-      "name": "Home",
-      "url": "/"
+      "name": "魔法塔",
+      "url": "/#tower"
     },
     {
-      "name": "Blog",
-      "url": "/blog",
-      "hasChildren": false,
-      "children": [
-        {
-          "name": "Blog",
-          "url": "/blog"
-        },
-        {
-          "name": "Categories",
-          "url": "/categories"
-        },
-        {
-          "name": "Tags",
-          "url": "/tags"
-        },
-        {
-          "name": "404 Page",
-          "url": "/404"
-        }
-      ]
+      "name": "图书馆",
+      "url": "/blog"
     },
     {
-      "name": "Game",
+      "name": "游乐场",
       "url": "/game"
     }
   ],
