@@ -25,7 +25,7 @@ c.style.cssText = "width:300px;height:150px;display:block"
 document.body.append(c)
 const r = c.getBoundingClientRect()
 const clientX = r.left + 75
-const x = (clientX - r.left) * c.width / r.width
+const x = ((clientX - r.left) * c.width) / r.width
 console.log(x)
 c.remove()
 ```

@@ -19,17 +19,17 @@ tags: ["前端", "编辑器"]
 
 ```js
 const rows = [
-  {id:2,pid:1,name:"标题"},
-  {id:3,pid:1,name:"图表"},
-  {id:1,pid:null,name:"页面"}
+  { id: 2, pid: 1, name: "标题" },
+  { id: 3, pid: 1, name: "图表" },
+  { id: 1, pid: null, name: "页面" },
 ]
-const dict = new Map(rows.map(r=>[r.id,{...r,children:[]}]))
-const roots=[]
+const dict = new Map(rows.map((r) => [r.id, { ...r, children: [] }]))
+const roots = []
 for (const node of dict.values()) {
   if (node.pid === null) roots.push(node)
   else dict.get(node.pid).children.push(node)
 }
-console.log(roots[0].name,roots[0].children.map(n=>n.name).join())
+console.log(roots[0].name, roots[0].children.map((n) => n.name).join())
 ```
 
 ```text

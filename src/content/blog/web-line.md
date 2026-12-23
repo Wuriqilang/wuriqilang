@@ -18,15 +18,23 @@ tags: ["前端", "图形学"]
 从鼠标向直线做垂线，算一下距离。等等，流程图里画的是线段，垂足跑到线段外面怎么办？
 
 ```js
-function distance([x,y], [a,b], [c,d]) {
-  const dx=c-a, dy=d-b
-  const len2=dx*dx+dy*dy
-  if (!len2) return Math.hypot(x-a,y-b)
-  const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/len2))
-  return Math.hypot(x-a-t*dx, y-b-t*dy)
+function distance([x, y], [a, b], [c, d]) {
+  const dx = c - a,
+    dy = d - b
+  const len2 = dx * dx + dy * dy
+  if (!len2) return Math.hypot(x - a, y - b)
+  const t = Math.max(
+    0,
+    Math.min(1, ((x - a) * dx + (y - b) * dy) / len2),
+  )
+  return Math.hypot(x - a - t * dx, y - b - t * dy)
 }
-for (const p of [[6,3],[15,0],[0,0]]) {
-  console.log(distance(p,[0,0],[10,0]))
+for (const p of [
+  [6, 3],
+  [15, 0],
+  [0, 0],
+]) {
+  console.log(distance(p, [0, 0], [10, 0]))
 }
 ```
 

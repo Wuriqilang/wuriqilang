@@ -18,10 +18,13 @@ const { post } = Astro.props;
 
 const posts = await getSinglePage(COLLECTION_FOLDER);
 const { series, part } = post.data;
-const siblings = series ? posts.filter(p => p.data.series === series) : [];
-const prev = siblings.find(p => p.data.part === part - 1);
-const next = siblings.find(p => p.data.part === part + 1);
-const similarPosts = similarItems(post, posts.filter(p=>p!==prev && p!==next));
+const siblings = series ? posts.filter((p) => p.data.series === series) : [];
+const prev = siblings.find((p) => p.data.part === part - 1);
+const next = siblings.find((p) => p.data.part === part + 1);
+const similarPosts = similarItems(
+  post,
+  posts.filter((p) => p !== prev && p !== next),
+);
 const { Content } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
 ---
@@ -39,12 +42,18 @@ const { title, description, author, categories, image, date, tags } = post.data;
                 width={1200}
                 alt={post.data.imageAlt ?? title}
                 class="w-full h-auto rounded"
-                loading="lazy"
+                fetchpriority="high"
               />
             </div>
           )
         }
-        {series && <p class="mb-3">{series} · 第 {part} 篇</p>}
+        {
+          series && (
+            <p class="mb-3">
+              {series} · 第 {part} 篇
+            </p>
+          )
+        }
         <h1 set:html={markdownify(title)} class="h2 mb-4" />
         <ul class="mb-4">
           <li class="mr-4 inline-block">
@@ -72,10 +81,25 @@ const { title, description, author, categories, image, date, tags } = post.data;
         <div class="content mb-10">
           <Content />
         </div>
-        {series && <nav aria-label={series} class="mb-10 grid gap-5 border-y py-6 md:grid-cols-2">
-          <div>{prev && <a href={`/blog/${prev.id}`}>← 上一篇　{prev.data.title}</a>}</div>
-          <div class="md:text-right">{next && <a href={`/blog/${next.id}`}>下一篇　{next.data.title} →</a>}</div>
-        </nav>}
+        {
+          series && (
+            <nav
+              aria-label={series}
+              class="mb-10 grid gap-5 border-y py-6 md:grid-cols-2"
+            >
+              <div>
+                {prev && (
+                  <a href={`/blog/${prev.id}`}>← 上一篇　{prev.data.title}</a>
+                )}
+              </div>
+              <div class="md:text-right">
+                {next && (
+                  <a href={`/blog/${next.id}`}>下一篇　{next.data.title} →</a>
+                )}
+              </div>
+            </nav>
+          )
+        }
         <div class="row items-start justify-between">
           <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
             <h5 class="mr-3">Tags :</h5>
@@ -108,17 +132,19 @@ const { title, description, author, categories, image, date, tags } = post.data;
     </div>
 
     <!-- Related posts -->
-    {similarPosts.length>0 && <div class="section pb-0 row justify-center">
-      <h2 class="h3 mb-12 text-center">Related Posts</h2>
-      <div class="row justify-center lg:col-10">
-        {
-          similarPosts.map((post) => (
-            <div class="lg:col-4">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
-      </div>
-    </div>}
+    {
+      similarPosts.length > 0 && (
+        <div class="section pb-0 row justify-center">
+          <h2 class="h3 mb-12 text-center">Related Posts</h2>
+          <div class="row justify-center lg:col-10">
+            {similarPosts.map((post) => (
+              <div class="lg:col-4">
+                <BlogCard data={post} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>

@@ -22,7 +22,7 @@ const data = {
   nickname: undefined,
   avatar: null,
   scores: [undefined, NaN, Infinity],
-  created: new Date(0)
+  created: new Date(0),
 }
 console.log(Object.keys(data).join())
 const str = JSON.stringify(data)

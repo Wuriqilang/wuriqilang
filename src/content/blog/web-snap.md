@@ -18,8 +18,9 @@ tags: ["前端", "图形学"]
 这里假设每次鼠标移动事件只走 3 个像素。第一种写法直接更新节点位置，第二种写法另存一个位置。
 
 ```js
-const snap = x => Math.round(x / 10) * 10
-let x = 0, raw = 0
+const snap = (x) => Math.round(x / 10) * 10
+let x = 0,
+  raw = 0
 for (const dx of [3, 3, 3, 3, 3, 3]) {
   x = snap(x + dx)
   raw += dx

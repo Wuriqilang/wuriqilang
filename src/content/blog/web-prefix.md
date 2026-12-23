@@ -1,6 +1,6 @@
 ---
 title: "虚拟列表的行高不固定了，二分查找来救场"
-description: "[上篇](/blog/web-window)里拿 scrollTop 除以行高就找到了第一行。现在三行数据，分别高 20、50、30，拿什么除？"
+description: "上篇里拿 scrollTop 除以行高就找到了第一行。现在三行数据，分别高 20、50、30，拿什么除？"
 date: 2026-12-23
 series: 前端拾遗
 part: 32
@@ -18,19 +18,20 @@ tags: ["前端", "性能优化"]
 往下滚动 20px，第一行刚好消失。所以我们要找第一个**严格大于**滚动距离的下边界。
 
 ```js
-const bottoms=[]
-let sum=0
-for (const h of [20,50,30]) bottoms.push(sum+=h)
+const bottoms = []
+let sum = 0
+for (const h of [20, 50, 30]) bottoms.push((sum += h))
 function first(top) {
-  let l=0,r=bottoms.length
-  while(l<r) {
-    const m=Math.floor((l+r)/2)
-    if(bottoms[m]<=top) l=m+1
-    else r=m
+  let l = 0,
+    r = bottoms.length
+  while (l < r) {
+    const m = Math.floor((l + r) / 2)
+    if (bottoms[m] <= top) l = m + 1
+    else r = m
   }
   return l
 }
-console.log([0,19,20,69,70,100].map(first).join())
+console.log([0, 19, 20, 69, 70, 100].map(first).join())
 ```
 
 ```text

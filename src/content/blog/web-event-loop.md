@@ -19,10 +19,11 @@ tags: ["前端", "JavaScript"]
 
 ```js
 console.log("A")
-new Promise(resolve => {
+new Promise((resolve) => {
   console.log("B")
   resolve()
-}).then(() => console.log("C"))
+})
+  .then(() => console.log("C"))
   .then(() => console.log("D"))
 queueMicrotask(() => console.log("E"))
 setTimeout(() => console.log("G"), 0)

@@ -19,11 +19,21 @@ tags: ["前端", "图形学"]
 
 ```js
 const shapes = [
-  {name:"矩形", hit:(x,y)=> x>=0 && y>=0 && x<=80 && y<=80},
-  {name:"圆形", hit:(x,y)=> (x-40)**2+(y-40)**2 <= 20**2}
+  {
+    name: "矩形",
+    hit: (x, y) => x >= 0 && y >= 0 && x <= 80 && y <= 80,
+  },
+  {
+    name: "圆形",
+    hit: (x, y) => (x - 40) ** 2 + (y - 40) ** 2 <= 20 ** 2,
+  },
 ]
-for (const [x,y] of [[40,40],[21,21],[90,90]]) {
-  console.log(shapes.findLast(s=>s.hit(x,y))?.name ?? "画布")
+for (const [x, y] of [
+  [40, 40],
+  [21, 21],
+  [90, 90],
+]) {
+  console.log(shapes.findLast((s) => s.hit(x, y))?.name ?? "画布")
 }
 ```
 

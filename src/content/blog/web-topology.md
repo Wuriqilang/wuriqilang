@@ -18,18 +18,18 @@ tags: ["前端", "工作流"]
 假设 A 读取订单，B 查库存，C 检查地址，D 在两项检查都结束以后汇总。拿一个数组记一下当前还有几位前辈没干完活。
 
 ```js
-const next = {A:["B","C"],B:["D"],C:["D"],D:[]}
-const degree = Object.fromEntries(Object.keys(next).map(k=>[k,0]))
+const next = { A: ["B", "C"], B: ["D"], C: ["D"], D: [] }
+const degree = Object.fromEntries(Object.keys(next).map((k) => [k, 0]))
 for (const list of Object.values(next)) {
   for (const v of list) degree[v]++
 }
-let ready = Object.keys(next).filter(k=>!degree[k])
+let ready = Object.keys(next).filter((k) => !degree[k])
 while (ready.length) {
   console.log(ready.join())
-  const batch=ready
-  ready=[]
+  const batch = ready
+  ready = []
   for (const u of batch) {
-    for (const v of next[u]) if (--degree[v]===0) ready.push(v)
+    for (const v of next[u]) if (--degree[v] === 0) ready.push(v)
   }
 }
 ```

@@ -55,7 +55,8 @@ const topics = [
     <section class="desk">
       <div>
         <small>02　/　NOTEBOOKS</small><h2>研究笔记</h2><a href="/blog"
-          >全部 {notes.length} 篇 →</a>
+          >全部 {notes.length} 篇 →</a
+        >
       </div>
       <div>
         {
@@ -79,7 +80,8 @@ const topics = [
     <section>
       <div>
         <small>03　/　WORKSHOP</small><h2>塔里的收藏</h2><a href="/game"
-          >玩玩我的游戏 →</a>
+          >玩玩我的游戏 →</a
+        >
       </div>
       <div>
         {
@@ -134,11 +136,13 @@ const topics = [
     });
     const draw = hero.querySelector<HTMLButtonElement>("#draw")!;
     const picked = hero.querySelector<HTMLAnchorElement>("#picked")!;
-    const notes: [string, string][] = JSON.parse(draw.dataset.notes!);
+    const all: [string, string][] = JSON.parse(draw.dataset.notes!);
+    let notes = [...all];
     draw.onclick = () => {
+      if (!notes.length) notes = [...all];
       const index = Math.floor(Math.random() * notes.length);
       const [id, title] = notes[index];
-      if (notes.length > 1) notes.splice(index, 1);
+      notes.splice(index, 1);
       picked.href = "/blog/" + id;
       picked.textContent = title + "　↗";
       if (!reduced.matches)

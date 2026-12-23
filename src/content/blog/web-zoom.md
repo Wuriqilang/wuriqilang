@@ -19,7 +19,8 @@ tags: ["前端", "图形学"]
 
 ```js
 const mouse = 150
-const oldScale = 1, oldOffset = 50
+const oldScale = 1,
+  oldOffset = 50
 const point = (mouse - oldOffset) / oldScale
 const scale = 2
 const offset = mouse - point * scale

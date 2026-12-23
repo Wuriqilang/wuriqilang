@@ -18,25 +18,26 @@ tags: ["前端", "编辑器"]
 past 存以前的稿子，future 存刚刚撤销的稿子，手里拿着正在看的那张。
 
 ```js
-const past = [], future = []
+const past = [],
+  future = []
 let now = "A"
 function edit(value) {
   past.push(now)
   now = value
   future.length = 0
 }
-function move(from,to) {
+function move(from, to) {
   if (!from.length) return
   to.push(now)
   now = from.pop()
 }
 edit("B")
 edit("C")
-move(past,future)
-console.log(now,future.join())
+move(past, future)
+console.log(now, future.join())
 edit("D")
-move(future,past)
-console.log(now,future.length)
+move(future, past)
+console.log(now, future.length)
 ```
 
 ```text

@@ -1,16 +1,13 @@
 ---
 import config from "@/config/config.json";
 import dateFormat from "@/lib/utils/dateFormat";
-import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
+import { humanize, slugify } from "@/lib/utils/textConverter";
 
 import { FaRegFolder, FaRegUserCircle } from "react-icons/fa/index.js";
 
-const {
-  summary_length,
-  blog_folder,
-}: { summary_length: number; blog_folder: string } = config.settings;
+const { blog_folder } = config.settings;
 const { data } = Astro.props;
-const { title, image, date, author, categories,description } = data.data;
+const { title, image, date, author, categories, description } = data.data;
 ---
 
 <div class="bg-body dark:bg-darkmode-body">
@@ -22,7 +19,7 @@ const { title, image, date, author, categories,description } = data.data;
         alt={data.data.imageAlt ?? title}
         width={600}
         height={250}
-        style="aspect-ratio: 12/5; object-fit: cover;"
+        style="aspect-ratio: 12/5; object-fit: cover; height: auto;"
         loading="lazy"
       />
     )
@@ -52,11 +49,8 @@ const { title, image, date, author, categories,description } = data.data;
     </li>
     {date && <li class="inline-block">{dateFormat(date)}</li>}
   </ul>
-  <p class="mb-6 text-sm  line-clamp-2">{description}</p>
-  <a
-    class="btn btn-outline-primary btn-sm"
-    href={`/${blog_folder}/${data.id}`}
-  >
+  <p class="mb-6 text-sm line-clamp-2">{description}</p>
+  <a class="btn btn-outline-primary btn-sm" href={`/${blog_folder}/${data.id}`}>
     阅读全文 →
   </a>
 </div>

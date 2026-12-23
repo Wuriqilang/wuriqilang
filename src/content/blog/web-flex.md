@@ -20,7 +20,8 @@ tags: ["前端", "CSS"]
 ```js
 const row = document.createElement("div")
 row.style.cssText = "display:flex;width:240px"
-row.innerHTML = '<div style="flex:1;white-space:nowrap"></div><div style="flex:none;width:60px">编辑</div>'
+row.innerHTML =
+  '<div style="flex:1;white-space:nowrap"></div><div style="flex:none;width:60px">编辑</div>'
 const title = row.firstChild
 title.textContent = "W".repeat(80)
 document.body.append(row)

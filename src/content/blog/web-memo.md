@@ -19,20 +19,20 @@ Least Recently Used，最近最少使用。拿浏览器里的搜索词举例，�
 
 ```js
 const cache = new Map()
-function put(k,v) {
+function put(k, v) {
   cache.delete(k)
-  cache.set(k,v)
-  if(cache.size>3) cache.delete(cache.keys().next().value)
+  cache.set(k, v)
+  if (cache.size > 3) cache.delete(cache.keys().next().value)
 }
 function get(k) {
-  if(!cache.has(k)) return
-  const v=cache.get(k)
-  put(k,v)
+  if (!cache.has(k)) return
+  const v = cache.get(k)
+  put(k, v)
   return v
 }
-for(const k of "ABC") put(k,k.toLowerCase())
+for (const k of "ABC") put(k, k.toLowerCase())
 get("A")
-put("D","d")
+put("D", "d")
 console.log([...cache.keys()].join())
 ```
 

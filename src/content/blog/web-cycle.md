@@ -18,15 +18,15 @@ tags: ["前端", "工作流"]
 准备从 u 连到 v。只要原来的图里有一条从 v 回到 u 的路，接上这一根线就能兜一圈。
 
 ```js
-const edges = {A:["B"], B:["C"], C:[]}
-function reachable(from,to,seen=new Set()) {
+const edges = { A: ["B"], B: ["C"], C: [] }
+function reachable(from, to, seen = new Set()) {
   if (from === to) return true
   if (seen.has(from)) return false
   seen.add(from)
-  return (edges[from] ?? []).some(next=>reachable(next,to,seen))
+  return (edges[from] ?? []).some((next) => reachable(next, to, seen))
 }
-const canLink = (u,v) => !reachable(v,u)
-console.log(canLink("C","A"),canLink("A","C"),canLink("B","B"))
+const canLink = (u, v) => !reachable(v, u)
+console.log(canLink("C", "A"), canLink("A", "C"), canLink("B", "B"))
 ```
 
 ```text

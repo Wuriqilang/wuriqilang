@@ -18,16 +18,16 @@ tags: ["前端", "编辑器"]
 给上篇的[撤销](/blog/web-undo)换个存法。假设组件只有一个标题可以改，先把问题简单化。
 
 ```js
-const nodes = new Map([[7, {title:"A"}]])
-const change = {id:7, before:"A", after:"B"}
-function apply(c, reverse=false) {
-  const node=nodes.get(c.id)
+const nodes = new Map([[7, { title: "A" }]])
+const change = { id: 7, before: "A", after: "B" }
+function apply(c, reverse = false) {
+  const node = nodes.get(c.id)
   if (!node) throw Error("节点不存在")
-  node.title=reverse ? c.before : c.after
+  node.title = reverse ? c.before : c.after
 }
 apply(change)
 console.log(nodes.get(7).title)
-apply(change,true)
+apply(change, true)
 console.log(nodes.get(7).title)
 ```
 

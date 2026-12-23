@@ -19,15 +19,22 @@ isSaving、isSaved、isError，三个变量描述保存按钮。排列组合一�
 
 ```js
 const table = {
-  idle:{submit:"saving"},
-  saving:{ok:"saved",fail:"error"},
-  error:{submit:"saving"},
-  saved:{edit:"idle"}
+  idle: { submit: "saving" },
+  saving: { ok: "saved", fail: "error" },
+  error: { submit: "saving" },
+  saved: { edit: "idle" },
 }
-let state="idle"
-for (const event of ["submit","submit","fail","submit","ok","edit"]) {
-  state=table[state][event] ?? state
-  console.log(event,state)
+let state = "idle"
+for (const event of [
+  "submit",
+  "submit",
+  "fail",
+  "submit",
+  "ok",
+  "edit",
+]) {
+  state = table[state][event] ?? state
+  console.log(event, state)
 }
 ```
 

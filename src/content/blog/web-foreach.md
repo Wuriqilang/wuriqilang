@@ -20,8 +20,10 @@ tags: ["前端", "JavaScript"]
 ```js
 async function save() {
   let done
-  const gate = new Promise(r => { done = r })
-  const result = await [1, 2].forEach(async id => {
+  const gate = new Promise((r) => {
+    done = r
+  })
+  const result = await [1, 2].forEach(async (id) => {
     await gate
     console.log("已保存", id)
   })

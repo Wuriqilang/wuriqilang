@@ -20,7 +20,7 @@ tags: ["前端", "DOM"]
 ```js
 const row = document.createElement("div")
 row.innerHTML = '<button data-action="remove"><span>×</span></button>'
-row.onclick = e => {
+row.onclick = (e) => {
   const btn = e.target.closest("button[data-action]")
   console.log(e.target.tagName, btn?.tagName, e.currentTarget.tagName)
   if (btn && row.contains(btn)) return console.log(btn.dataset.action)

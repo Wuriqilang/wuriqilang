@@ -18,11 +18,11 @@ tags: ["前端", "JavaScript"]
 JavaScript 的字符串长度按 UTF-16 码元计算。用展开运算符可以按码点遍历。既然如此，写一个展开运算符应该就够了吧？
 
 ```js
-const s="A👩‍💻"
-console.log(s.length,[...s].length)
-console.log([...s].map(x=>x.codePointAt(0).toString(16)).join())
-const it=new Intl.Segmenter("zh",{granularity:"grapheme"})
-console.log([...it.segment(s)].map(x=>x.segment).join(" / "))
+const s = "A👩‍💻"
+console.log(s.length, [...s].length)
+console.log([...s].map((x) => x.codePointAt(0).toString(16)).join())
+const it = new Intl.Segmenter("zh", { granularity: "grapheme" })
+console.log([...it.segment(s)].map((x) => x.segment).join(" / "))
 ```
 
 ```text

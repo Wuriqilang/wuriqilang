@@ -18,13 +18,13 @@ tags: ["前端", "性能优化"]
 假设行高固定 20px，可视区域高 200px。心算一下，屏幕里刚好能放 10 行。真的只需要画 10 行吗？
 
 ```js
-function range(top,height,row,total) {
-  const first=Math.floor(top/row)
-  const end=Math.min(total,Math.ceil((top+height)/row))
-  return [first,end,end-first]
+function range(top, height, row, total) {
+  const first = Math.floor(top / row)
+  const end = Math.min(total, Math.ceil((top + height) / row))
+  return [first, end, end - first]
 }
-console.log(range(100,200,20,10000))
-console.log(range(105,200,20,10000))
+console.log(range(100, 200, 20, 10000))
+console.log(range(105, 200, 20, 10000))
 ```
 
 ```text
