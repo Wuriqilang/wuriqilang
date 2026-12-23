@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
-<title>错误处理 · 底层错误~缺货，用 %v~只有文字，用 %w~保留原因</title>
-<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
-<radialGradient id="light"><stop stop-color="#8ccaff" stop-opacity=".2"/><stop offset="1" stop-color="#8ccaff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="500" fill="#0c2642"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
-<path d="M56 77h1088" stroke="#8ccaff" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#8ccaff">✦　MAGE TOWER　 /　 GO　 11</text>
-<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">错误处理</text>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#8ccaff"/></marker></defs>
-<path d="M380 286H510Q550 286 550 246V220Q550 180 590 180H696" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
-<path d="M380 286H510Q550 286 550 326V352Q550 392 590 392H696" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
-<g transform="translate(217 286)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#8ccaff">底层错误</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">缺货</text></g>
-<g transform="translate(886 180)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#8ccaff">用 %v</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">只有文字</text></g>
-<g transform="translate(886 392)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#ffdb95">用 %w</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">保留原因</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>日志看不出的区别</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#392a29"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">日志看不出的区别</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#ffc48a">DEV   /   15</text>
+<path d="M50 103h1100" stroke="#ffc48a" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#ffc48a">使用 %v</text>
+<rect x="263.0" y="137.6" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="478.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">查配置失败</text>
+<rect x="703.0" y="137.6" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="918.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="#ffd58f">只能看到文字</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#ffc48a">使用 %w</text>
+<rect x="263.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="478.0" y="306.0" text-anchor="middle" font-size="36" fill="white">查配置失败</text>
+<rect x="703.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="918.0" y="306.0" text-anchor="middle" font-size="36" fill="white">能匹配底层错误</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="32" fill="#ffc48a">业务边界</text>
+<rect x="263.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="478.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">配置不存在</text>
+<rect x="703.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="918.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="#ffd58f">保留业务语义</text></svg>

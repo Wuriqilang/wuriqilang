@@ -1,45 +1,45 @@
 ---
-title: "JSON.stringify 不是复印机"
-description: "传给后台一个对象，前端同学截图为证，字段明明在。后台同学抓包为证，字段明明不在。两位同学都挺委屈的。"
+title: "后端日志里两个订单号，到了前端为什么只剩一笔？"
+description: "让一个 17 位整数经过 JSON、Map 和界面主键。找出第一次发生不可逆转换的位置，再谈怎么修老接口。"
 date: 2026-12-23
-series: 前端拾遗
-part: 9
+series: "前后端工程"
+part: 12
 image: "/images/lab/web-json.svg"
-imageAlt: "同一个值 undefined，放进对象 属性消失，放进数组 null"
+imageAlt: "两个不同的编号走过 JSON.parse。原文末尾 0992 0993。转成数值 0992 0992。写入 Map 后者覆盖前者 剩 1 条"
 author: "乌日其浪"
-categories: [前端拾遗]
-tags: ["前端", "JavaScript"]
+categories: ["前端拾遗"]
+tags: ["工程实践", "前端", "接口设计", "JSON", "Map"]
 ---
 
-传给后台一个对象，前端同学截图为证，字段明明在。后台同学抓包为证，字段明明不在。两位同学都挺委屈的。
-
-## 消失的字段
-
-打开控制台，拿下面这个对象做一下实验。注意区分对象里有什么，和它被序列化以后还剩下什么。
+看到列表缺了一行，我习惯先去看循环里的 key 有没有写错。这次给一个更小的例子。没有 Vue，没有 React，甚至连浏览器都不要。
 
 ```js
-const data = {
-  nickname: undefined,
-  avatar: null,
-  scores: [undefined, NaN, Infinity],
-  created: new Date(0),
-}
-console.log(Object.keys(data).join())
-const str = JSON.stringify(data)
-console.log(str)
-console.log(typeof JSON.parse(str).created)
+const raw='[{"id":9007199254740992},{"id":9007199254740993}]'
+const rows=JSON.parse(raw)
+const index=new Map(rows.map((x,i)=>[String(x.id),i]))
+console.log(rows[0].id===rows[1].id,index.size)
+console.log(JSON.stringify(rows))
+console.log(BigInt(rows[1].id),BigInt("9007199254740993"))
 ```
 
 ```text
-nickname,avatar,scores,created
-{"avatar":null,"scores":[null,null,null],"created":"1970-01-01T00:00:00.000Z"}
-string
+true 1
+[{"id":9007199254740992},{"id":9007199254740992}]
+9007199254740992n 9007199254740993n
 ```
 
-对象里值为 undefined 的属性被略过了。数组要是也这么干，后面的下标就全乱套了，所以这里补了个 null。Date 对象有自己的 toJSON 方法，转完再读回来，拿到的是字符串。
+两条数据都来了。第一行跟第二行的 id 严格相等，Map 只留下一个键。最有意思的是最后一行，BigInt 也没救回来。
 
-## 清空头像到底传什么
+## 找到第一个丢东西的地方
 
-假设约定 PATCH 请求没传头像就保持原样，传 null 表示清空。这时候 `avatar: undefined` 和 `avatar: null` 描述的是两件完全不同的事。
+原始响应是文本，两个数字的最后一位还不一样。默认 [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) 把它们转成 JavaScript Number，在这个数量级已经不能把每个相邻整数都表示出来了。转完再 String 一下，得到的是那个已经走样的值的字符串。
 
-所以碰到这类争执，我一般请两边一起看一下 Network 里的请求体。顺带一提，拿 JSON.parse 和 JSON.stringify 搭配着做深拷贝之前，也请先看一眼上面的 scores。
+这也是为什么排查时我会去看网络面板里的原始响应。只看调试器展开的对象，很容易把问题推回给数据库同学。尤其碰到列表只偶尔少一行，两个相邻编号刚好一块儿出现，才会让这个坑变得这么明显。
+
+## 能不能让所有大数都走字符串
+
+先问一句，订单号要参与加减乘除吗？如果只用它来查、比较和展示，我希望从接口开始就用字符串。前导零也可以保住。真要精确运算的计数，则应该明确单位、范围和运算类型。让每个调用者自己决定看起来像数字的东西要不要转一下，兼容期会很长。
+
+老接口一下子动不了，可以在支持解析源文本上下文的环境里，针对特定字段从原始数字文本恢复，或者使用保留整数文本的解析器。前提是 HTTP 客户端还没替你默认解析完。
+
+最后别忘了回程。列表改好了，点进详情，请求封装层来一句 Number(id)，又点开了隔壁订单。验收的时候让这两个号分别走完一次查询、勾选和导出，检查服务端最后收到的原文。

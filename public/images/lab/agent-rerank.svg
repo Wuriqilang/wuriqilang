@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
-<title>RAG · 候选集~T1 T3，重排~T3 T1，目标 T2~仍然缺席</title>
-<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
-<radialGradient id="light"><stop stop-color="#edb3ff" stop-opacity=".2"/><stop offset="1" stop-color="#edb3ff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="500" fill="#291f42"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
-<path d="M56 77h1088" stroke="#edb3ff" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#edb3ff">✦　MAGE TOWER　 /　 AGENT　 13</text>
-<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">RAG</text>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#edb3ff"/></marker></defs>
-<path d="M360 282H416" fill="none" stroke="#edb3ff" stroke-width="5" marker-end="url(#arrow)"/>
-<path d="M760 282H813" fill="none" stroke="#edb3ff" stroke-width="5" marker-end="url(#arrow)"/>
-<g transform="translate(203 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#edb3ff" stroke-width="3" fill="#291f42"/>
-<text y="-18" font-size="32" fill="#edb3ff">候选集</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">T1 T3</text></g>
-<g transform="translate(600 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#edb3ff" stroke-width="3" fill="#291f42"/>
-<text y="-18" font-size="32" fill="#edb3ff">重排</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">T3 T1</text></g>
-<g transform="translate(997 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#291f42"/>
-<text y="-18" font-size="32" fill="#ffdb95">目标 T2</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">仍然缺席</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>八道题的第一轮结果</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#162945"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">八道题的第一轮结果</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#8fd2ff">LAB   /   14</text>
+<path d="M50 103h1100" stroke="#8fd2ff" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#8fd2ff">标准答案排名</text>
+<rect x="263.0" y="137.6" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="478.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">1、2、5、8</text>
+<rect x="703.0" y="137.6" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="918.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">3、缺、缺、缺</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#8fd2ff">看前 3 个</text>
+<rect x="263.0" y="257.73333333333335" width="326.25" height="72.53333333333333" fill="#8fd2ff" opacity=".32" rx="6"/>
+<text x="278.0" y="305.0" text-anchor="start" font-size="34" fill="#8fd2ff">最多答对 3 道</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="32" fill="#8fd2ff">看前 8 个</text>
+<rect x="263.0" y="371.06666666666666" width="543.75" height="72.53333333333333" fill="#ffd58f" opacity=".32" rx="6"/>
+<text x="278.0" y="418.3333333333333" text-anchor="start" font-size="34" fill="#ffd58f">最多答对 5 道</text></svg>

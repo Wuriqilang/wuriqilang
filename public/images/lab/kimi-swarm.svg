@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>独立假设下，至少有一个慢任务的概率</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#102d32"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">独立假设下，至少有一个慢任务的概率</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#80e3c4">NEWS   /   13</text>
+<path d="M50 103h1100" stroke="#80e3c4" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#80e3c4">10 个</text>
+<rect x="263.0" y="144.39999999999998" width="83.17200000000001" height="72.53333333333333" fill="#80e3c4" opacity=".32" rx="6"/>
+<text x="278.0" y="191.66666666666666" text-anchor="start" font-size="34" fill="#80e3c4">9.6%</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#80e3c4">100 个</text>
+<rect x="263.0" y="257.73333333333335" width="551.58" height="72.53333333333333" fill="#80e3c4" opacity=".32" rx="6"/>
+<text x="278.0" y="305.0" text-anchor="start" font-size="34" fill="#80e3c4">63.4%</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="32" fill="#80e3c4">300 个</text>
+<rect x="263.0" y="371.06666666666666" width="827.37" height="72.53333333333333" fill="#ffd58f" opacity=".32" rx="6"/>
+<text x="278.0" y="418.3333333333333" text-anchor="start" font-size="34" fill="#ffd58f">95.1%</text></svg>

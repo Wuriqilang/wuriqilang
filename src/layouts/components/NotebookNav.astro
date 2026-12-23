@@ -1,0 +1,49 @@
+---
+const sections = [
+  ["AI 新闻解读", "/categories/ai-新闻解读"],
+  ["技术观察", "/categories/技术观察"],
+  ["Agent 测评", "/categories/agent-测评"],
+  ["前端", "/categories/前端拾遗"],
+  ["Go 后端", "/categories/后端工程"],
+  ["检索实验室 ↗", "/lab/retrieval"],
+];
+---
+
+<header class="notebooks">
+  <h1 class="h3">研究笔记</h1>
+  <nav aria-label="按主题阅读">
+    {sections.map(([name, href]) => <a href={href}>{name}</a>)}
+  </nav>
+</header>
+<style>
+  .notebooks,
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem 1.6rem;
+    flex-wrap: wrap;
+  }
+  .notebooks {
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid #8994ad55;
+  }
+  nav a {
+    font-size: 1rem;
+    font-weight: 500;
+    text-underline-offset: 5px;
+  }
+  nav a:hover,
+  nav a:focus-visible {
+    text-decoration: underline;
+  }
+  @media (max-width: 600px) {
+    nav {
+      gap: 0.5rem 1rem;
+    }
+    nav a {
+      font-size: 0.93rem;
+    }
+  }
+</style>

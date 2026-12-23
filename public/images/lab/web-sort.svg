@@ -1,19 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
-<title>JavaScript · 原数组~3, 11, 2，默认 sort~11, 2, 3，按差值排序~2, 3, 11</title>
-<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
-<radialGradient id="light"><stop stop-color="#7ee6e1" stop-opacity=".2"/><stop offset="1" stop-color="#7ee6e1" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="500" fill="#10243c"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
-<path d="M56 77h1088" stroke="#7ee6e1" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#7ee6e1">✦　MAGE TOWER　 /　 WEB　 02</text>
-<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">JavaScript</text>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#7ee6e1"/></marker></defs>
-<path d="M380 286H510Q550 286 550 246V220Q550 180 590 180H696" fill="none" stroke="#7ee6e1" stroke-width="5" marker-end="url(#arrow)"/>
-<path d="M380 286H510Q550 286 550 326V352Q550 392 590 392H696" fill="none" stroke="#7ee6e1" stroke-width="5" marker-end="url(#arrow)"/>
-<g transform="translate(217 286)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#7ee6e1" stroke-width="3" fill="#10243c"/>
-<text y="-18" font-size="32" fill="#7ee6e1">原数组</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">3, 11, 2</text></g>
-<g transform="translate(886 180)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#7ee6e1" stroke-width="3" fill="#10243c"/>
-<text y="-18" font-size="32" fill="#7ee6e1">默认 sort</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">11, 2, 3</text></g>
-<g transform="translate(886 392)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#10243c"/>
-<text y="-18" font-size="32" fill="#ffdb95">按差值排序</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">2, 3, 11</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>每页两人，同分刚好跨页</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#392a29"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">每页两人，同分刚好跨页</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#ffc48a">DEV   /   11</text>
+<path d="M50 103h1100" stroke="#ffc48a" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#ffc48a">第一次</text>
+<rect x="263.0" y="137.6" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="368.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">甲 99</text>
+<rect x="483.0" y="137.6" width="210.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="588.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="#ffd58f">乙 90</text>
+<rect x="703.0" y="137.6" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="808.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">丙 90</text>
+<rect x="923.0" y="137.6" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="1028.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">丁 80</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#ffc48a">第二次</text>
+<rect x="263.0" y="250.93333333333334" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="368.0" y="306.0" text-anchor="middle" font-size="36" fill="white">甲 99</text>
+<rect x="483.0" y="250.93333333333334" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="588.0" y="306.0" text-anchor="middle" font-size="36" fill="white">丙 90</text>
+<rect x="703.0" y="250.93333333333334" width="210.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="808.0" y="306.0" text-anchor="middle" font-size="36" fill="#ffd58f">乙 90</text>
+<rect x="923.0" y="250.93333333333334" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="1028.0" y="306.0" text-anchor="middle" font-size="36" fill="white">丁 80</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="32" fill="#ffc48a">拼到页面</text>
+<rect x="263.0" y="364.26666666666665" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="368.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">甲</text>
+<rect x="483.0" y="364.26666666666665" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="588.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">乙</text>
+<rect x="703.0" y="364.26666666666665" width="210.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="808.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="#ffd58f">乙</text>
+<rect x="923.0" y="364.26666666666665" width="210.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="1028.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">丁</text></svg>

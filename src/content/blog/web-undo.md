@@ -1,52 +1,53 @@
 ---
-title: "不写一遍总是记不住，撤销和重做"
-description: "快捷键里最能给程序员安全感的，除了保存，大概就是撤销了。下面用两个数组，给法师塔安一颗后悔药。"
+title: "一根管道接错了，按一次撤销应该回到哪里？"
+description: "把一次拖拽拆成坐标、吸附、端口绑定三种变化，试着为可视化编辑器划出一条合理的历史边界。"
 date: 2026-12-23
-series: 前端拾遗
-part: 25
+series: "前后端工程"
+part: 9
 image: "/images/lab/web-undo.svg"
-imageAlt: "撤销前 A B C，撤销一次 A B，再写 D A B D"
+imageAlt: "一根线从 A 改接到 B。按下 端口 A 坐标 20。拖动 经过 30 经过 40 吸附 50。松开 一次提交 端口 B 坐标 50。撤销 端口 A 坐标 20"
 author: "乌日其浪"
-categories: [前端拾遗]
-tags: ["前端", "编辑器"]
+categories: ["前端拾遗"]
+tags: ["工程实践", "前端", "编辑器"]
 ---
 
-快捷键里最能给程序员安全感的，除了保存，大概就是撤销了。下面用两个数组，给法师塔安一颗后悔药。
+可视化编辑器里，撤销功能写到第一版，通常会让人很有成就感。把状态存起来，按下快捷键，回去。然后你兴冲冲地拖动一台设备，按一下撤销，它向左挪了一个像素。
 
-## 一 两摞稿纸
+再按五十下，终于差不多回来了。
 
-past 存以前的稿子，future 存刚刚撤销的稿子，手里拿着正在看的那张。
+## 从操作录像里找一个句号
+
+一根管道从 A 端口拖到 B。中间移动三十次，靠近 B 的时候出现吸附效果，松手后更新端口关系，顺便重算管线路径。对数据层来说发生了几十件事。对我来说，只做了一件，接错了。
 
 ```js
-const past = [],
-  future = []
-let now = "A"
-function edit(value) {
-  past.push(now)
-  now = value
-  future.length = 0
+let line={port:"A",x:20}
+const history=[]
+function connect(points,target){
+  const before=structuredClone(line)
+  let preview={...line}
+  for(const x of points) preview.x=x
+  if(!target) return
+  history.push(before)
+  line={...preview,port:target.id,x:target.x}
 }
-function move(from, to) {
-  if (!from.length) return
-  to.push(now)
-  now = from.pop()
-}
-edit("B")
-edit("C")
-move(past, future)
-console.log(now, future.join())
-edit("D")
-move(future, past)
-console.log(now, future.length)
+connect([30,40,48],{id:"B",x:50})
+connect([60,70],null)
+console.log(line,history.length)
+line=history.pop()
+console.log(line)
 ```
 
 ```text
-B C
-D 0
+{ port: 'B', x: 50 } 1
+{ port: 'A', x: 20 }
 ```
 
-## 二 C 到哪儿去了
+第二次拖到空地上取消，没有留下历史。第一笔撤销时，坐标和端口一起回去。这段程序故意把预览从真正的文档里剥了出来。
 
-从 C 退回 B，接着写 D。此时再点重做，我到底是想去 C，还是留在 D？我们平时用的线性历史会把 C 这条岔路丢掉。上面最容易忘的就是 edit 里的最后一行。
+## 一次深拷贝解决不了的事情
 
-换成真正的编辑器，还有两个问题。一个是存对象时要当心[几张稿纸共用一份样式](/blog/web-preview)。另一个是鼠标拖了两秒，别给我存一百次。一次按下、移动、松开，用户只觉得自己干了一件事。
+[structuredClone](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone) 很适合先验证小模型。整张工厂图里要是有一万台设备，每挪一个标签都拷整张图，历史长度再乘一百，内存很快会替你提意见。可以只记变化前后的字段，但得先想清楚哪些字段是一组。
+
+比如连线的拐点由自动布线算出来，环境相同就能重算，那就只记端点。假如用户曾经亲手绕开一段墙，那个拐点已经是设计的一部分。撤销时重新跑一次最短路径，线接回去了，墙又被穿了。
+
+还有个界限我很在意。拖完以后我把画面放大，看清楚确实接错了，才按撤销。希望线回去，镜头别动。我需要留在刚才那个位置，看清这次到底有没有改对。

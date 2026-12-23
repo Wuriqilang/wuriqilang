@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
-<title>接口 · 动态类型~*Problem，动态值~nil，error 接口~非 nil</title>
-<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
-<radialGradient id="light"><stop stop-color="#8ccaff" stop-opacity=".2"/><stop offset="1" stop-color="#8ccaff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="500" fill="#0c2642"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
-<path d="M56 77h1088" stroke="#8ccaff" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#8ccaff">✦　MAGE TOWER　 /　 GO　 06</text>
-<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">接口</text>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#8ccaff"/></marker></defs>
-<path d="M450 180H560Q600 180 600 220V246Q600 286 640 286H787" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
-<path d="M450 392H560Q600 392 600 352V326Q600 286 640 286H787" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
-<g transform="translate(282 180)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#8ccaff">动态类型</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">*Problem</text></g>
-<g transform="translate(282 392)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#8ccaff">动态值</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">nil</text></g>
-<g transform="translate(974 286)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#0c2642"/>
-<text y="-18" font-size="32" fill="#ffdb95">error 接口</text>
-<text y="43" font-size="44" font-weight="600" fill="#fff">非 nil</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>同一根空指针，装进两个返回值</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#392a29"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">同一根空指针，装进两个返回值</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#ffc48a">DEV   /   14</text>
+<path d="M50 103h1100" stroke="#ffc48a" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#ffc48a">具体指针</text>
+<rect x="263.0" y="137.6" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="478.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">类型 *Issue</text>
+<rect x="703.0" y="137.6" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="918.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">值 nil</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#ffc48a">接口返回</text>
+<rect x="263.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="478.0" y="306.0" text-anchor="middle" font-size="36" fill="#ffd58f">动态类型 *Issue</text>
+<rect x="703.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="918.0" y="306.0" text-anchor="middle" font-size="36" fill="white">动态值 nil</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="30" fill="#ffc48a">直接返回 nil</text>
+<rect x="263.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#ffc48a" fill-opacity="0.06" rx="10" stroke="#ffc48a" stroke-opacity=".35"/>
+<text x="478.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">无动态类型</text>
+<rect x="703.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="918.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="#ffd58f">接口为空</text></svg>

@@ -1,40 +1,49 @@
 ---
-title: "表单明明填了，提交的时候少了一项"
-description: "产品说订单号只允许看，不允许改。加了个 disabled，样式也灰了，鼠标也点不动了。过了一会儿后台说，订单号必填。"
+title: "点的是发布，后端为什么收到一份草稿？"
+description: "表单里两个提交按钮、一个禁用字段。只把 FormData 的构造时机挪一行，发出去的请求就变了。"
 date: 2026-12-23
-series: 前端拾遗
-part: 13
+series: "前后端工程"
+part: 3
 image: "/images/lab/web-form.svg"
-imageAlt: "订单号 A001，readonly A001，disabled 没有这个键"
+imageAlt: "同一个表单，三份请求体。没传按钮 title 空位。传了按钮 title action = publish。先禁用 title 空位"
 author: "乌日其浪"
-categories: [前端拾遗]
-tags: ["前端", "DOM"]
+categories: ["前端拾遗"]
+tags: ["工程实践", "前端", "表单", "DOM"]
 ---
 
-产品说订单号只允许看，不允许改。加了个 disabled，样式也灰了，鼠标也点不动了。过了一会儿后台说，订单号必填。
+一个后台编辑页，底下两个按钮，保存草稿、正式发布。为了防止用户连续点两次，前端在提交处理函数刚进来的时候就把按钮禁用了。
 
-## 抓包之前
+从此以后，两颗按钮都能用来保存草稿。
 
-浏览器有个现成的 FormData，先看看它打算给我们提交什么。
+## 请在浏览器里试一下
 
 ```js
-const form = document.createElement("form")
-form.innerHTML = `
-  <input name="id" value="A001" disabled>
-  <input name="title" value="法师塔" readonly>
-  <input value="我没有名字">
-  <input name="vip" type="checkbox">
-`
-console.log([...new FormData(form).entries()])
-form.elements.id.disabled = false
-form.elements.id.readOnly = true
-console.log(new FormData(form).get("id"))
+const form=document.createElement("form")
+form.innerHTML=[
+  '<input name="title" value="法师塔">',
+  '<button name="action" value="draft">草稿</button>',
+  '<button name="action" value="publish">发布</button>'
+].join("")
+const publish=form.querySelectorAll("button")[1]
+const read=(btn)=>JSON.stringify([...new FormData(form,btn)])
+console.log(read())
+console.log(read(publish))
+publish.disabled=true
+console.log(read(publish))
 ```
 
-第一次只收到了 title。一个被禁用，一个没有 name，还有一个复选框没有勾选。四位选手只剩了一位。把订单号改成只读，再取一次就能看到 A001 了。
+第一份只有 title。第二份多了 action 和它的值 publish。第三份又只剩 title。没有发任何请求，问题已经重现了。
 
-## 注意取值的时机
+[FormData 构造函数](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData)可以接收本次提交用的按钮。只拿 form，浏览器不会替我猜用户选了哪一个。把按钮明确传进去，还得赶在禁用它之前。禁用控件本来就不参与这次数据收集。
 
-假如提交的时候为了防止用户连点，把整个 fieldset 禁用了，然后才 new FormData，会发生什么？可以把这几个 input 包进 fieldset 试一下。比较省事的做法是先取数据，再切换页面状态。
+## 代码评审的时候特别容易漏
 
-另外，readonly 在文本输入框上好用，换成 select 可就没有这个待遇了。至于订单究竟允许谁改，还得由服务端判断。
+假设原来的提交是同步的。改成 fetch 以后，有人顺手把提交逻辑提成一个通用函数，参数里只留 form。又有同学抽出一份防重复提交的 hook，进来先加 loading，组件库把 loading 映射成 disabled。每份改动单看都很体贴，组合起来正好把用户的选择消掉两次。
+
+我会在 submit 事件里先读取 event.submitter，立刻构造这一次提交的数据，再切换视觉状态。程序主动触发，想走发布按钮的行为，就显式调用 [requestSubmit](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit) 并传那颗按钮。
+
+## 再试一次回车
+
+这里有个产品决定。标题输入框按回车，到底是发布、存草稿，还是只做校验？表单结构调整以后默认提交按钮可能跟着变。要是正式发布需要用户明确表达意愿，我宁愿让没有 action 的请求报一个能看懂的错误，也别让服务端猜。
+
+验收时把鼠标点两次、键盘回车和程序触发都走一遍。别只看页面有没有弹出“操作成功”。这四个字太宽容了，连做错了事也可以操作成功。

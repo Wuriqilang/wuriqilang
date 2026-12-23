@@ -1,0 +1,244 @@
+---
+import Base from "@/layouts/Base.astro";
+import posts from "../../../.json/search.json";
+import { modes, report } from "../../lib/retrieval.mjs";
+
+const rows = report(posts);
+const titles = new Map(
+  posts.map((p) => [p.slug.slice(5), p.frontmatter.title]),
+);
+const recipes = [
+  "在标题、摘要、分类、标签或正文中找连续的完整字符串，忽略大小写。",
+  "中文每两个相邻字组成一项，连续英文数字作为一项。按标题里命中的不同项数排序。",
+  "用相同的切词法搜索所有字段。一个词命中多次也只算一分。",
+  "分别取标题切词和全文切词的排名。每榜按 1 / (60 + 名次) 加分，缺席得零分。",
+  "先查完整字符串，结果为空时才改用全文切词。",
+];
+---
+
+<Base
+  title="检索实验室 | 乌日其浪的法师塔"
+  description="拿本站的 30 篇旧文，比较五种检索策略。切换候选数量，逐题复查目标文章的排名。"
+>
+  <section class="section pt-10">
+    <div class="container">
+      <div class="bench">
+        <a href="/blog/agent-recall">← 返回实验笔记</a>
+        <h1>哪一篇才是我想找的？</h1>
+        <p>
+          30 篇旧文，20
+          道寻文题。每题指定一个目标，看看它会不会出现在前几条里。所有排名都由规则计算，不调用大模型。
+        </p>
+        <div class="panel">
+          <div class="controls">
+            <label
+              >检索策略<select id="method"
+                >{modes.map((m, i) => <option value={i}>{m}</option>)}</select
+              ></label
+            >
+            <label
+              >每题最多读<select id="depth"
+                >{
+                  [1, 2, 3, 4, 5, 10].map((n) => (
+                    <option selected={n === 3} value={n}>
+                      {n} 篇
+                    </option>
+                  ))
+                }</select
+              ></label
+            >
+          </div>
+          {
+            recipes.map((s, i) => (
+              <p class="method" hidden={i !== 0}>
+                {s}
+              </p>
+            ))
+          }
+          <div class="score" aria-live="polite">
+            <strong id="hits">12 / 20</strong> 题命中 <span id="reads"
+              >共取回 19 篇次</span>
+          </div>
+        </div>
+        <p>
+          展开题目看候选顺序。橙色表示目标落选。同分按文章路径的固定顺序排列，搜索范围只含本次改版前的
+          30 篇旧文。
+        </p>
+        {
+          rows.map(({ q, gold, tokens, lists, places }, i) => (
+            <details
+              class="task"
+              data-places={places.join(",")}
+              data-counts={lists.map((l) => l.length).join(",")}
+            >
+              <summary>
+                <>
+                  <span>
+                    {String(i + 1).padStart(2, "0")}　{q}
+                  </span>
+                  <b />
+                </>
+              </summary>
+              <p>
+                指定目标　<a href={"/blog/" + gold}>{titles.get(gold)}</a>
+              </p>
+              <p>切词结果　{tokens.join(" · ")}</p>
+              {lists.map((list, j) => (
+                <ol hidden={j !== 0}>
+                  {list.length ? (
+                    list.slice(0, 10).map((id, n) => (
+                      <li hidden={n >= 3}>
+                        <a href={"/blog/" + id}>{titles.get(id)}</a>
+                        {id === gold && " ✓"}
+                      </li>
+                    ))
+                  ) : (
+                    <li>无结果</li>
+                  )}
+                </ol>
+              ))}
+            </details>
+          ))
+        }
+        <p class="links">
+          <a href="/blog/agent-rrf">看两份排名如何合并</a> · <a
+            href="https://github.com/Wuriqilang/wuriqilang/blob/main/src/lib/retrieval.mjs"
+            >查看算法与题库</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const method = document.querySelector<HTMLSelectElement>("#method");
+    if (!method) return;
+    const depth = document.querySelector<HTMLSelectElement>("#depth")!;
+    function update() {
+      const m = Number(method.value),
+        k = Number(depth.value);
+      let hits = 0,
+        reads = 0;
+      document
+        .querySelectorAll<HTMLElement>(".method")
+        .forEach((p, i) => (p.hidden = m !== i));
+      document.querySelectorAll<HTMLElement>(".task").forEach((row) => {
+        const rank = Number(row.dataset.places!.split(",")[m]);
+        const ok = rank > 0 && rank <= k;
+        hits += Number(ok);
+        reads += Math.min(k, Number(row.dataset.counts!.split(",")[m]));
+        row.classList.toggle("miss", !ok);
+        row.querySelector("b")!.textContent = rank
+          ? (ok ? "命中 · " : "落选 · ") + "第 " + rank + " 名"
+          : "未找到";
+        row.querySelectorAll("ol").forEach((l, i) => {
+          l.hidden = m !== i;
+          if (i === m)
+            l.querySelectorAll("li").forEach((li, n) => (li.hidden = n >= k));
+        });
+      });
+      document.querySelector("#hits")!.textContent = hits + " / 20";
+      document.querySelector("#reads")!.textContent =
+        "共取回 " + reads + " 篇次";
+    }
+    method.addEventListener("change", update);
+    depth.addEventListener("change", update);
+    update();
+  });
+</script>
+<style>
+  .bench {
+    max-width: 48rem;
+    margin: auto;
+    line-height: 1.85;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin: 1rem 0;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .panel {
+    margin: 1.4rem 0;
+    padding: 1.3rem;
+    border-radius: 16px;
+    background: #192c40;
+    color: #ecf4ff;
+  }
+  .controls,
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  label {
+    flex: 1;
+    min-width: 0;
+  }
+  [hidden] {
+    display: none;
+  }
+  select {
+    display: block;
+    margin: 0.4rem 0;
+    width: 100%;
+    border-radius: 6px;
+    background-color: #f5fbff;
+    color: #152537;
+    font-size: 1rem;
+  }
+  .method {
+    margin: 0.7rem 0;
+    min-height: 3.6em;
+  }
+  strong {
+    font-size: 1.7rem;
+    color: #8bf3d1;
+  }
+  #reads {
+    margin-left: 0.6rem;
+  }
+  details {
+    border-bottom: 1px solid #8da1aa55;
+    padding: 0.8rem 0.2rem;
+  }
+  summary {
+    cursor: pointer;
+  }
+  summary span:before {
+    content: "＋ ";
+    opacity: 0.65;
+  }
+  details[open] summary span:before {
+    content: "− ";
+  }
+  b {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    color: #138067;
+  }
+  .miss b {
+    color: #b34b1f;
+  }
+  :global(.dark) b {
+    color: #8bf3d1;
+  }
+  :global(.dark) .miss b {
+    color: #ffb187;
+  }
+  details p,
+  ol {
+    font-size: 0.92rem;
+    margin: 0.6rem 0;
+  }
+  ol {
+    padding-left: 2em;
+    list-style: decimal;
+  }
+  .links {
+    margin-top: 2rem;
+  }
+</style>

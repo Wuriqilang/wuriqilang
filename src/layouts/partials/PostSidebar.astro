@@ -6,14 +6,14 @@ const { tags, categories, allCategories } = Astro.props;
 
 <>
   <!-- categories -->
-  <div class="mb-8">
-    <h5 class="mb-6">Categories</h5>
-    <div class="rounded bg-theme-light p-8 dark:bg-darkmode-theme-light">
+  <div class="mb-8 break-words">
+    <h5 class="mb-6">分类</h5>
+    <div class="rounded bg-theme-light p-4 dark:bg-darkmode-theme-light">
       <ul class="space-y-4">
         {
           categories.map((category: any) => {
             const count = allCategories.filter(
-              (c: any) => c === category
+              (c: any) => c === category,
             ).length;
             return (
               <li>
@@ -31,16 +31,16 @@ const { tags, categories, allCategories } = Astro.props;
     </div>
   </div>
   <!-- tags -->
-  <div class="mb-8">
-    <h5 class="mb-6">Tags</h5>
-    <div class="rounded bg-theme-light p-6 dark:bg-darkmode-theme-light">
+  <div class="mb-8 break-words">
+    <h5 class="mb-6">标签</h5>
+    <div class="rounded bg-theme-light p-3 dark:bg-darkmode-theme-light">
       <ul>
         {
           tags.map((tag: any) => {
             return (
-              <li class="inline-block">
+              <li class="inline-block max-w-full">
                 <a
-                  class="m-1 block rounded bg-white px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-body dark:hover:bg-darkmode-primary dark:hover:text-dark"
+                  class="m-1 block text-sm rounded bg-white px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-body dark:hover:bg-darkmode-primary dark:hover:text-dark"
                   href={`/tags/${tag}`}
                 >
                   {humanize(tag)}

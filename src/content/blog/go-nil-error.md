@@ -1,21 +1,19 @@
 ---
-title: "Go 里的 nil 怎么还不等于 nil"
-description: "写了一个返回 error 的函数，里面明明返回了一个空指针，外面 if err != nil 居然进去了。这个时候我特别想找一张纸，跟 Go 好好掰扯一下什么叫空。"
+title: "日志里明明写着 nil，为什么请求还是进了错误分支？"
+description: "一个指针穿过 error 接口，普通打印和类型打印给了我两份证词。沿着中间件走一遍，看修复该落在哪一层。"
 date: 2026-12-23
-series: Go 实验室
-part: 6
+series: "前后端工程"
+part: 14
 image: "/images/lab/go-nil-error.svg"
-imageAlt: "动态类型 *Problem，动态值 nil，error 接口 非 nil"
+imageAlt: "同一根空指针，装进两个返回值。具体指针 类型 *Issue 值 nil。接口返回 动态类型 *Issue 动态值 nil。直接返回 nil 无动态类型 接口为空"
 author: "乌日其浪"
-categories: [语言学习]
-tags: ["Go", "接口"]
+categories: ["后端工程"]
+tags: ["工程实践", "Go", "错误处理", "接口"]
 ---
 
-写了一个返回 error 的函数，里面明明返回了一个空指针，外面 if err != nil 居然进去了。这个时候我特别想找一张纸，跟 Go 好好掰扯一下什么叫空。
+这大概是 Go 初学者最容易怀疑编译器的一刻。
 
-## 先看类型
-
-故意把 Error 方法写成不访问任何字段的样子，免得空指针抢了今天的戏份。
+日志里明明打印的是 nil，if err != nil 还进去了。把同一句日志挪到函数里面，判断又是对的。中间什么也没干，只 return 了一下。
 
 ```go
 package main
@@ -24,29 +22,43 @@ import (
 	"fmt"
 )
 
-type Problem struct{}
+type Issue struct{ Msg string }
 
-func (*Problem) Error() string { return "出错了" }
+func (e *Issue) Error() string {
+	if e == nil {
+		return "<nil>"
+	}
+	return e.Msg
+}
 func check() error {
-	var p *Problem
-	fmt.Println(p == nil)
-	return p
+	var problem *Issue
+	fmt.Println("inside", problem == nil)
+	return problem
 }
 func main() {
 	err := check()
-	fmt.Printf("%T %v %v\n", err, err == nil, err)
+	fmt.Printf("outside %v %T %v\n", err, err, err == nil)
+	var empty error
+	fmt.Printf("empty %v %T %v\n", empty, empty, empty == nil)
 }
 ```
 
 ```text
-true
-*main.Problem false 出错了
+inside true
+outside <nil> *main.Issue false
+empty <nil> <nil> true
 ```
 
-p 是一个类型为 *Problem 的空指针。把它装进 error 接口，动态值虽然是 nil，动态类型还在。判断接口是不是 nil，要看这两个位置是不是都空着。
+## 日志有没有撒谎
 
-## 怎么改
+为了把现场固定住，上面特意让 Error 在接到空指针时返回那几个字符。打印出来的文本只是这个方法选择如何描述自己。%T 才把两行之间的差别说出来。
 
-如果检查通过，直接 `return nil`。有问题再构造具体错误返回。不要先声明一个具体类型的错误指针，打算成功失败都从同一个出口返回，结果顺手给 nil 穿了件衣服。
+problem 是一个确定类型的空指针。把它交给 error 接口，接口仍然知道它的动态类型是 *Issue。下面那个从来没装过东西的 empty，连动态类型也没有。可以对照 [Go 规范里接口值的说明](https://go.dev/ref/spec#Variables)看。
 
-有兴趣可以再把返回类型改成 *Problem。此时调用方直接比较指针，结果又变回了 true。变化就发生在装进接口的那一步。
+## 真正出问题的地方可能离这里很远
+
+假设校验中间件只负责把 err 往上递。统一错误处理发现非空，记一次失败指标，返回 400。日志采集又把它转成字符串，聚合面板上出现一整排“空错误”。有人觉得既然是空的就别报，准备在统一入口里加反射。
+
+我更愿意让 check 在没有问题的时候直接 return nil。拿到的如果已经是底层库给的 *Issue，就在把它转成 error 的地方先判断。离开这个地方，后面的代码根本不知道这种类型的空指针按业务应该表示什么。
+
+还有个挺有意思的测试写法。给一个完全正确的表单，调用最外层那个返回 error 的公开函数，断言结果等于 nil。只测里面负责找错误的函数，或者只对着最终那段描述文本写快照，恰好绕开了类型发生变化的一步。

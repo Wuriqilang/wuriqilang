@@ -1,49 +1,58 @@
 ---
-title: "搜索框里是杭州，列表里怎么全是上海"
-description: "在搜索框里输入上海，想了想又改成杭州。最后输入框显示杭州，下面第一条西湖，过了一会儿西湖变成了外滩。"
+title: "输入框里的字又变回了 A，第一次的 A 能用吗？"
+description: "构造一次 A、AB、A 的搜索，用三个手动结束的 Promise 重放旧结果和加载状态的两场竞赛。"
 date: 2026-12-23
-series: 前端拾遗
-part: 6
+series: "前后端工程"
+part: 1
 image: "/images/lab/web-stale-search.svg"
-imageAlt: "先搜上海 编号 1，再搜杭州 编号 2，上海晚到 丢弃 1"
+imageAlt: "同一个 A，两次完全不同的搜索。发出顺序 A · 第一次 AB A · 第三次。返回顺序 AB 第三次 A 第一次 A。最终显示 只比文字会选旧 A 按请求编号保留新 A"
 author: "乌日其浪"
-categories: [前端拾遗]
-tags: ["前端", "JavaScript"]
+categories: ["前端拾遗"]
+tags: ["工程实践", "前端", "异步"]
 ---
 
-在搜索框里输入上海，想了想又改成杭州。最后输入框显示杭州，下面第一条西湖，过了一会儿西湖变成了外滩。
+联想搜索的面试题，大家应该都写过。请求 A 先出去，AB 后出去，AB 先回来。为了防止 A 把 AB 冲掉，回来时判断一下输入框里是不是还写着 A。
 
-## 防抖能解决吗
+现在请按一下退格键。
 
-假设我停下来思考了两秒，第一个请求早就发出去了。给防抖函数加到三秒？老板可能先把我抖掉。
+## 让旧请求挑最不合适的时候回来
 
-下面把网络请求简化成两个回调，先发的后回来。
+同一个 A，第一次搜索时我还没切换项目，第三次已经切到另一个项目了。下面故意不用 setTimeout。什么时候返回，这次由我说了算。
 
 ```js
-let version = 0
-let list = ""
-function search(keyword) {
-  const mine = ++version
-  return () => {
-    if (mine !== version) return
-    list = keyword
-  }
+let current, revision=0, byWord, byId
+function search(word) {
+  current=word
+  const id=++revision
+  let send
+  const p=new Promise(r=>{send=r})
+  p.then(value=>{
+    if(word===current) byWord=value
+    if(id===revision) byId=value
+  })
+  return send
 }
-const sh = search("上海")
-const hz = search("杭州")
-hz()
-sh()
-console.log(list)
+const a=search("A"), b=search("AB"), c=search("A")
+b("中间结果")
+c("新项目")
+a("旧项目")
+queueMicrotask(()=>console.log(byWord,byId))
 ```
 
 ```text
-杭州
+旧项目 新项目
 ```
 
-这里用到了以前写过的[闭包](/blog/bibao)。每一次 search 都会保存自己的 mine，version 则是大家共用的。上海回来时看了一眼，自己的号码已经过期了。
+两个判断都认出了当前关键词，只有一个知道现在轮到谁说话。拿编号做比较，也不必猜哪些条件将来会加入筛选器。
 
-## 再加一个清空按钮
+## 再把 loading 放回来
 
-搜完杭州马上清空输入框，此时压根不发请求。那 version 还需要加 1 吗？需要。用户的意图已经变了，旧响应一样得作废。
+旧请求在新请求之前失败，catch 里弹出红色提示。旧请求在新请求进行中结束，finally 把转圈的小图标关掉。数据没乱，页面已经开始撒谎了。结果、异常、加载态，三个地方取得写权限的条件应该一致。
 
-实际使用的时候，我会把列表、报错提示、loading 的更新都放在同一个判断下面。否则上海虽然没抢走西湖，却有可能提前关掉杭州的 loading。
+再抠一个细节。用户清空输入，函数第一行看到空串直接 return。没发新请求，revision 也没增长，上一次结果回来仍然合法。计数器应该跟着**用户意图失效**走，先改编号，再决定这次要不要查。输入防抖期间，旧页面是否继续可选，也值得在交互稿里画出来。
+
+## 已经能取消请求了，还要编号吗
+
+[AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) 能帮忙中止支持取消的工作。可我的搜索可能先取缓存，再做异步高亮，还要等一份本地词典。并非每一步都认识这个信号。能省下来的请求当然要省，最终提交结果时我还是会再看一眼编号。
+
+如果同一个项目的两次 A 确实可以共享结果，我会把它写成明确的缓存规则。答应五分钟之内可复用，跟谁最后回到浏览器谁就赢，是两回事。

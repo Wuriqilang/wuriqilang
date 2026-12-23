@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>同一个前景点的三种解释</title><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#fff" opacity=".16"/></pattern></defs><rect width="1200" height="500" fill="#162945"/><rect width="1200" height="500" fill="url(#p)"/>
+<text x="51" y="69" text-anchor="start" font-size="38" fill="#fff5e3">同一个前景点的三种解释</text>
+<text x="1149" y="69" text-anchor="end" font-size="26" fill="#8fd2ff">LAB   /   23</text>
+<path d="M50 103h1100" stroke="#8fd2ff" opacity=".5"/>
+<text x="50" y="191.66666666666666" text-anchor="start" font-size="32" fill="#8fd2ff">最小范围</text>
+<rect x="263.0" y="137.6" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="478.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">杯把</text>
+<rect x="703.0" y="137.6" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="918.0" y="192.66666666666666" text-anchor="middle" font-size="36" fill="white">局部换色</text>
+<text x="50" y="305.0" text-anchor="start" font-size="32" fill="#8fd2ff">物体范围</text>
+<rect x="263.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="478.0" y="306.0" text-anchor="middle" font-size="36" fill="white">杯子</text>
+<rect x="703.0" y="250.93333333333334" width="430.0" height="86.13333333333333" fill="#ffd58f" fill-opacity="0.2" rx="10" stroke="#ffd58f" stroke-opacity=".35"/>
+<text x="918.0" y="306.0" text-anchor="middle" font-size="36" fill="#ffd58f">移动物体</text>
+<text x="50" y="418.3333333333333" text-anchor="start" font-size="32" fill="#8fd2ff">组合范围</text>
+<rect x="263.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="478.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">杯子和杯碟</text>
+<rect x="703.0" y="364.26666666666665" width="430.0" height="86.13333333333333" fill="#8fd2ff" fill-opacity="0.06" rx="10" stroke="#8fd2ff" stroke-opacity=".35"/>
+<text x="918.0" y="419.3333333333333" text-anchor="middle" font-size="36" fill="white">整套换背景</text></svg>

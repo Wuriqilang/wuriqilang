@@ -1,4 +1,5 @@
 ---
+import NotebookNav from "@/components/NotebookNav.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import Pagination from "@/components/Pagination.astro";
 import config from "@/config/config.json";
@@ -47,8 +48,9 @@ export async function getStaticPaths() {
   image={postIndex.data.image}
   description={postIndex.data.description}
 >
-  <section class="section">
+  <section class="section pt-10">
     <div class="container">
+      <NotebookNav />
       <div class="row gx-5">
         <!-- blog posts -->
         <div class="lg:col-10">

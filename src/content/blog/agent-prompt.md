@@ -1,47 +1,55 @@
 ---
-title: "从 Prompt 到 Agent，先给法师塔装一个温度计"
-description: "以前写 Prompt Engineering 的时候，举了一个如何画圆的例子。今天换个问题，法师塔里现在多少度？"
+title: "请只返回三条 JSON。好，这句话本身就有两个 Bug"
+description: "把一句提示词翻译成可以执行的验收程序，看看哪些歧义以前一直由人脑替接口兜底。"
 date: 2026-12-23
-series: Agent 演进
-part: 1
+series: "Agent 测评"
+part: 8
 image: "/images/lab/agent-prompt.svg"
-imageAlt: "用户提问 塔里热吗，读传感器 31℃，按约定判断 热"
+imageAlt: "三条结果，三层检查。语法 能否读成一个 JSON 值。结构 长度为 3 的数组 每项有 id。内容 id 互不重复 全部来自候选集"
 author: "乌日其浪"
-categories: [人工智能]
-tags: ["Agent", "大语言模型"]
+categories: ["Agent 测评"]
+tags: ["Agent", "IFEval", "提示词"]
 ---
 
-以前写 [Prompt Engineering](/blog/prompt-engineering) 的时候，举了一个如何画圆的例子。今天换个问题，法师塔里现在多少度？
+“请只返回三条 JSON。”
 
-## 一 提示词还不够长？
+我打完这句话才反应过来。三条到底是三行各自合法的 JSON，还是一个有三个元素的数组？如果同一个结果出现三遍，算三条吗？
 
-你可以告诉大模型，它是一位有三十年工作经验的气象专家，精通物理学、地理学、占星术。可我刚才偷偷把窗户打开了，这件事它上哪儿知道去。
+平时在聊天窗口里，这两个问题不值得讨论。换成下一个节点是程序，你得在上线前就选好答案。
 
-我们给它留一个能读温度的接口。为了看看程序到底干了什么，先用一个固定对象代替模型提出的调用，用内存里的数字代替真正的温度计。
+[IFEval](https://arxiv.org/abs/2311.07911) 把一批能用程序验证的指令分成 25 类，组成约五百条提示。我照着这种办法写个小判卷器，考一考从五篇文章里推荐三篇。
 
 ```js
-const sensors = new Map([
-  ["塔顶", 31],
-  ["地下室", 18],
-])
-const request = { tool: "readTemperature", room: "塔顶" }
-function answer(req) {
-  if (req.tool !== "readTemperature") return "不认识这个工具"
-  const value = sensors.get(req.room)
-  if (value === undefined) return "没装温度计"
-  return value + "℃，" + (value > 28 ? "热" : "不热")
+const ids = new Set(["a","b","c","d","e"])
+function grade(raw) {
+  let a
+  try { a = JSON.parse(raw) } catch { return "语法" }
+  if (!Array.isArray(a) || a.length !== 3 ||
+      a.some(x=>typeof x?.id !== "string")) return "结构"
+  if (new Set(a.map(x=>x.id)).size !== 3 ||
+      a.some(x=>!ids.has(x.id))) return "内容"
+  return "可消费"
 }
-console.log(answer(request))
-console.log(answer({ ...request, room: "阁楼" }))
+for (const s of ['{"id":"a"}\n{"id":"b"}\n{"id":"c"}',
+  '["a","b","c"]','[{"id":"a"},{"id":"b"},{"id":"b"}]',
+  '[{"id":"a"},{"id":"b"},{"id":"c"}]']) console.log(grade(s))
 ```
 
 ```text
-31℃，热
-没装温度计
+语法
+结构
+内容
+可消费
 ```
 
-## 二 谁干了什么
+## 好几种“偶尔失败”其实非常稳定
 
-理解“楼顶是不是有点热”，选择读哪一个传感器，这部分可以交给模型。到底有几度，得问传感器。超过 28 度算热，是我刚刚定的规矩，写个大于号就行。
+把第一份回答喂给按行读的日志系统，次次都对。把第二份回答喂给只收字符串数组的组件，也次次都对。人看了三份错误样例，大概会把前两份归为格式小问题。工程上，前两份甚至可能来自两个从头到尾都理解错了接口、又严格执行自己理解的助手。
 
-这几行代码只演示了一次工具调用。假如塔顶的温度计坏了，接下来要问用户、找备用设备，还是看昨天的记录？当程序允许模型根据上一步得到的结果，决定下一步怎么走的时候，故事才开始有意思。
+所以我会让写提示的人先读失败样例，逐条说出是哪一句排除了这种写法。指不出来的地方补进接口说明，冻结一版，再拿新题比较两个助手。要是每看一份回答就临时改一次规则，最后选出来的多半是最先帮我调好接口的那个。
+
+## 还差一道不能偷懒的工序
+
+把五篇文章倒过来排。按输入顺序永远取头三条，照样百分之百可消费。究竟有没有挑出跟读者兴趣相关的文章，得有单独的判断依据。
+
+我会把上面的测试放在推荐质量测试之前。这样哪天换模型，日志告诉我推荐点击少了，我至少能先查清楚，读者是看见了三篇不喜欢的文章，还是压根没看见这一栏。

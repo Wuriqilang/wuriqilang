@@ -1,21 +1,23 @@
 ---
-title: "把库存改成 0 到底有多难"
-description: "一个更新商品的接口，不传库存就不改，传 0 就清空。用 int 接了一下，没传也是 0。于是一个修改商品名称的需求，顺手就能把库存清空。"
+title: "允许把名字清空以后，Go 里的 *string 够用吗？"
+description: "一个部分更新接口，要同时表达保持、删除、写空串。拿四份 JSON 比较指针和自定义字段，再找出复用对象带来的第五种状态。"
 date: 2026-12-23
-series: Go 实验室
-part: 14
+series: "前后端工程"
+part: 18
 image: "/images/lab/go-patch-json.svg"
-imageAlt: "没传 qty nil，传 0 指向 0，传 8 指向 8"
+imageAlt: "名字有几种改法。不出现 保持 指针 nil。值为 null 移除 指针也是 nil。空字符串 更新 指向空串。新名字 更新 指向新值"
 author: "乌日其浪"
-categories: [语言学习]
-tags: ["Go", "JSON"]
+categories: ["后端工程"]
+tags: ["工程实践", "Go", "JSON"]
 ---
 
-一个更新商品的接口，不传库存就不改，传 0 就清空。用 int 接了一下，没传也是 0。于是一个修改商品名称的需求，顺手就能把库存清空。
+给设备改个别名，最初很简单。请求里没带 name，别碰这个字段。带了 name，哪怕传个空串，也照着改。
 
-## 用指针多表示一种情况
+Go 同学用了一个 *string，大家都挺满意。
 
-这次每次循环都新建一个结构体，注意这一点，后面有用。
+后来产品加了一个小功能，恢复使用出厂名称。约定传 null 表示取消别名。之前的空串还得留着，它表示大屏上干脆不显示名称。这个时候要不要再加一颗星号？
+
+## 缺少的是字段出现过的证据
 
 ```go
 package main
@@ -25,34 +27,47 @@ import (
 	"fmt"
 )
 
-type Patch struct {
-	Qty *int `json:"qty"`
+type Name struct {
+	Present bool
+	Value   *string
 }
 
+func (n *Name) UnmarshalJSON(raw []byte) error {
+	n.Present = true
+	return json.Unmarshal(raw, &n.Value)
+}
 func main() {
-	for _, raw := range []string{`{}`, `{"qty":0}`, `{"qty":8}`, `{"qty":null}`} {
-		var p Patch
-		if err := json.Unmarshal([]byte(raw), &p); err != nil {
+	for _, s := range []string{`{}`, `{"name":null}`, `{"name":""}`, `{"name":"一号泵"}`} {
+		var p struct{ Name *string }
+		var q struct{ Name Name }
+		if err := json.Unmarshal([]byte(s), &p); err != nil {
 			panic(err)
 		}
-		if p.Qty == nil {
-			fmt.Println("不更新")
-			continue
+		if err := json.Unmarshal([]byte(s), &q); err != nil {
+			panic(err)
 		}
-		fmt.Println("更新为", *p.Qty)
+		v := "<nil>"
+		if q.Name.Value != nil {
+			v = fmt.Sprintf("%q", *q.Name.Value)
+		}
+		fmt.Println(p.Name == nil, q.Name.Present, v)
 	}
 }
 ```
 
 ```text
-不更新
-更新为 0
-更新为 8
-不更新
+true false <nil>
+true true <nil>
+false true ""
+false true "一号泵"
 ```
 
-现在能区分 0 和没传了。不过第一行和最后一行还是一样。假如业务上还规定 null 要表示删除，就要再记录一次这个键到底出现过没有，比如先解到 map[string]json.RawMessage，配合 ok 判断。
+普通指针在前两行全是空的。新写的字段用一个非指针的外壳接住解码过程。键没出现，方法没有调用。键出现了，哪怕内容是 null，外壳也有机会记一次到访。内层指针才负责表示那个值。具体规则见 [Unmarshal](https://pkg.go.dev/encoding/json#Unmarshal)。
 
-## 把 var p 提到循环外面呢
+## 把 var 往上挪一行试试
 
-把空对象放到 8 后面再跑一次。缺席的字段不会主动帮你擦掉上一次的值。原本打算节省一点初始化的工作，最后很有可能花半天排查这 8 件商品是从哪儿冒出来的。
+把 q 的声明提到循环外，再把空对象挪到最后。你会发现一号泵还在，Present 也还是 true。没有调用的另一层含义是，没有人替你把上次的结果清掉。
+
+所以这类请求我宁愿每次从零值开始解码。真打算放进对象池，测试里至少加一组先有名字、再什么也不传的连续请求。只看单次解码很难发现这个问题。
+
+最后还得跟写前端的人约好。用户打开编辑页，没动名字，点保存。表单框架如果习惯把所有空控件都组装成 null，后端分得再清也没用。最值得留的一条端到端测试，恰好是只改了设备颜色，第二天来一看，名字还跟昨天一模一样。

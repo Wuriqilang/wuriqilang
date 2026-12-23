@@ -1,37 +1,47 @@
 ---
-title: "放大两倍以后，offsetWidth 为什么纹丝不动"
-description: "做一个可以缩放的流程图。节点宽 120，放大两倍，连接线还是画在原来那个地方。看了一眼 offsetWidth，好家伙，居然还是 120。"
+title: "鼠标明明落在设备中心，拖出来的连线为什么偏了半个屏幕？"
+description: "把画布坐标转换拆成三段，用一个可逆的算例检查缩放、平移和设备像素比到底各算几遍。"
 date: 2026-12-23
-series: 前端拾遗
-part: 17
+series: "前后端工程"
+part: 6
 image: "/images/lab/web-scale.svg"
-imageAlt: "布局宽度 120px，offsetWidth 120px，视觉包围盒 240px"
+imageAlt: "从浏览器坐标走回编辑器。浏览器 指针 420 画布左边 100。逻辑画布 显示宽 800 逻辑宽 1600 得到 640。世界坐标 减去平移 40 除以缩放 1.5 得到 400"
 author: "乌日其浪"
-categories: [前端拾遗]
-tags: ["前端", "CSS"]
+categories: ["前端拾遗"]
+tags: ["工程实践", "前端", "Canvas"]
 ---
 
-做一个可以缩放的流程图。节点宽 120，放大两倍，连接线还是画在原来那个地方。看了一眼 offsetWidth，好家伙，居然还是 120。
+在工业大屏上摆一台泵，画根管子，从泵的出水口接到旁边的阀门。编辑器缩放到 50%，鼠标正好点在出水口，管子却从旁边的空地里长出来。
 
-## 先请两把尺子上场
+这种 Bug 最烦人的地方是，把缩放调回 100%，它又显得特别懂事。
 
-这里把变换原点放在左上角，避免缩放以后左边的位置跟着跑。
+## 先只算横坐标
+
+设计稿宽 1600，预览区只有 800。画布的左边离视口左侧 100，鼠标 clientX 是 420。相对画布就是 320，按显示比例换回设计大小是 640。编辑器内部又有一台相机，先把世界坐标放大 1.5 倍，再向右挪 40。往回走，先减 40，再除以 1.5，得到 400。
 
 ```js
-const node = document.createElement("div")
-node.style.cssText = `width:120px;height:40px;
-  transform-origin:0 0;transform:scale(2)`
-document.body.append(node)
-console.log(node.offsetWidth, node.getBoundingClientRect().width)
-node.style.transform = "rotate(90deg)"
-console.log(Math.round(node.getBoundingClientRect().width))
-node.remove()
+const left=100, view=800, logical=1600
+const zoom=1.5, pan=40
+const toWorld=x=>((x-left)*logical/view-pan)/zoom
+const toClient=x=>(x*zoom+pan)*view/logical+left
+for(const x of [100,420,900])
+  console.log(x,toWorld(x).toFixed(2),toClient(toWorld(x)))
 ```
 
-第一行是 120 和 240。offsetWidth 量的是布局，transform 发生在这之后。第二把尺子量的是变换后包住元素的、边平行于坐标轴的矩形。所以转 90 度以后，宽度干脆变成了原来的高度 40。
+```text
+100 -26.67 100
+420 400.00 420
+900 1040.00 900
+```
 
-## 那连线该用哪个
+## 那我的高清屏呢
 
-假如节点和线都画在同一个可缩放的父容器中，直接用内部坐标，交给父容器统一缩放。假如线画在覆盖整个窗口的 SVG 上，就要把节点的连接点换算到视口坐标。
+这里我故意没写 [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio)。假如后台位图开到 3200，但绘图上下文已经把逻辑上的一个单位映射到两个位图像素，命中检测又是拿设计稿里的几何数据算，刚才那条路根本不用经过位图。
 
-尤其是旋转，包围盒的右侧中点未必还是节点自己的右侧中点。这时候得把连接点也跟着转一下。
+换成读颜色做拾取，去位图里问这个像素刷了什么颜色，才要走到 3200 那一层。混着用 canvas.width 和设计稿宽度，算出来经常刚好错一倍。
+
+## 给这段代码补一条会失败的测试
+
+上面三个点能往返，只说明两个函数彼此同意。两个函数都忘记了边框，照样能相安无事。拿 [getBoundingClientRect](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) 量的是包含边框的矩形，给画布加四像素边框就能试出区别。这个简单公式还假设内容区没有旋转或倾斜。
+
+我会在设计坐标 400 真的画个十字，再从浏览器一侧点 420，看选中的设备编号。测试的两头各找一个独立的参照物，终于不用让一对互相包庇的函数给自己判卷了。

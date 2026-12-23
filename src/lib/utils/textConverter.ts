@@ -19,7 +19,8 @@ export const humanize = (content: string) => {
     .replace(/[-\s]+/g, " ")
     .replace(/^[a-z]/, function (m) {
       return m.toUpperCase();
-    });
+    })
+    .replace(/^Ai\b/, "AI");
 };
 
 // titleify

@@ -32,7 +32,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
 <section class="section pt-7">
   <div class="container">
     <div class="row justify-center">
-      <article class="lg:col-10">
+      <article class:list={["lg:col-10", { notebook: series }]}>
         {
           image && (
             <div class="mb-10">
@@ -102,7 +102,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
         }
         <div class="row items-start justify-between">
           <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
-            <h5 class="mr-3">Tags :</h5>
+            <h5 class="mr-3 whitespace-nowrap">标签</h5>
             <ul>
               {
                 tags.map((tag: string) => (
@@ -119,7 +119,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
             </ul>
           </div>
           <div class="flex items-center lg:col-4">
-            <h5 class="mr-3">Share :</h5>
+            <h5 class="mr-3 whitespace-nowrap">分享</h5>
             <Share
               className="social-icons"
               title={title}
@@ -135,7 +135,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
     {
       similarPosts.length > 0 && (
         <div class="section pb-0 row justify-center">
-          <h2 class="h3 mb-12 text-center">Related Posts</h2>
+          <h2 class="h3 mb-12 text-center">相关阅读</h2>
           <div class="row justify-center lg:col-10">
             {similarPosts.map((post) => (
               <div class="lg:col-4">
@@ -148,3 +148,43 @@ const { title, description, author, categories, image, date, tags } = post.data;
     }
   </div>
 </section>
+
+<style>
+  .notebook {
+    max-width: 50rem;
+    overflow-wrap: anywhere;
+  }
+  .notebook h1 {
+    text-wrap: balance;
+    font-size: clamp(1.7rem, 4vw, 2.45rem);
+    line-height: 1.35;
+  }
+  .notebook .content :global(h2) {
+    font-size: clamp(1.32rem, 3vw, 1.66rem);
+    line-height: 1.45;
+    margin: 2.15em 0 0.7em;
+  }
+  .notebook .content :global(p),
+  .notebook .content :global(li) {
+    font-size: 1.056rem;
+    line-height: 1.95;
+  }
+  .notebook .content :global(pre) {
+    line-height: 1.7;
+  }
+  .notebook .content :global(pre code) {
+    padding: 0;
+  }
+  .notebook .content :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .notebook .content :global(td),
+  .notebook .content :global(th) {
+    min-width: 6em;
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+</style>
