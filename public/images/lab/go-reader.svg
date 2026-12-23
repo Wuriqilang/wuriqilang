@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<title>文件处理 · 本次读到~3 字节，同时返回~io.EOF，处理顺序~先读再停</title>
+<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
+<radialGradient id="light"><stop stop-color="#8ccaff" stop-opacity=".2"/><stop offset="1" stop-color="#8ccaff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="500" fill="#0c2642"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
+<path d="M56 77h1088" stroke="#8ccaff" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#8ccaff">✦　MAGE TOWER　 /　 GO　 58</text>
+<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">文件处理</text>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#8ccaff"/></marker></defs>
+<path d="M450 180H560Q600 180 600 220V246Q600 286 640 286H787" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
+<path d="M450 392H560Q600 392 600 352V326Q600 286 640 286H787" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
+<g transform="translate(282 180)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#8ccaff">本次读到</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">3 字节</text></g>
+<g transform="translate(282 392)" text-anchor="middle"><rect x="-220.0" y="-84" width="440" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#8ccaff">同时返回</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">io.EOF</text></g>
+<g transform="translate(974 286)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#ffdb95">处理顺序</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">先读再停</text></g></svg>

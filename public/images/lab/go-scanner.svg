@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<title>文件处理 · 第一行~ok，第二行~超过上限，第三行~没读到</title>
+<defs><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.6" fill="#fff" opacity=".13"/></pattern>
+<radialGradient id="light"><stop stop-color="#8ccaff" stop-opacity=".2"/><stop offset="1" stop-color="#8ccaff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="500" fill="#0c2642"/><rect width="1200" height="500" fill="url(#p)"/><circle cx="960" cy="160" r="470" fill="url(#light)"/>
+<path d="M56 77h1088" stroke="#8ccaff" opacity=".35"/><text x="56" y="53" font-size="24" letter-spacing="4" fill="#8ccaff">✦　MAGE TOWER　 /　 GO　 59</text>
+<text x="1144" y="53" font-size="25" fill="#fff3cd" text-anchor="end">文件处理</text>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#8ccaff"/></marker></defs>
+<path d="M360 282H416" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
+<path d="M760 282H813" fill="none" stroke="#8ccaff" stroke-width="5" marker-end="url(#arrow)"/>
+<g transform="translate(203 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#8ccaff">第一行</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">ok</text></g>
+<g transform="translate(600 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#8ccaff" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#8ccaff">第二行</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">超过上限</text></g>
+<g transform="translate(997 282)" text-anchor="middle"><rect x="-161.0" y="-84" width="322" height="168" rx="21" stroke="#ffdb95" stroke-width="3" fill="#0c2642"/>
+<text y="-18" font-size="32" fill="#ffdb95">第三行</text>
+<text y="43" font-size="44" font-weight="600" fill="#fff">没读到</text></g></svg>
