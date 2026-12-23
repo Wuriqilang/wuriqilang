@@ -1,4 +1,5 @@
 ---
+import { sortByDate } from "@/lib/utils/sortFunctions";
 import BlogCard from "@/components/BlogCard.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
@@ -21,7 +22,7 @@ const { tag } = Astro.params;
 
 // get posts by tag
 const BLOG_FOLDER = "blog";
-const posts = await getSinglePage(BLOG_FOLDER);
+const posts = sortByDate(await getSinglePage(BLOG_FOLDER));
 const filterByTags = taxonomyFilter(posts, "tags", tag!);
 ---
 

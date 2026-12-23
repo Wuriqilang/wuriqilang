@@ -19,7 +19,7 @@ const { title, image, date, author, categories,description } = data.data;
       <img
         class="mb-4 w-full rounded"
         src={image}
-        alt={title}
+        alt={data.data.imageAlt ?? title}
         width={600}
         height={250}
         style="aspect-ratio: 12/5; object-fit: cover;"
@@ -28,7 +28,7 @@ const { title, image, date, author, categories,description } = data.data;
     )
   }
   <h4 class="mb-3 text-xl">
-    <a class="line-clamp-1 hover:line-clamp-2" href={`/${blog_folder}/${data.id}`}>
+    <a class="line-clamp-2" href={`/${blog_folder}/${data.id}`}>
       {title}
     </a>
   </h4>
@@ -57,6 +57,6 @@ const { title, image, date, author, categories,description } = data.data;
     class="btn btn-outline-primary btn-sm"
     href={`/${blog_folder}/${data.id}`}
   >
-    read more
+    阅读全文 →
   </a>
 </div>
