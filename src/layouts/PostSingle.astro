@@ -1,7 +1,6 @@
 ---
 import Mage from "../pixel/Mage.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
-import NotebookLab from "@/components/NotebookLab.astro";
 import { render } from "astro:content";
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
@@ -128,7 +127,6 @@ const { title, description, author, categories, image, date, tags } = post.data;
         }
         <div class="content mb-10">
           <Content />
-          <NotebookLab id={post.id} />
         </div>
         {
           series && (

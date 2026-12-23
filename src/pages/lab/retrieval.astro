@@ -23,7 +23,7 @@ const recipes = [
   <section class="section pt-10">
     <div class="container">
       <div class="bench">
-        <a href="/blog/agent-recall">← 返回实验笔记</a>
+        <a href="/#library" data-astro-reload>← 返回图书馆</a>
         <h1>哪一篇才是我想找的？</h1>
         <p>
           30 篇旧文，20
@@ -57,11 +57,12 @@ const recipes = [
           }
           <div class="score" aria-live="polite">
             <strong id="hits">12 / 20</strong> 题命中 <span id="reads"
-              >共取回 19 篇次</span>
+              >共取回 19 篇次</span
+            >
           </div>
         </div>
         <p>
-          展开题目看候选顺序。橙色表示目标落选。同分按文章路径的固定顺序排列，搜索范围只含本次改版前的
+          展开题目看候选顺序。橙色表示目标落选。同分按文章路径的固定顺序排列，搜索范围为站内的
           30 篇旧文。
         </p>
         {
@@ -101,9 +102,10 @@ const recipes = [
           ))
         }
         <p class="links">
-          <a href="/blog/agent-rrf">看两份排名如何合并</a> · <a
+          <a
             href="https://github.com/Wuriqilang/wuriqilang/blob/main/src/lib/retrieval.mjs"
-            >查看算法与题库</a>
+            >查看算法与题库</a
+          >
         </p>
       </div>
     </div>

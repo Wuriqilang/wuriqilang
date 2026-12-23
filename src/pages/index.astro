@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import { getEntry } from "astro:content";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
 import { pixelPreview } from "../lib/pixelPreview";
 import Mage from "../pixel/Mage.astro";
 import {
@@ -16,13 +17,20 @@ import "../tower/experiments.css";
 import "../pixel/tower.css";
 import "../pixel/night.css";
 const { banner, biography } = (await getEntry("homepage", "-index"))!.data;
-const notes = await getSinglePage("blog");
-const books = notes.sort(
-  (a, b) =>
-    (a.data.part ?? 999) - (b.data.part ?? 999) ||
-    (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
-);
-const picks = books.filter((p) => p.data.series);
+const books = sortByDate(await getSinglePage("blog"));
+const featured = new Set([
+  "xiangmu",
+  "aiim",
+  "go",
+  "database-rules",
+  "virtualdom",
+  "databind",
+  "python-03",
+  "sort",
+  "fuzadu",
+  "prompt-engineering",
+]);
+const picks = books.filter(({ id }) => featured.has(id));
 const categories = [...new Set(tools.map(([c]) => c))];
 const [sky, hall, forge] = await Promise.all(
   ["exterior", "atrium", "forge"].map((name) =>
@@ -123,7 +131,7 @@ const colors = destinations.map((d) => d.color);
               ></path>
             </svg>精选文章
           </a>
-          <a class="random-read" href={`/blog/${picks[0].id}/`}>
+          <a class="random-read" href={`/blog/${books[0].id}/`}>
             <svg
               viewBox="0 0 16 16"
               shape-rendering="crispEdges"
@@ -269,7 +277,7 @@ const colors = destinations.map((d) => d.color);
                   [
                     "写下要解决的问题，带一条咒语回去试试。",
                     "按手头的任务，挑一件趁手的 AI 工具。",
-                    "我的编程笔记、AI 阅读和检索实验。",
+                    "项目手记、编程笔记和学习记录。",
                     biography.lead,
                   ][j]
                 }
@@ -371,10 +379,10 @@ const colors = destinations.map((d) => d.color);
                     <button data-filter="picks" aria-pressed="true">
                       精选 · {picks.length}
                     </button>
-                    <button data-filter="archive" aria-pressed="false">
-                      旧文 · {books.length - picks.length}
+                    <button data-filter="全部" aria-pressed="false">
+                      全部 · {books.length}
                     </button>
-                    <a href="/blog/">全部文章 ↗</a>
+                    <a href="/blog/">博客列表 ↗</a>
                   </nav>
                   <input
                     id="find-book"
@@ -386,10 +394,10 @@ const colors = destinations.map((d) => d.color);
                     {books.map(({ data, id }) => (
                       <a
                         class="resource book"
-                        data-group={data.series ? "picks" : "archive"}
+                        data-group={featured.has(id) ? "picks" : "archive"}
                         data-tags={data.tags.join(" ")}
                         href={"/blog/" + id + "/"}
-                        hidden={!data.series}
+                        hidden={!featured.has(id)}
                       >
                         <small>
                           {data.categories[0]}　{data.date?.getFullYear()}
