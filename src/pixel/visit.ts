@@ -1,4 +1,5 @@
 import { destinations, works, spells } from "./collection";
+import { nightSky } from "./night";
 import { rooms } from "../tower/rooms";
 import { experiment, type Visit } from "../tower/experiments";
 
@@ -11,6 +12,7 @@ const screens = all("[data-screen]");
 const back = $<HTMLAnchorElement>(".escape");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const relic = $<HTMLDialogElement>(".relic");
+const mail = $<HTMLDialogElement>(".mail");
 let zone = "gate",
   chosen = 4,
   busy = false,
@@ -47,6 +49,46 @@ sound.onclick = () => {
   sound.setAttribute("aria-label", sound.title);
   play([523, 659, 784]);
 };
+nightSky($(".landscape"), reduced, play);
+
+// Use the library as the single source for both the lucky link and letters.
+const books = all<HTMLAnchorElement>(".book");
+const picks = books.filter((b) => b.dataset.group === "picks");
+function randomArticle() {
+  const link = $<HTMLAnchorElement>(".random-read");
+  link.href = books[Math.floor(Math.random() * books.length)].href;
+}
+randomArticle();
+$(".reading-paths a[href='#library']").onclick = () => {
+  $<HTMLInputElement>("#find-book").value = "";
+  $("[data-filter='picks']").click();
+};
+let unread: HTMLAnchorElement[] = [];
+function readLetter() {
+  if (!unread.length) unread = [...picks];
+  const [book] = unread.splice(Math.floor(Math.random() * unread.length), 1);
+  mail.querySelector("small")!.textContent =
+    book.querySelector("small")!.textContent;
+  $("#mail-title").textContent = book.querySelector("b")!.textContent;
+  mail.querySelector("p")!.textContent =
+    book.querySelector("p")?.textContent ?? "";
+  mail.querySelector("a")!.href = book.href;
+  if (!mail.open) mail.showModal();
+  play([659, 784, 988]);
+}
+$(".window-light").onclick = readLetter;
+$(".mail-actions button").onclick = readLetter;
+mail.onclick = (e) => {
+  if (e.target !== mail) return;
+  const { left, right, top, bottom } = mail.getBoundingClientRect();
+  if (
+    e.clientX < left ||
+    e.clientX > right ||
+    e.clientY < top ||
+    e.clientY > bottom
+  )
+    mail.close();
+};
 function screen() {
   const dest = location.hash.slice(1);
   const previous = zone;
@@ -55,6 +97,7 @@ function screen() {
   busy = false;
   root.removeAttribute("data-transit");
   if (relic.open) relic.close();
+  if (mail.open) mail.close();
   player.getAnimations().forEach((a) => a.cancel());
   player.classList.remove("walking");
   root.dataset.zone = zone;
@@ -102,7 +145,10 @@ function screen() {
 }
 window.addEventListener("hashchange", screen);
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted) screen();
+  if (e.persisted) {
+    randomArticle();
+    screen();
+  }
 });
 function arrive(id: string) {
   if (id === "portal") location.assign("/game/");
@@ -181,6 +227,7 @@ all<HTMLAnchorElement>(".approach,.enter").forEach(
 window.addEventListener("keydown", (e) => {
   if (
     relic.open ||
+    mail.open ||
     document.querySelector(".search-modal.show") ||
     e.altKey ||
     e.metaKey ||

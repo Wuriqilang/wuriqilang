@@ -139,7 +139,7 @@
   width: 100%;
   min-width: 162svh;
   height: 100%;
-  min-height: 56.25vw;
+  min-height: min(56.25vw, 112svh);
   transform-origin: 71.5% 68%;
   transition:
     transform 0.48s cubic-bezier(0.4, 0, 0.7, 1),
@@ -211,15 +211,11 @@
     opacity: 0.95;
   }
 }
-.quest .approach {
-  position: absolute;
-  inset: 0;
-}
 .quest .title-screen {
   position: absolute;
   left: 9.4%;
   width: 36%;
-  top: 46%;
+  top: 49%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -306,7 +302,7 @@
   pointer-events: auto;
 }
 .quest .enter {
-  margin-top: 7vh;
+  margin-top: 6svh;
 }
 .quest .play-mark {
   background: currentColor;
@@ -909,7 +905,7 @@
   .quest .horizon {
     top: auto;
     bottom: 0;
-    right: min(0px, calc(50% - 34.72svh));
+    right: min(0px, calc(50% - 32.8svh));
     left: auto;
     width: max(112svh, 110vw);
     height: max(63svh, 61.88vw);
@@ -918,6 +914,7 @@
   }
   .quest .horizon:after {
     content: "";
+    pointer-events: none;
     position: absolute;
     inset: -1px 0 0;
     background: linear-gradient(
@@ -933,7 +930,7 @@
     height: 100%;
     top: 0;
     transform: none;
-    padding-top: clamp(80px, 13svh, 14svh);
+    padding-top: max(72px, 10.5svh);
   }
   .quest .constellation {
     display: none;
