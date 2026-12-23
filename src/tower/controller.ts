@@ -232,8 +232,18 @@ function start(home: HTMLElement) {
     pitch: number;
     moved: boolean;
   } | null = null;
+  // Opening on pointerup lets a touch browser send its click to a newly
+  // revealed tab or control under the finger. Consume the click on canvas.
+  let pendingRoom = -1;
+  canvas.onclick = () => {
+    if (pendingRoom < 0) return;
+    const selected = pendingRoom;
+    pendingRoom = -1;
+    open(selected);
+  };
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
+    pendingRoom = -1;
     canvas.setPointerCapture(e.pointerId);
     drag = {
       id: e.pointerId,
@@ -283,18 +293,16 @@ function start(home: HTMLElement) {
       return;
     }
     if (moved || view.focus) return;
-    const hit = scene?.over(e.clientX, e.clientY) ?? -1;
-    if (hit >= 0) open(hit);
+    const hit = inactive ? -1 : (scene?.over(e.clientX, e.clientY) ?? -1);
+    if (hit >= 0) pendingRoom = hit;
     else if (
-      inactive &&
+      (inactive || !scene) &&
       e.offsetY / room.clientHeight > 0.31 &&
       e.offsetY / room.clientHeight < 0.72
     )
-      open(
-        view.narrow
-          ? view.index
-          : Math.min(2, Math.floor((3 * e.offsetX) / room.clientWidth)),
-      );
+      pendingRoom = view.narrow
+        ? view.index
+        : Math.min(2, Math.floor((3 * e.offsetX) / room.clientWidth));
     else {
       reset();
       refresh();
