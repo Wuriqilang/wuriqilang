@@ -11,7 +11,6 @@ const plate = get<HTMLDialogElement>(".plate");
 const range = get<HTMLInputElement>(".folio-range input");
 const back = get<HTMLButtonElement>("[data-back]");
 const forward = get<HTMLButtonElement>("[data-forward]");
-const numbers = [...desk.querySelectorAll(".folio-no")];
 const key = "tower:leaf:" + desk.dataset.book;
 function read(name: string) {
   try {
@@ -159,11 +158,12 @@ function syncMark() {
 }
 function display() {
   const last = Math.min(count, first + columns);
-  numbers.forEach(
-    (n, i) => (n.textContent = first + i < count ? String(first + i + 1) : ""),
+  const pages = last > first + 1 ? first + 1 + "–" + last : String(last);
+  get(".folio-range output").textContent = pages + " / " + count;
+  range.setAttribute(
+    "aria-valuetext",
+    "第 " + pages + " 页，共 " + count + " 页",
   );
-  get(".folio-range output").textContent =
-    (last > first + 1 ? first + 1 + "–" + last : String(last)) + " / " + count;
   range.max = String(Math.ceil(count / columns));
   range.value = String(1 + first / columns);
   range.style.setProperty(

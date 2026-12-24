@@ -88,7 +88,6 @@ const contents = [
                 <i />
                 <i />
               </>
-              <span class="folio-no" />
             </div>
           ))
         }
@@ -179,17 +178,33 @@ const contents = [
           <a class="shelve" href="/blog/">返回全部文章 ↗</a>
         </footer>
       </article>
+      <nav class="leafnav" aria-label="翻页">
+        <button type="button" data-back aria-label="上一页" title="上一页">
+          <svg viewBox="0 0 32 16" aria-hidden="true">
+            <path d="M29 8H3m8-6L3 8l8 6"></path>
+          </svg>
+          <span>上一页</span>
+        </button>
+        <div class="folio-range">
+          <input
+            type="range"
+            min="1"
+            max="1"
+            value="1"
+            aria-label="跳到指定书页"
+          />
+          <output aria-live="polite"></output>
+        </div>
+        <button type="button" data-forward aria-label="下一页" title="下一页">
+          <span>下一页</span>
+          <svg viewBox="0 0 32 16" aria-hidden="true">
+            <path d="M3 8h26m-8-6 8 6-8 6"></path>
+          </svg>
+        </button>
+      </nav>
       <div class="turn" aria-hidden="true"><Celestial /></div>
     </div>
   </div>
-  <nav class="leafnav" aria-label="翻页">
-    <button type="button" data-back><span>‹</span> 上一页</button>
-    <div class="folio-range">
-      <input type="range" min="1" max="1" value="1" aria-label="跳到指定书页" />
-      <output aria-live="polite"></output>
-    </div>
-    <button type="button" data-forward>下一页 <span>›</span></button>
-  </nav>
   <div class="announcer" role="status"></div>
   <dialog class="book-index" aria-label="文章目录">
     <form method="dialog"><button aria-label="关闭目录">×</button></form>

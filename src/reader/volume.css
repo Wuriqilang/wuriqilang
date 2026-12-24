@@ -23,10 +23,10 @@ body:has(.codex) {
     "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun",
     serif;
   --ui: "PingFang SC", "Microsoft YaHei", sans-serif;
-  --spread: min(91vw, 1720px);
-  --gap: clamp(48px, 4.2vw, 72px);
-  --head: clamp(23px, 3.2svh, 34px);
-  --foot: clamp(32px, 4.2svh, 43px);
+  --spread: min(94vw, 1840px);
+  --gap: clamp(42px, 3.5vw, 60px);
+  --head: clamp(21px, 2.8svh, 28px);
+  --foot: 36px;
   --corner: 6px;
   --columns: 1;
   --texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .32 0 0 0 0 .11 0 0 0 0 .01 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -118,23 +118,19 @@ body:has(.codex) {
 .codex .deskbar,
 .codex .book-tools,
 .codex .deskbar :is(a, button),
-.codex .leafnav,
 .codex .leafnav button {
   display: flex;
   align-items: center;
   gap: 0.55em;
 }
-.codex .deskbar,
-.codex .leafnav {
+.codex .deskbar {
   margin: auto;
   font:
-    clamp(17px, 1.42vw, 22px) / 1 Tower,
+    clamp(16px, 1.24vw, 19px) / 1 Tower,
     var(--ui);
   text-shadow: 0 2px 2px #100719;
-}
-.codex .deskbar {
   width: var(--spread);
-  height: clamp(46px, 6.5svh, 60px);
+  height: clamp(42px, 5.6svh, 48px);
   gap: 1.5em;
 }
 .codex .return {
@@ -160,8 +156,7 @@ body:has(.codex) {
 .codex .deskbar :is(a, button) {
   min-height: 42px;
 }
-.codex .deskbar :is(button, a):hover,
-.codex .leafnav button:not(:disabled):hover {
+.codex .deskbar :is(button, a):hover {
   color: #ffe184;
   filter: drop-shadow(0 0 5px #ffa22999);
 }
@@ -171,7 +166,7 @@ body:has(.codex) {
 }
 .codex .binding {
   position: relative;
-  width: min(94vw, 940px);
+  width: min(96vw, 968px);
   margin: 7px auto 0;
   border-radius: 15px 12px 13px 15px;
   padding: 6px 8px 12px;
@@ -294,8 +289,7 @@ body:has(.codex) {
 .codex .vellum:nth-child(2),
 .codex .gutter,
 .codex .leafnav,
-.codex .turn,
-.codex .folio-no {
+.codex .turn {
   display: none;
 }
 .codex .ribbon {
@@ -340,10 +334,10 @@ body:has(.codex) {
   fill: currentColor;
 }
 .codex .leaves {
-  font: 18px/1.74 var(--serif);
+  font: 16.5px/1.72 var(--serif);
   overflow-wrap: anywhere;
   word-break: normal;
-  padding: clamp(24px, 3.8vw, 42px) clamp(24px, 5vw, 58px);
+  padding: clamp(22px, 3vw, 36px) clamp(22px, 4vw, 50px);
   text-align: start;
   color: var(--ink);
 }
@@ -358,7 +352,7 @@ body:has(.codex) {
   color: var(--filigree);
 }
 .codex .title-leaf .astrolabe {
-  height: clamp(36px, 5.6svh, 52px);
+  height: clamp(30px, 4.6svh, 44px);
   margin-bottom: 0.25em;
 }
 .codex .subject {
@@ -367,7 +361,7 @@ body:has(.codex) {
 }
 .codex .title-leaf h1 {
   color: var(--ink);
-  font-size: clamp(26px, 2.25vw, 36px);
+  font-size: clamp(24px, 2vw, 32px);
   text-wrap: balance;
   line-height: 1.35;
   font-weight: 800;
@@ -380,7 +374,7 @@ body:has(.codex) {
   gap: 0.25em 0.8em;
   margin: 0.55em 0 0.3em;
   color: var(--filigree);
-  font-size: 0.8em;
+  font-size: max(13px, 0.8em);
   line-height: 1.4;
 }
 .codex .byline > :not(:first-child)::before {
@@ -556,7 +550,7 @@ body:has(.codex) {
 }
 .codex .colophon {
   margin-top: 1em;
-  font: 16px/1.7 var(--ui);
+  font: 15px/1.65 var(--ui);
 }
 .codex .inscription {
   display: flex;
@@ -593,7 +587,8 @@ body:has(.codex) {
   height: 100dvh;
   padding: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) clamp(52px, 7.4svh, 68px);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
   overflow: hidden;
 }
 .codex[data-paged] .binding {
@@ -614,66 +609,62 @@ body:has(.codex) {
   column-fill: auto;
   column-gap: var(--gap);
   --block-limit: calc(100cqh - var(--head) - var(--foot) - 32px);
-  font-size: clamp(17px, 1.29vw, 20px);
+  font-size: clamp(16px, 1.16vw, 18px);
 }
 .codex[data-paged] .manuscript img {
   width: 100%;
   object-fit: contain;
-  height: min(35cqh, 60cqw, 290px);
+  height: min(31cqh, 55cqw, 265px);
 }
 .codex[data-paged] .manuscript iframe {
   max-height: var(--block-limit);
 }
-.codex[data-paged] .folio-no {
-  display: block;
-  position: absolute;
-  bottom: calc((var(--foot) - 8px) / 2);
-  text-align: center;
-  width: 100%;
-  color: var(--filigree);
-  font:
-    italic 14px/1 Georgia,
-    serif;
-}
-.codex .folio-no:not(:empty)::before,
-.codex .folio-no:not(:empty)::after {
-  content: "✦";
-  font: 10px Georgia;
-  display: inline-block;
-  vertical-align: middle;
-  margin: 0 1.1em;
-}
+/* Use the page-number margin for navigation. Keep the gutter clear. */
 .codex[data-paged] .leafnav {
   display: flex;
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--foot);
   justify-content: center;
-  align-self: center;
-  width: min(86vw, 610px);
-  gap: clamp(18px, 3vw, 48px);
-  padding-top: 5px;
+  align-items: center;
+  padding-bottom: 7px;
+  gap: 16px;
+  color: var(--berry);
+  font: 600 13px/1 var(--serif);
 }
 .codex .leafnav button {
+  height: var(--foot);
+  align-self: flex-start;
+  padding: 0 8px 7px;
   white-space: nowrap;
-  height: 44px;
 }
-.codex .leafnav button span {
-  font: 28px/1 Georgia;
+.codex .leafnav svg {
+  width: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.codex .leafnav button:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .codex .leafnav button:disabled {
-  opacity: 0.48;
+  opacity: 0.43;
   cursor: default;
 }
 .codex .folio-range {
   display: flex;
-  gap: 1em;
   align-items: center;
-  flex: 1;
-  min-width: 0;
+  gap: 15px;
 }
 .codex .folio-range output {
   white-space: nowrap;
-  color: #ffdf91;
+  text-align: center;
   font:
-    16px Georgia,
+    600 13px/1 Georgia,
     serif;
   font-variant-numeric: tabular-nums;
 }
@@ -682,37 +673,37 @@ body:has(.codex) {
   display: block;
   cursor: pointer;
   background: transparent;
-  width: 100%;
-  height: 24px;
-  min-width: 35px;
+  width: 100px;
+  height: 28px;
+  --track: linear-gradient(
+    to right,
+    var(--berry) var(--progress, 0%),
+    var(--faint) 0
+  );
 }
 .codex .folio-range input::-webkit-slider-runnable-track {
-  height: 3px;
-  background: linear-gradient(
-    to right,
-    #ffc767 var(--progress, 0%),
-    #7c634f var(--progress, 0%)
-  );
+  height: 2px;
+  background: var(--track);
 }
 .codex .folio-range input::-webkit-slider-thumb {
   appearance: none;
-  width: 12px;
-  height: 12px;
-  background: #ffe299;
-  border: 2px solid #945324;
-  box-shadow:
-    0 0 0 1px #ecae5d,
-    0 0 12px #f08c3f88;
-  margin-top: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--berry);
+  border: 1px solid var(--page);
+  box-shadow: 0 0 0 1px var(--filigree);
+  margin-top: -3.5px;
   transform: rotate(45deg);
 }
 .codex .folio-range input::-moz-range-track {
-  background: #ae8651;
-  height: 3px;
+  background: var(--track);
+  height: 2px;
 }
 .codex .folio-range input::-moz-range-thumb {
-  background: #ffdd91;
-  border: 1px solid #7d4921;
+  background: var(--berry);
+  border: 1px solid var(--page);
+  width: 9px;
+  height: 9px;
 }
 .codex .turn {
   position: absolute;
@@ -732,9 +723,22 @@ body:has(.codex) {
   .codex[data-paged] {
     --columns: 2;
   }
+  .codex .folio-range {
+    gap: calc(var(--gap) + 10px);
+  }
+  .codex .folio-range output {
+    width: 100px;
+  }
+  .codex .folio-range output::before,
+  .codex .folio-range output::after {
+    content: "✦";
+    font: 10px Georgia;
+    color: var(--filigree);
+    margin-inline: 0.55em;
+  }
   /* Keep the candle and quill visible beside the wider cover. */
   .codex[data-paged]::before {
-    background-size: max(100%, calc(var(--spread) * 1.16)) 100%;
+    background-size: max(100%, calc(var(--spread) * 1.14)) 100%;
   }
   .codex[data-paged] .vellum:nth-child(2) {
     display: block;
@@ -860,8 +864,8 @@ body:has(.codex) {
 }
 @media (max-width: 959px) {
   .codex {
-    --spread: min(96vw, 860px);
-    --gap: clamp(36px, 7vw, 60px);
+    --spread: min(97.5vw, 912px);
+    --gap: clamp(34px, 6vw, 52px);
   }
   .codex::before {
     background-size: auto 100%;
@@ -873,17 +877,17 @@ body:has(.codex) {
 }
 @media (max-width: 680px) {
   .codex {
-    --spread: calc(100vw - 8px);
-    --head: 20px;
-    --foot: 27px;
+    --spread: calc(100vw - 6px);
+    --head: 18px;
+    --foot: 35px;
     --corner: 4px;
-    --gap: clamp(32px, 8.5vw, 44px);
+    --gap: clamp(28px, 7.5vw, 40px);
   }
   .codex .deskbar {
     font: 14px/1 var(--ui);
     width: 94vw;
     gap: 6px;
-    height: 46px;
+    height: 42px;
   }
   .codex .archive-link {
     display: none !important;
@@ -938,8 +942,11 @@ body:has(.codex) {
   .codex .ribbon[aria-pressed="true"] {
     height: calc(var(--head) + 6px);
   }
-  .codex .leaves {
-    font-size: 17px;
+  .codex .leaves,
+  .codex[data-paged] .leaves {
+    font-size: 15.5px;
+  }
+  .codex:not([data-paged]) .leaves {
     padding: var(--head) calc(var(--gap) / 2);
   }
   .codex .byline {
@@ -950,27 +957,31 @@ body:has(.codex) {
     margin-right: 0.55em;
   }
   .codex .title-leaf h1 {
-    font-size: clamp(23px, 6.4vw, 28px);
+    font-size: clamp(21px, 5.7vw, 25px);
   }
   .codex .title-leaf .astrolabe {
-    height: 34px;
-  }
-  .codex[data-paged] {
-    grid-template-rows: auto minmax(0, 1fr) 50px;
-  }
-  .codex[data-paged] .folio-no {
-    font-size: 12px;
+    height: 29px;
   }
   .codex[data-paged] .leafnav {
-    font: 15px var(--ui);
-    width: 92vw;
-    gap: 12px;
+    gap: 6px;
+    padding-bottom: 5px;
+  }
+  .codex .leafnav button {
+    padding-inline: 10px;
+    min-width: 46px;
+    justify-content: center;
+  }
+  .codex .leafnav button span {
+    display: none;
   }
   .codex .folio-range {
-    gap: 10px;
+    gap: 12px;
+  }
+  .codex .folio-range input {
+    width: clamp(65px, 23vw, 105px);
   }
   .codex .folio-range output {
-    font-size: 14px;
+    min-width: 52px;
   }
   .codex .manuscript pre {
     font-size: 13px;
@@ -978,14 +989,14 @@ body:has(.codex) {
 }
 @media (max-height: 650px) {
   .codex[data-paged] .leaves {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.7;
   }
   .codex[data-paged] .title-leaf .astrolabe {
     height: 28px;
   }
   .codex[data-paged] .title-leaf h1 {
-    font-size: 23px;
+    font-size: 21px;
   }
 }
 @media (max-height: 479px) {
