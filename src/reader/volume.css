@@ -23,9 +23,11 @@ body:has(.codex) {
     "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun",
     serif;
   --ui: "PingFang SC", "Microsoft YaHei", sans-serif;
-  --gap: clamp(62px, 7.8vw, 116px);
-  --head: clamp(42px, 6.1vh, 66px);
-  --foot: clamp(49px, 7.4vh, 80px);
+  --spread: min(91vw, 1720px);
+  --gap: clamp(48px, 4.2vw, 72px);
+  --head: clamp(23px, 3.2svh, 34px);
+  --foot: clamp(32px, 4.2svh, 43px);
+  --corner: 6px;
   --columns: 1;
   --texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .32 0 0 0 0 .11 0 0 0 0 .01 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --sheet:
@@ -131,8 +133,8 @@ body:has(.codex) {
   text-shadow: 0 2px 2px #100719;
 }
 .codex .deskbar {
-  width: min(79vw, 1240px);
-  height: clamp(62px, 9svh, 90px);
+  width: var(--spread);
+  height: clamp(46px, 6.5svh, 60px);
   gap: 1.5em;
 }
 .codex .return {
@@ -169,10 +171,10 @@ body:has(.codex) {
 }
 .codex .binding {
   position: relative;
-  width: min(76vw, 870px);
+  width: min(94vw, 940px);
   margin: 7px auto 0;
   border-radius: 15px 12px 13px 15px;
-  padding: 9px 15px 19px;
+  padding: 6px 8px 12px;
   background: linear-gradient(
     90deg,
     #461a29,
@@ -184,12 +186,12 @@ body:has(.codex) {
     #501f2d
   );
   box-shadow:
-    inset 0 0 0 2px #bd773c,
-    inset 0 0 0 5px #592334,
-    0 0 0 4px #2f1119,
-    0 9px 0 3px #371221,
-    0 11px 0 3px #190e17,
-    0 20px 32px 5px #06010be6;
+    inset 0 0 0 1px #bd773c,
+    inset 0 0 0 3px #592334,
+    0 0 0 2px #2f1119,
+    0 4px 0 2px #371221,
+    0 6px 0 2px #190e17,
+    0 12px 24px 4px #06010be6;
 }
 .codex .paper {
   position: relative;
@@ -200,14 +202,12 @@ body:has(.codex) {
   border-radius: 9px;
   box-shadow:
     0 2px 0 #794527,
-    0 4px 0 #e8bf77,
-    0 5px 0 #88411b,
-    0 7px 0 #edc88d,
-    0 8px 0 #a2632b,
-    0 10px 0 #c79055,
-    0 11px 4px #2d0c0c,
-    4px 5px 0 #bb8a59,
-    -4px 4px 0 #d6a775;
+    0 3px 0 #e8bf77,
+    0 4px 0 #88411b,
+    0 6px 0 #edc88d,
+    0 7px 3px #2d0c0c,
+    2px 3px 0 #bb8a59,
+    -2px 3px 0 #d6a775;
 }
 .codex .leaf-art {
   position: absolute;
@@ -230,18 +230,18 @@ body:has(.codex) {
 .codex .turn::before {
   content: "";
   position: absolute;
-  inset: 15px;
+  inset: calc(var(--corner) + 2px);
   border: 1px solid var(--paper-rule);
   outline: 1px solid var(--faint);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 9px;
 }
 .codex .vellum i {
   position: absolute;
-  top: 9px;
-  left: 9px;
-  width: 28px;
-  height: 28px;
+  top: var(--corner);
+  left: var(--corner);
+  width: 17px;
+  height: 17px;
   color: var(--filigree);
   background: currentColor;
   clip-path: polygon(
@@ -276,19 +276,19 @@ body:has(.codex) {
 }
 .codex .vellum i:nth-child(2) {
   left: auto;
-  right: 9px;
+  right: var(--corner);
   transform: scaleX(-1);
 }
 .codex .vellum i:nth-child(3) {
   top: auto;
-  bottom: 9px;
+  bottom: var(--corner);
   transform: scaleY(-1);
 }
 .codex .vellum i:nth-child(4) {
   top: auto;
   left: auto;
-  right: 9px;
-  bottom: 9px;
+  right: var(--corner);
+  bottom: var(--corner);
   transform: scale(-1);
 }
 .codex .vellum:nth-child(2),
@@ -301,8 +301,8 @@ body:has(.codex) {
 .codex .ribbon {
   --ribbon: #812237;
   position: absolute;
-  right: 5.6%;
-  top: -14px;
+  right: 4.5%;
+  top: -10px;
   z-index: 3;
   background: linear-gradient(
     90deg,
@@ -313,8 +313,8 @@ body:has(.codex) {
   );
   color: #ffe398;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-  width: 37px;
-  height: min(62px, calc(var(--head) + 5px));
+  width: 29px;
+  height: calc(var(--head) + 5px);
   display: grid;
   justify-items: center;
   border-top: 4px solid #c58a4f;
@@ -328,49 +328,46 @@ body:has(.codex) {
 }
 .codex .ribbon:hover,
 .codex .ribbon[aria-pressed="true"] {
-  height: calc(var(--head) + 11px);
+  height: calc(var(--head) + 9px);
 }
 .codex .ribbon[aria-pressed="true"] {
   --ribbon: #245059;
   background: linear-gradient(90deg, #0f414b, #208182, #174253);
 }
 .codex .ribbon svg {
-  width: 25px;
-  margin-top: 10px;
+  width: 17px;
+  margin-top: 1px;
   fill: currentColor;
 }
 .codex .leaves {
-  font: 18px/1.88 var(--serif);
+  font: 18px/1.74 var(--serif);
   overflow-wrap: anywhere;
   word-break: normal;
-  padding: clamp(46px, 6vw, 80px) 9%;
+  padding: clamp(24px, 3.8vw, 42px) clamp(24px, 5vw, 58px);
   text-align: start;
   color: var(--ink);
 }
 .codex .title-leaf {
   text-align: center;
   break-inside: avoid;
-  margin-bottom: 1em;
+  margin-bottom: 0.7em;
 }
 .codex .astrolabe {
   width: min(66%, 248px);
   margin: auto;
   color: var(--filigree);
 }
+.codex .title-leaf .astrolabe {
+  height: clamp(36px, 5.6svh, 52px);
+  margin-bottom: 0.25em;
+}
 .codex .subject {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  margin: 0.7em 0 0.4em;
   color: var(--berry);
-  letter-spacing: 0.2em;
-  font-size: 0.85em;
   font-weight: 700;
 }
 .codex .title-leaf h1 {
   color: var(--ink);
-  font-size: clamp(28px, 2.42vw, 40px);
+  font-size: clamp(26px, 2.25vw, 36px);
   text-wrap: balance;
   line-height: 1.35;
   font-weight: 800;
@@ -379,10 +376,18 @@ body:has(.codex) {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1em;
-  font-size: 0.8em;
-  margin: 1em 0 0.6em;
+  flex-wrap: wrap;
+  gap: 0.25em 0.8em;
+  margin: 0.55em 0 0.3em;
   color: var(--filigree);
+  font-size: 0.8em;
+  line-height: 1.4;
+}
+.codex .byline > :not(:first-child)::before {
+  content: "✦";
+  margin-right: 0.8em;
+  color: var(--filigree);
+  font-size: 0.8em;
 }
 .codex .quatrefoil {
   display: flex;
@@ -411,7 +416,7 @@ body:has(.codex) {
   font-weight: 750;
   font-size: 1.14em;
   line-height: 1.5;
-  margin: 1.25em 0 0.55em;
+  margin: 0.85em 0 0.35em;
   break-after: avoid;
   break-inside: avoid;
 }
@@ -429,17 +434,17 @@ body:has(.codex) {
   margin-right: 0.5em;
 }
 .codex .manuscript p {
-  margin: 0 0 0.78em;
+  margin: 0 0 0.6em;
   orphans: 2;
   widows: 2;
 }
 .codex .manuscript :is(ul, ol) {
-  margin: 0.4em 0 0.9em;
+  margin: 0.3em 0 0.6em;
   padding-left: 1.4em;
   list-style: revert;
 }
 .codex .manuscript li {
-  margin: 0.3em 0;
+  margin: 0.2em 0;
 }
 .codex .manuscript li::marker {
   color: var(--berry);
@@ -462,8 +467,8 @@ body:has(.codex) {
 .codex .manuscript blockquote {
   background: var(--wash);
   border-left: 3px double var(--filigree);
-  margin: 1em 0;
-  padding: 0.75em 1em;
+  margin: 0.65em 0;
+  padding: 0.5em 0.85em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -538,7 +543,7 @@ body:has(.codex) {
 .codex .manuscript iframe {
   display: block;
   max-width: 100%;
-  margin: 1em auto;
+  margin: 0.6em auto;
   break-inside: avoid;
 }
 .codex .manuscript img {
@@ -588,11 +593,11 @@ body:has(.codex) {
   height: 100dvh;
   padding: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) clamp(80px, 11svh, 113px);
+  grid-template-rows: auto minmax(0, 1fr) clamp(52px, 7.4svh, 68px);
   overflow: hidden;
 }
 .codex[data-paged] .binding {
-  width: min(84vw, 740px);
+  width: var(--spread);
   margin-top: 2px;
   min-height: 0;
 }
@@ -614,7 +619,7 @@ body:has(.codex) {
 .codex[data-paged] .manuscript img {
   width: 100%;
   object-fit: contain;
-  height: min(35cqh, 290px);
+  height: min(35cqh, 60cqw, 290px);
 }
 .codex[data-paged] .manuscript iframe {
   max-height: var(--block-limit);
@@ -622,12 +627,12 @@ body:has(.codex) {
 .codex[data-paged] .folio-no {
   display: block;
   position: absolute;
-  bottom: 4.2%;
+  bottom: calc((var(--foot) - 8px) / 2);
   text-align: center;
   width: 100%;
   color: var(--filigree);
   font:
-    italic 16px/1 Georgia,
+    italic 14px/1 Georgia,
     serif;
 }
 .codex .folio-no:not(:empty)::before,
@@ -644,7 +649,7 @@ body:has(.codex) {
   align-self: center;
   width: min(86vw, 610px);
   gap: clamp(18px, 3vw, 48px);
-  padding-top: 9px;
+  padding-top: 5px;
 }
 .codex .leafnav button {
   white-space: nowrap;
@@ -727,8 +732,9 @@ body:has(.codex) {
   .codex[data-paged] {
     --columns: 2;
   }
-  .codex[data-paged] .binding {
-    width: min(78.5vw, 1240px);
+  /* Keep the candle and quill visible beside the wider cover. */
+  .codex[data-paged]::before {
+    background-size: max(100%, calc(var(--spread) * 1.16)) 100%;
   }
   .codex[data-paged] .vellum:nth-child(2) {
     display: block;
@@ -741,7 +747,7 @@ body:has(.codex) {
     display: block;
     position: absolute;
     pointer-events: none;
-    inset: 0 44%;
+    inset: 0 47%;
     background: linear-gradient(
       90deg,
       transparent,
@@ -756,6 +762,9 @@ body:has(.codex) {
   }
   .codex[data-paged] .turn {
     left: 50%;
+  }
+  .codex[data-paged] .leaves[data-short] .colophon {
+    break-before: column;
   }
   .codex[data-paged] .leaves[data-odd]::after {
     content: "✦";
@@ -851,29 +860,30 @@ body:has(.codex) {
 }
 @media (max-width: 959px) {
   .codex {
-    --gap: clamp(56px, 12vw, 96px);
+    --spread: min(96vw, 860px);
+    --gap: clamp(36px, 7vw, 60px);
   }
   .codex::before {
     background-size: auto 100%;
     background-position: center;
   }
-  .codex .deskbar {
-    width: min(92vw, 740px);
-  }
   .codex .binding {
-    width: min(90vw, 740px);
+    width: var(--spread);
   }
 }
 @media (max-width: 680px) {
   .codex {
-    --head: 40px;
-    --foot: 43px;
+    --spread: calc(100vw - 8px);
+    --head: 20px;
+    --foot: 27px;
+    --corner: 4px;
+    --gap: clamp(32px, 8.5vw, 44px);
   }
   .codex .deskbar {
     font: 14px/1 var(--ui);
     width: 94vw;
     gap: 6px;
-    height: 54px;
+    height: 46px;
   }
   .codex .archive-link {
     display: none !important;
@@ -902,58 +912,54 @@ body:has(.codex) {
     width: 20px;
     height: 20px;
   }
-  .codex .binding,
-  .codex[data-paged] .binding {
-    width: 96vw;
-    padding: 6px 8px 16px;
+  .codex .binding {
+    padding: 4px 4px 9px;
+    border-radius: 10px;
   }
-  .codex .vellum::before {
-    inset: 9px;
+  .codex .vellum::before,
+  .codex .turn::before {
     outline: none;
   }
   .codex .vellum i {
-    scale: 0.7;
-    translate: -5px -5px;
-  }
-  .codex .vellum i:nth-child(2) {
-    translate: 5px -5px;
-  }
-  .codex .vellum i:nth-child(3) {
-    translate: -5px 5px;
-  }
-  .codex .vellum i:nth-child(4) {
-    translate: 5px 5px;
+    width: 13px;
+    height: 13px;
   }
   .codex .ribbon {
-    top: -9px;
-    width: 28px;
-    height: var(--head);
-    right: 7%;
+    top: -7px;
+    width: 27px;
+    height: calc(var(--head) + 4px);
+    right: 6%;
+    border-top-width: 2px;
   }
   .codex .ribbon svg {
-    width: 20px;
-    margin-top: 5px;
+    width: 14px;
   }
   .codex .ribbon:hover,
   .codex .ribbon[aria-pressed="true"] {
-    height: calc(var(--head) + 7px);
+    height: calc(var(--head) + 6px);
   }
   .codex .leaves {
     font-size: 17px;
-    padding: 36px 7%;
+    padding: var(--head) calc(var(--gap) / 2);
+  }
+  .codex .byline {
+    column-gap: 0.55em;
+    font-size: 13px;
+  }
+  .codex .byline > :not(:first-child)::before {
+    margin-right: 0.55em;
   }
   .codex .title-leaf h1 {
     font-size: clamp(23px, 6.4vw, 28px);
   }
   .codex .title-leaf .astrolabe {
-    width: 57%;
+    height: 34px;
   }
   .codex[data-paged] {
-    grid-template-rows: auto minmax(0, 1fr) 70px;
+    grid-template-rows: auto minmax(0, 1fr) 50px;
   }
   .codex[data-paged] .folio-no {
-    bottom: 3%;
-    font-size: 14px;
+    font-size: 12px;
   }
   .codex[data-paged] .leafnav {
     font: 15px var(--ui);
@@ -971,27 +977,15 @@ body:has(.codex) {
   }
 }
 @media (max-height: 650px) {
-  .codex {
-    --head: 36px;
-    --foot: 40px;
-  }
   .codex[data-paged] .leaves {
     font-size: 16px;
-    line-height: 1.72;
+    line-height: 1.7;
   }
   .codex[data-paged] .title-leaf .astrolabe {
-    height: 39px;
+    height: 28px;
   }
   .codex[data-paged] .title-leaf h1 {
     font-size: 23px;
-  }
-  .codex .ribbon {
-    height: 47px;
-    width: 28px;
-  }
-  .codex .ribbon svg {
-    margin-top: 2px;
-    width: 20px;
   }
 }
 @media (max-height: 479px) {
@@ -1003,13 +997,13 @@ body:has(.codex) {
   position: sticky;
   top: 0;
   z-index: 6;
-  height: 56px;
+  height: 48px;
   background: #150e20f5;
   box-shadow: 0 0 0 100vmax #150e20f5;
   clip-path: inset(0 -100vmax);
 }
 .codex:not([data-paged]) .leaves * {
-  scroll-margin-top: 64px;
+  scroll-margin-top: 56px;
 }
 .codex .deskbar .ribbon {
   position: relative;

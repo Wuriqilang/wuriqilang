@@ -110,29 +110,26 @@ const contents = [
       <article class="leaves" aria-labelledby="book-title">
         <header class="title-leaf" id="frontispiece">
           <Celestial />
-          <div class="subject">
-            {
-              categories.map((c, i) => (
-                <>
-                  <a href={`/categories/${slugify(c)}/`}>{humanize(c)}</a>
-                  {i < categories.length - 1 && " · "}
-                </>
-              ))
-            }
-          </div>
           <h1 id="book-title" set:html={markdownify(title)} />
           <div class="byline">
+            {
+              categories.length > 0 && (
+                <span class="subject">
+                  {categories.map((c, i) => (
+                    <>
+                      {i > 0 && " · "}
+                      <a href={`/categories/${slugify(c)}/`}>{humanize(c)}</a>
+                    </>
+                  ))}
+                </span>
+              )
+            }
             <a href="/#about">{humanize(author)}</a>
             {
               date && (
-                <>
-                  <>
-                    <span>✦</span>
-                    <time datetime={date.toISOString()}>
-                      {dateFormat(date, "yyyy 年 M 月 d 日")}
-                    </time>
-                  </>
-                </>
+                <time datetime={date.toISOString()}>
+                  {dateFormat(date, "yyyy 年 M 月 d 日")}
+                </time>
               )
             }
           </div>

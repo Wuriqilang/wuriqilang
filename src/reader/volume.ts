@@ -128,9 +128,12 @@ const visibleStart = () => {
   while (lo < hi) {
     const mid = (lo + hi) >> 1;
     const box = rect(anchors[mid]);
-    if (paged ? box.left < x - 1 : box.bottom < top) lo = mid + 1;
+    if (paged ? box.left < x - 1 : box.top < top - 1) lo = mid + 1;
     else hi = mid;
   }
+  // A long paragraph may start above the toolbar and still fill the screen.
+  if (!paged && lo > 0 && rect(anchors[lo - 1]).bottom > top + 12)
+    return lo - 1;
   return Math.min(lo, anchors.length - 1);
 };
 const pageOf = (el: Element) =>
@@ -211,11 +214,15 @@ function locate(target: HTMLElement, animate = false) {
 function measure(target: HTMLElement) {
   if (paged) {
     article.removeAttribute("data-odd");
+    article.removeAttribute("data-short");
     const css = getComputedStyle(article);
     columns = Number(css.columnCount);
     const gap = parseFloat(css.columnGap);
     step = (article.getBoundingClientRect().width + gap) / columns;
     count = Math.max(1, Math.round((article.scrollWidth + gap) / step));
+    // Columns report at least the viewport width, even when the right leaf is empty.
+    if (columns === 2 && count === 2 && pageOf(get(".shelve")) === 0)
+      article.setAttribute("data-short", "");
     article.toggleAttribute("data-odd", columns === 2 && count % 2 === 1);
   }
   locate(target);
