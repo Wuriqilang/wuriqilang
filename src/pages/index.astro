@@ -198,7 +198,12 @@ const colors = destinations.map((d) => d.color);
             <div class="pages">
               {
                 chapters.map((item: any, i: number) => (
-                  <article class="memory" data-chapter={i + 1} hidden>
+                  <article
+                    class="memory"
+                    data-chapter={i + 1}
+                    data-scene={item.scene}
+                    hidden
+                  >
                     <div class="stamp">✦　{item.period}</div>
                     <h2>{item.title}</h2>
                     <p>{item.text}</p>
@@ -309,7 +314,7 @@ const colors = destinations.map((d) => d.color);
           src="/images/pixel/forge.webp"
           alt="陈列着五件炼金造物的木柜"
           width="1536"
-          height="864"
+          height="1024"
           loading="lazy"
         />
         {
@@ -336,7 +341,7 @@ const colors = destinations.map((d) => d.color);
       </div>
       <nav class="bench">
         <span>点选造物，翻看项目原图</span><button data-demo="0-0"
-          >动手试试</button
+          >项目演示</button
         ><a href="/blog/xiangmu/">项目手记 ↗</a>
       </nav>
     </section>
@@ -580,18 +585,20 @@ const colors = destinations.map((d) => d.color);
           </div>
         </div>
         <div id="demonstrator" hidden>
-          <select aria-label="选择交互示意"
-            >{
-              rooms.map((r, i) =>
-                r.projects.map((p, j) => (
-                  <option value={i + "-" + j}>{p.name}</option>
-                )),
-              )
-            }</select
-          >
-          <p>交互示意 · 本地模拟数据</p>
+          <p>项目演示 · 使用本地模拟数据</p>
           <div id="experiment"></div>
-          <button class="to-original">返回项目原图</button>
+          <button class="to-original">查看项目原图 ↗</button>
+          <label class="demo-picker"
+            ><span>切换演示</span><select aria-label="切换项目演示"
+              >{
+                rooms.map((r, i) =>
+                  r.projects.map((p, j) => (
+                    <option value={i + "-" + j}>{p.name}</option>
+                  )),
+                )
+              }</select
+            >
+          </label>
         </div>
       </div>
     </dialog>

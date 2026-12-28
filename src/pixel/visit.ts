@@ -352,7 +352,7 @@ function gallery(i: number) {
   );
   show(0);
 }
-const choose = $<HTMLSelectElement>("#demonstrator select");
+const choose = $<HTMLSelectElement>(".demo-picker select");
 function run(i: number, j: number) {
   clearDemo?.();
   const p = rooms[i].projects[j];

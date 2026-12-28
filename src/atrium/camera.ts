@@ -48,11 +48,17 @@ export function mount(
     first = true,
     yaw = 0,
     lift = 0,
-    zoom = 0,
-    travel = 0;
-  const stopOrder = [2, 0, 1, 3, 4];
+    zoom = 0;
+  const end = flight.scenes.length + 1;
+  const subject: Record<string, number> = {
+    globe: 2,
+    flask: 0,
+    prism: 1,
+    book: 3,
+    portal: 4,
+  };
   function pose(page: number, mobile: boolean, aspect: number) {
-    if (page === 0 || page === 6) {
+    if (page === 0 || page === end) {
       const distance = mobile ? 13.8 : Math.max(13.35, 4.5 + 15.5 / aspect);
       const a = page === 0 ? -0.12 : yaw;
       const fov = mobile
@@ -70,7 +76,22 @@ export function mount(
         fov,
       ];
     }
-    const index = stopOrder[page - 1],
+    const focus = flight.scenes[page - 1];
+    if (focus === "keeper") {
+      const d = 4.45 * (mobile ? Math.max(1.17, 0.69 / aspect) : 1);
+      return [
+        0.32 * d,
+        1.15 + 0.26 * d,
+        3.25 + 0.96 * d,
+        0,
+        1.24,
+        3.25,
+        mobile ? 0 : -0.185,
+        mobile ? 0.193 : 0,
+        42,
+      ];
+    }
+    const index = subject[focus] ?? 4,
       [x, y, z] = stations[index];
     const angle = [0.39, -0.37, 0.57, -0.49, 0.13][index];
     const dist =
@@ -94,15 +115,14 @@ export function mount(
     yaw = mix(yaw, flight.yaw, r);
     lift = mix(lift, flight.lift, r);
     zoom = mix(zoom, flight.enter === -1 ? 0 : 1, r);
-    travel = mix(travel, flight.progress, r);
-    if (Math.abs(travel - flight.progress) < 0.002) travel = flight.progress;
-    const start = Math.min(5, Math.floor(travel)),
+    const travel = flight.progress;
+    const start = Math.min(end - 1, Math.floor(travel)),
       t = travel - start;
     const a = pose(start, mobile, aspect),
       b = pose(start + 1, mobile, aspect);
     // A shallow arc clears the plinths when crossing between alcoves.
-    const p = a.map((v, j) => mix(v, b[j], t * t * (3 - 2 * t)));
-    const bow = Math.sin(t * Math.PI);
+    const p = a.map((v, j) => mix(v, b[j], t));
+    const bow = Math.sin(t * Math.PI) ** 2;
     p[1] += bow * 0.89;
     p[2] += bow * 1.15;
     p[0] += Math.sin(travel * Math.PI * 2) * 0.32;
@@ -128,7 +148,7 @@ export function mount(
     camera.position.set(p[0], p[1], p[2]);
     camera.lookAt(p[3], p[4], p[5]);
     camera.updateMatrixWorld();
-    if (flight.progress > 5.5) {
+    if (flight.progress > end - 0.5) {
       // Reserve the bottom row for the compass and keep labels inside the glass.
       const edge = Math.max(
         0.085,
@@ -186,7 +206,6 @@ export function mount(
     redraw,
     over,
     cut() {
-      travel = flight.progress;
       zoom = 0;
       yaw = flight.yaw;
       lift = flight.lift;

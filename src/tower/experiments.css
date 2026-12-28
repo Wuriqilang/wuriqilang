@@ -164,3 +164,204 @@
   font-size: 12px;
   color: var(--gem);
 }
+
+/* Working examples from the memoir. */
+.quest .relic #experiment {
+  max-width: 560px;
+  border: 1px solid #514465;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#experiment .readouts,
+#experiment .van-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  color: #c4bed9;
+}
+#experiment .readouts :is(em, output) {
+  display: block;
+  font: 22px/1.5 var(--px);
+  color: var(--gold);
+}
+#experiment .readouts output {
+  color: var(--gem);
+}
+#experiment .cycle {
+  margin: 16px 0;
+  display: grid;
+  gap: 6px;
+}
+#experiment .cycle label {
+  display: grid;
+  grid-template-columns: 2.4em 1fr 3.5em;
+  align-items: center;
+  text-align: right;
+  gap: 10px;
+}
+#experiment .cycle input {
+  min-width: 0;
+}
+#experiment .cycle [data-slowest] input {
+  accent-color: #ffbc78;
+}
+#experiment .cycle [data-slowest] output {
+  color: #ffbc78;
+}
+#experiment .tools button {
+  flex-shrink: 0;
+}
+#experiment .shift {
+  margin-bottom: 13px;
+}
+#experiment .shift > * {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.24fr;
+  border-bottom: 1px solid #292842;
+  text-align: right;
+  align-items: center;
+  padding: 8px 4px;
+}
+#experiment .shift label {
+  cursor: pointer;
+}
+#experiment .shift label:has(input:checked) {
+  background: #161836;
+}
+#experiment .shift input {
+  accent-color: var(--gem);
+  vertical-align: middle;
+}
+#experiment .shift > div {
+  color: var(--gold);
+}
+#experiment .shift span:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+#experiment .report:not(:empty) {
+  display: block;
+  margin-top: 14px;
+  line-height: 1.75;
+}
+#experiment .lots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+#experiment .lots button,
+#experiment .proposal li {
+  padding: 7px 0;
+  background: #1b1a39;
+  color: #ebe8ff;
+  border: 1px solid transparent;
+}
+#experiment .lots [aria-pressed="true"],
+#experiment .proposal [aria-current="step"] {
+  color: var(--gold);
+  background: #33243c;
+  border-color: currentColor;
+}
+#experiment .inspection {
+  display: grid;
+  max-width: 360px;
+  gap: 3px;
+  margin: 15px auto 10px;
+}
+#experiment .inspection i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.35;
+  font: bold 14px/1 Arial;
+  background: linear-gradient(135deg, #1e4865, #192e4b);
+  border: 1px solid #41729a;
+}
+#experiment .inspection [data-defect] {
+  background: #ffb176;
+  border-color: #ffe4a1;
+  color: #2b1325;
+}
+#experiment .models > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.1fr 0.7fr 1fr;
+  gap: 6px;
+  border-bottom: 1px solid #363152;
+  padding: 8px 0;
+}
+#experiment .models svg {
+  width: 100%;
+  max-width: 86px;
+}
+#experiment .models span:last-child {
+  text-align: right;
+}
+#experiment .proposal ol {
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  gap: 6px;
+  text-align: center;
+}
+#experiment .proposal button + button {
+  color: var(--gold);
+}
+.quest #demonstrator .to-original {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 560px) {
+  .quest .relic-body {
+    padding: 10px 4% 16px;
+  }
+  .quest .relic .story {
+    font-size: 14px;
+    line-height: 1.68;
+    margin-bottom: 9px;
+  }
+  .quest .relic #demonstrator select {
+    margin: 6px 0;
+    padding: 8px;
+  }
+  .quest .relic #experiment {
+    padding: 12px;
+    font-size: 13px;
+  }
+  #experiment .readouts :is(em, output) {
+    font-size: 18px;
+  }
+  #experiment .inspection i {
+    font-size: 11px;
+  }
+  #experiment .tools {
+    gap: 10px;
+  }
+}
+
+.quest .demo-picker {
+  display: flex;
+  align-items: center;
+  color: #ddd8ec;
+  gap: 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #514465;
+}
+.quest #demonstrator .demo-picker select,
+.quest #experiment select {
+  appearance: auto;
+  color-scheme: dark;
+  background-image: none;
+  cursor: pointer;
+  min-width: 0;
+  padding: 7px;
+  margin: 0;
+}
+.quest #experiment .van-filters select {
+  margin-top: 6px;
+}

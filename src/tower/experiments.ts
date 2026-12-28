@@ -1,5 +1,7 @@
+import { trialRun, nightReport, panelMap, campers, suggestion } from "./decade";
 // These miniature interactions use local example data, never a production endpoint.
 export interface Visit {
+  batch?: number;
   sample: number;
   threshold: number;
   decision?: { value: number; limit: number; warn: boolean };
@@ -115,6 +117,19 @@ export function experiment(
     $("select").onchange = show;
     show();
   }
+  if (section === 0 && index === 3) trialRun(area);
+  if (section === 0 && index === 4)
+    nightReport(area, (i) => {
+      memory.batch = i;
+      jump(0, 5);
+    });
+  if (section === 0 && index === 5) {
+    panelMap(area, memory.batch ?? 2);
+    memory.batch = undefined;
+    next("追查一次设备异常", 0, 0);
+  }
+  if (section === 2 && index === 2) campers(area);
+  if (section === 2 && index === 3) suggestion(area);
   if (section === 1 && index === 0) {
     const v = curve[memory.sample];
     area.innerHTML = `<label class="reading">高于阈值就告警 <output></output></label>

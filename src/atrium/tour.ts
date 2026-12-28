@@ -1,7 +1,9 @@
+import { chapterScroll } from "./scroll";
 export interface Flight {
   active: boolean;
   still: boolean;
   progress: number;
+  scenes: string[];
   hover: number;
   enter: number;
   yaw: number;
@@ -28,6 +30,7 @@ export function tour(
   const end = stops.length + 1;
   const flight: Flight = {
     progress: 0,
+    scenes: stops.map((s) => s.dataset.scene!),
     yaw: 0,
     lift: 0,
     active: false,
@@ -39,8 +42,7 @@ export function tour(
   let loaded = false,
     failed = false,
     chapter = -1,
-    turned = false,
-    lastSize = 0;
+    turned = false;
   const fallback = () => {
     failed = true;
     flight.active = false;
@@ -73,27 +75,28 @@ export function tour(
     });
   }
   canvas.addEventListener("webglcontextlost", fallback);
-  const update = () => {
-    if (atlas.hidden) return;
-    const max = atlas.scrollHeight - atlas.clientHeight;
-    const progress = clamp(atlas.scrollTop / Math.max(1, max)) * end;
+  const track = chapterScroll(atlas, end, reduced, (progress) => {
     const page =
-      progress <= 0.31
+      progress < 0.48
         ? 0
-        : progress >= end - 0.13
+        : progress >= end - 0.12
           ? end
-          : clamp(Math.round(progress), 1, end - 1);
+          : Math.min(end - 1, Math.round(progress));
     const isHall = page === end,
       reading = page > 0 && !isHall;
     if (progress > 0.005) load();
     flight.active = !failed && progress > 0.005;
     flight.progress = reduced.matches ? page : progress;
     world?.redraw();
-    const mix = reduced.matches ? Number(page !== 0) : clamp(progress / 0.56);
+    const departure = clamp(progress / 0.65);
+    const mix = reduced.matches
+      ? Number(page !== 0)
+      : departure * departure * (3 - 2 * departure);
     gate.style.setProperty("--departure", String(mix));
     gate.style.opacity = String(1 - mix);
     gate.hidden = mix >= 1;
     gate.inert = page !== 0;
+    gate.style.pointerEvents = page === 0 ? "" : "none";
     vault.style.opacity = String(clamp(mix * 1.4));
     if (!isHall) flight.enter = -1;
     if (page !== chapter) {
@@ -118,34 +121,33 @@ export function tour(
       const offset = progress - page;
       const fade = reduced.matches
         ? 1
-        : clamp(1 - Math.max(0, Math.abs(offset) - 0.25) * 0.78, 0.8, 1);
+        : clamp(
+            ((page === end - 1 && offset > 0 ? 0.87 : 0.5) - Math.abs(offset)) /
+              0.23,
+          );
       const panel = stops[page - 1];
       panel.style.opacity = String(fade);
-      panel.style.transform = reduced.matches
-        ? "none"
-        : "translateY(" + -offset * 63 + "px)";
+      // Text settles before the camera so its controls are stable under the pointer.
+      panel.style.transform =
+        fade === 1
+          ? "none"
+          : "translateY(" + -Math.sign(offset) * (1 - fade) * 15 + "px)";
+      panel.inert = fade < 0.2;
     }
-  };
-  const jump = (n: number, smooth = true) => {
-    const target = clamp(n, 0, end);
-    atlas.scrollTo({
-      top: Math.round(
-        (target * (atlas.scrollHeight - atlas.clientHeight)) / end,
-      ),
-      behavior: smooth && !reduced.matches ? "smooth" : "instant",
-    });
-    if (!smooth || reduced.matches) update();
-  };
-  atlas.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(() => {
-    if (atlas.hidden || !atlas.clientHeight) return;
-    if (lastSize && lastSize !== atlas.clientHeight)
-      jump(flight.progress, false);
-    lastSize = atlas.clientHeight;
-  }).observe(atlas);
+  });
+  const { jump } = track;
+  // Stop any residual movement before the project dialog takes focus.
+  story.addEventListener(
+    "click",
+    (e) => {
+      if ((e.target as Element).closest("[data-demo], [data-work]"))
+        jump(chapter, false);
+    },
+    true,
+  );
   reduced.addEventListener("change", () => {
     flight.still = reduced.matches;
-    update();
+    world?.redraw();
   });
   root
     .querySelectorAll<HTMLButtonElement>("[data-stop],[data-step]")
@@ -221,6 +223,7 @@ export function tour(
   };
   canvas.onpointerleave = () => hover(-1);
   function sync(dest: string, enabled: boolean) {
+    track.cancel();
     atlas.hidden = !enabled;
     flight.enter = -1;
     if (!enabled) {
@@ -228,8 +231,8 @@ export function tour(
       flight.active = false;
       return;
     }
-    const num = Number(/^chapter-([1-5])$/.exec(dest)?.[1] ?? 0);
-    const page = dest === "tower" ? end : num;
+    const num = Number(/^chapter-([0-9]+)$/.exec(dest)?.[1] ?? 0);
+    const page = dest === "tower" ? end : num < end ? num : 0;
     chapter = -1;
     hover(-1);
     pan(0, 0);

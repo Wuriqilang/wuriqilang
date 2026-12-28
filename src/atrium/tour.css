@@ -15,7 +15,7 @@
   display: none;
 }
 .atlas .rail {
-  height: calc(100% * (1 + var(--stops) * 0.86));
+  height: calc(100% * (1 + var(--stops) * 1.32));
 }
 .atlas .stage {
   height: 100dvh;
@@ -62,7 +62,7 @@
 .quest[data-reading] .vault canvas {
   cursor: default;
 }
-.quest .trace {
+.quest .landscape .trace {
   position: absolute;
   z-index: 2;
   bottom: 3.2%;
@@ -79,7 +79,7 @@
   padding: 6px 20px;
   white-space: nowrap;
 }
-.quest .trace svg {
+.quest .landscape .trace svg {
   width: 21px;
   stroke: currentColor;
   stroke-width: 2;
@@ -340,7 +340,7 @@
   display: none;
 }
 @media (max-aspect-ratio: 6/5) {
-  .quest .trace {
+  .quest .landscape .trace {
     font: 14px/1.2 var(--px);
     bottom: 19%;
     background: #160e29bd;
@@ -349,7 +349,7 @@
     padding: 8px 17px;
     display: flex;
   }
-  .quest .trace svg {
+  .quest .landscape .trace svg {
     width: 16px;
   }
 }
@@ -392,7 +392,7 @@
     gap: 6px;
   }
   .quest .trail button {
-    min-width: 32px;
+    min-width: clamp(26px, 8vw, 34px);
   }
   .quest[data-3d] .directions {
     bottom: 10.5%;
@@ -424,12 +424,12 @@
   .quest .memory .links {
     font-size: 13px;
   }
-  .quest .trace {
+  .quest .landscape .trace {
     bottom: 21%;
   }
 }
 @media (max-height: 565px) and (orientation: landscape) {
-  .quest .trace {
+  .quest .landscape .trace {
     font-size: 13px;
     bottom: 1%;
     left: auto;
@@ -526,4 +526,21 @@
 .quest:not([data-3d]) .directions span,
 .quest:not([data-3d]) .directions em {
   display: none;
+}
+
+@media (pointer: coarse) {
+  .atlas .rail {
+    height: calc(100% * (1 + var(--stops) * 1.06));
+  }
+}
+@media (max-width: 365px) {
+  .quest .trail {
+    gap: 3px;
+  }
+  .quest .memory .links {
+    gap: 12px;
+  }
+  .quest .memory .stamp {
+    font-size: 13px;
+  }
 }
