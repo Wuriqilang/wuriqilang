@@ -140,8 +140,7 @@ export function tour(
   story.addEventListener(
     "click",
     (e) => {
-      if ((e.target as Element).closest("[data-demo], [data-work]"))
-        jump(chapter, false);
+      if ((e.target as Element).closest("[data-album]")) jump(chapter, false);
     },
     true,
   );

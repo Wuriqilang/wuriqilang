@@ -17,42 +17,51 @@ chapters:
     scene: keeper
     title: 一个弹窗，六年光景
     text: 我叫乌日其浪。那年刚从川大毕业，随手点开 51job 的一个弹窗，竟然在家乡找到了工作。京东方 B6 厂刚建起来，我跟着装设备、盯产量爬坡。那时我最自豪的事，就是成了一名工程师。
-    action: 试着给产线提速
-    demo: 0-3
+    action: 看试产看板
+    album: factory
+    photo: 0
     more: 读我的十年
     link: "#about"
   - period: 2015 — 2017　·　夜班组长
     scene: globe
     title: 我羡慕台下的人
     text: 带着十个同事值夜班，解报警、查不良，临交班还要抄数据、写日报。我给自己写了些小工具，别的部门也用上了。第一次参加黑客马拉松，我站在台上捧着冠军奖杯，心里却羡慕台下的程序员。
-    action: 生成夜班日报
-    demo: 0-4
+    action: 看夜班日报
+    album: factory
+    photo: 1
     more: 看缺陷分布
-    secondDemo: 0-5
+    second: 2
+    featured: true
   - period: 2018 — 2020　·　自动化信息部
     scene: flask
     title: 终于轮到我写程序了
     text: 我在京东方转了岗，从数据库、服务端一路学到前端。做 Industry Eyes 时，我总会想起值夜班的自己。手里只有一批不良面板的编号，能不能顺着它查到经手的设备，看到当时的工艺曲线？
-    action: 查一次设备异常
-    demo: 0-0
-    more: 看生产报表
-    secondDemo: 0-2
+    action: 看生产看板
+    album: production
+    photo: 0
+    more: Industry Eyes
+    second: 1
+    featured: true
   - period: 2018 — 2020　·　业余工作室
     scene: book
     title: 凌晨三点的工作室
     text: 我还开了个小工作室，晚上和周末接活儿，做网站、小程序，常常一抬头就到了凌晨三点。做「房车情报」时，怎么把车型放进数据库我懂。可一家人挑房车，先看床位还是先看车高？这得问用户。
-    action: 逛逛房车情报
-    demo: 2-2
-    more: 试试提案小程序
-    secondDemo: 2-3
+    action: 看小程序原图
+    album: studio
+    photo: 0
+    more: 房车情报
+    second: 2
+    featured: true
   - period: 2020 — 2024　·　阿里云 IoT
     scene: prism
     title: 把画笔交给工程师
-    text: 在阿里云做 IoT 前端的几年，我参与了 IoT Studio，最有感情的产品是工业组态引擎。以前我在车间看监控图，后来我做画图的工具。把一台泵往右挪，连着它的管线也得跟着走。
-    action: 用马良搭一张图
-    demo: 2-0
-    more: 给仪表接数据
-    secondDemo: 0-1
+    text: 在阿里云做 IoT 前端的几年，我参与了 IoT Studio，最有感情的产品是工业组态引擎。以前我在车间里对着图找设备，后来我做了画图的工具「马良」。工程师在画布上把泵往右挪一点，连着它的管线也得跟着走。
+    action: 看组态图集
+    album: industrial
+    photo: 0
+    more: supET 全景
+    second: 3
+    featured: true
   - period: 2024 至今　·　字节跳动
     scene: portal
     title: 成了当年羡慕的人

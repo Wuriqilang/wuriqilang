@@ -1,5 +1,3 @@
-import { rooms } from "../tower/rooms";
-
 export const destinations = [
   {
     key: "forge",
@@ -42,72 +40,46 @@ export const destinations = [
     color: "#edceff",
   },
 ];
-const postImage = (id: string) =>
-  "https://xrtech.oss-cn-shanghai.aliyuncs.com/uPic/2023-06/posts/" + id;
 export const works = [
   {
     name: "Industry Eyes",
     short: "机械眼",
     x: 25.3,
     y: 48.2,
-    role: "设备智能管理系统 · 项目负责人",
-    detail:
-      "工程师拿到一批有问题的面板，得沿着生产记录往回查。我做的这套桌面系统，把设备状态、工艺曲线和不良调查放在同一条时间线上。",
-    pictures: [
-      ["桌面端", postImage("1589154078440.png")],
-      ["系统架构", rooms[0].projects[0].image!],
-      ["设备监控", postImage("1589153107363.png")],
-      ["工艺监控", postImage("1589153172425.png")],
-      ["不良调查", postImage("1589153182823.png")],
-    ],
-    demo: [0, 0],
+    album: "production",
+    photo: 1,
   },
   {
     name: "马良",
     short: "神笔",
     x: 49.6,
     y: 48.2,
-    role: "工业可视化编辑器 · Canvas / MST",
-    detail:
-      "画一条管道容易，挪走一台泵还能接得上才有用。做马良时，我把设备、仪表和连接关系放到了画布上，让熟悉现场的人自己搭出一套监控界面。",
-    pictures: [["编辑器", rooms[2].projects[0].image!]],
-    demo: [2, 0],
+    album: "industrial",
+    photo: 0,
   },
   {
     name: "数据透明化平台",
     short: "水晶簇",
     x: 74,
     y: 48.2,
-    role: "工厂报表 · 前后端开发",
-    detail:
-      "值班时要盯住某个时刻的突变，交班时要看整班的趋势。我把反复要做的统计整理成报表，用 ECharts 和 D3 展示同一批数据的不同侧面。",
-    pictures: [["报表看板", rooms[0].projects[2].image!]],
-    demo: [0, 2],
+    album: "production",
+    photo: 0,
   },
   {
     name: "房车情报",
     short: "旅行屋",
     x: 33.6,
     y: 89.7,
-    role: "房车资讯与车型库 · 独立开发 · 已下线",
-    detail:
-      "一个用来查房车车型、读行业新闻的网站。需求和开发都由我负责。网站已经下线了，柜子里还留着它当时的样子。",
-    demo: [2, 2],
-    pictures: [["网站主页", postImage("1589157977232.jpeg")]],
+    album: "studio",
+    photo: 2,
   },
   {
     name: "企业小程序",
     short: "齿轮方块",
     x: 65.5,
     y: 89.7,
-    role: "智造之窗、提案平台等 · XRUI",
-    detail:
-      "从提案到学习系统，每个小程序都得找人、选部门、配页面。我把反复出现的界面做成 XRUI 组件，再把通用逻辑收回服务端。",
-    demo: [2, 3],
-    pictures: [
-      ["界面合集", postImage("1589385069512.png")],
-      ["移动端图表", postImage("1589157404629.png")],
-    ],
+    album: "studio",
+    photo: 0,
   },
 ];
 export const spells = [

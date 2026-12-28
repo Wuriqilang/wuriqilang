@@ -1,8 +1,7 @@
-import { destinations, works, spells } from "./collection";
+import { destinations, spells } from "./collection";
 import { tour } from "../atrium/tour";
 import { nightSky } from "./night";
-import { rooms } from "../tower/rooms";
-import { experiment, type Visit } from "../tower/experiments";
+import { mountGallery } from "./gallery";
 
 const root = document.querySelector<HTMLElement>(".quest")!;
 const $ = <E extends HTMLElement = HTMLElement>(s: string) =>
@@ -301,101 +300,7 @@ window.addEventListener("keydown", (e) => {
     void walk(chosen);
   }
 });
-const memory: Visit = { sample: 4, threshold: 35 };
-let clearDemo: (() => void) | undefined;
-let work = -1;
-function showDialog(
-  name: string,
-  detail: string,
-  role: string,
-  original: boolean,
-) {
-  $("#project-title").textContent = name;
-  $(".role").textContent = role;
-  $(".story").textContent = detail;
-  $("#originals").hidden = !original;
-  $("#demonstrator").hidden = original;
-  if (!relic.open) relic.showModal();
-  $(".relic-body").scrollTop = 0;
-  play([659, 988]);
-}
-function gallery(i: number) {
-  clearDemo?.();
-  const w = works[i];
-  work = i;
-  showDialog(w.name, w.detail, w.role, true);
-  const more = $("[data-demo].chip");
-  more.hidden = !w.demo;
-  more.dataset.demo = w.demo?.join("-") ?? "";
-  function show(n: number) {
-    const [title, src] = w.pictures[n];
-    const image = $<HTMLImageElement>(".shot img");
-    const status = $(".status");
-    status.textContent = "正在载入项目原图…";
-    image.alt = w.name + " · " + title;
-    image.onload = () => (status.textContent = "");
-    image.onerror = () =>
-      (status.textContent = "图片暂时无法载入，可以在新窗口查看原图。");
-    image.src = src;
-    for (const a of all<HTMLAnchorElement>(".zoomlink,.shot")) a.href = src;
-    all(".photos button").forEach((b, j) =>
-      b.setAttribute("aria-pressed", String(n === j)),
-    );
-  }
-  $(".photos").replaceChildren(
-    ...w.pictures.map(([name], j) => {
-      const b = document.createElement("button");
-      b.textContent = name;
-      b.onclick = () => show(j);
-      return b;
-    }),
-  );
-  show(0);
-}
-const choose = $<HTMLSelectElement>(".demo-picker select");
-function run(i: number, j: number) {
-  clearDemo?.();
-  const p = rooms[i].projects[j];
-  const text = p.text;
-  showDialog(p.name, text, p.tag, false);
-  choose.value = i + "-" + j;
-  const original = works.findIndex((w) => w.demo?.join("-") === choose.value);
-  $(".to-original").hidden = original < 0;
-  $(".to-original").onclick = () => gallery(original);
-  clearDemo = experiment($("#experiment"), i, j, memory, () => {}, run);
-}
-function demo(key: string) {
-  const [i, j] = key.split("-").map(Number);
-  run(i, j);
-}
-choose.onchange = () => demo(choose.value);
-all("[data-demo]").forEach((b) => (b.onclick = () => demo(b.dataset.demo!)));
-all("[data-work]").forEach(
-  (b) => (b.onclick = () => gallery(Number(b.dataset.work))),
-);
-relic.onclick = (e) => {
-  if (e.target === relic) relic.close();
-};
-relic.onclose = () => {
-  clearDemo?.();
-  work = -1;
-};
-relic.onkeydown = (e) => {
-  if (
-    work < 0 ||
-    $("#originals").hidden ||
-    !["ArrowLeft", "ArrowRight"].includes(e.key)
-  )
-    return;
-  const photos = all(".photos button");
-  const current = photos.findIndex(
-    (b) => b.getAttribute("aria-pressed") === "true",
-  );
-  photos[
-    (current + (e.key === "ArrowRight" ? 1 : -1) + photos.length) %
-      photos.length
-  ].click();
-};
+mountGallery(root, relic);
 for (const room of all(".wing")) {
   const tabs = Array.from(
     room.querySelectorAll<HTMLButtonElement>("[data-filter]"),

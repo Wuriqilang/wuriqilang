@@ -515,8 +515,7 @@
   text-underline-offset: 4px;
 }
 
-.quest .folio,
-.quest .relic {
+.quest .folio {
   border: 3px solid #42293a;
   outline: 3px solid #e9be72;
   background: #151332;
@@ -574,8 +573,7 @@
   border: 2px solid var(--gold);
   flex-shrink: 0;
 }
-.quest .folio h2,
-.quest .relic h2 {
+.quest .folio h2 {
   font-size: clamp(24px, 3vw, 38px);
   line-height: 1.2;
   color: var(--tint);
@@ -602,7 +600,6 @@
   padding: 20px 0 10px;
 }
 .quest .tabs,
-.quest .photos,
 .quest .copyline {
   display: flex;
   align-items: center;
@@ -615,9 +612,7 @@
   border-bottom: 1px solid #ada7dd52;
 }
 .quest .tabs :is(button, a),
-.quest .photos button,
-.quest .chip,
-.quest .to-original {
+.quest .chip {
   padding: 6px 12px;
   line-height: 1.4;
   font-size: 15px;
@@ -629,14 +624,12 @@
   color: var(--gold);
 }
 .quest .reading-room [aria-pressed="true"],
-.quest .photos [aria-pressed="true"],
 .quest .chip {
   background: var(--tint);
   color: #1a1031;
   font-weight: 600;
 }
 .quest .tabs :is(a, button):hover,
-.quest .photos button:hover,
 .quest .chip:hover {
   box-shadow: 0 0 0 2px var(--tint);
 }
@@ -707,8 +700,7 @@
   content: "–";
 }
 .quest .spell textarea,
-.quest #find-book,
-.quest .relic select {
+.quest #find-book {
   background: #0d0c24;
   color: #f1ebff;
   border: 1px solid #575177;
@@ -747,82 +739,6 @@
 .quest .letter a {
   display: inline-block;
   margin-right: 1.5em;
-}
-.quest .relic {
-  --tint: #ffdc8f;
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(800px, 91vw);
-  max-height: 90dvh;
-  overflow: visible;
-}
-.quest .relic[open] {
-  display: flex;
-  flex-direction: column;
-}
-.quest .relic::backdrop {
-  background: #06041cce;
-}
-.quest .relic-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #281e38;
-  border-bottom: 1px solid #ffd5825e;
-  padding: 10px 4%;
-}
-.quest .relic-head button {
-  font-size: 30px;
-  line-height: 1;
-  width: 40px;
-  height: 40px;
-  color: var(--gold);
-}
-.quest .relic-body {
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 16px 4% 24px;
-}
-.quest .role {
-  color: var(--gold);
-  font-size: 14px;
-}
-.quest .story {
-  line-height: 1.8;
-  margin: 8px 0 15px;
-}
-.quest .shot {
-  display: block;
-  background: #07051c;
-  cursor: zoom-in;
-}
-.quest .shot img {
-  margin: auto;
-  max-height: 45dvh;
-  width: 100%;
-  object-fit: contain;
-}
-.quest .status {
-  font-size: 14px;
-  color: #dad6ec;
-}
-.quest .photos {
-  margin: 15px 0;
-}
-.quest .relic #experiment {
-  padding: 1rem;
-  background: #090922;
-  max-width: 475px;
-  margin: 12px auto;
-}
-.quest #demonstrator > p {
-  color: #ddd8ec;
-  font-size: 14px;
-}
-.quest #demonstrator select {
-  width: 100%;
-  color: white;
 }
 .quest .plain {
   position: fixed;
@@ -1097,8 +1013,7 @@
   .quest .spell {
     padding-block: 15px;
   }
-  .quest .copyline,
-  .quest .story {
+  .quest .copyline {
     font-size: 15px;
   }
 }

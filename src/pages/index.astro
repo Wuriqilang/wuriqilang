@@ -12,11 +12,11 @@ import {
   skills,
   tools,
 } from "../pixel/collection";
-import { rooms } from "../tower/rooms";
-import "../tower/experiments.css";
+import { albums, type Album } from "../pixel/gallery";
 import "../pixel/tower.css";
 import "../pixel/night.css";
 import "../atrium/tour.css";
+import "../pixel/gallery.css";
 const { banner, biography, chapters } = (await getEntry("homepage", "-index"))!
   .data;
 const books = sortByDate(await getSinglePage("blog"));
@@ -195,38 +195,90 @@ const colors = destinations.map((d) => d.color);
             </footer>
           </section>
           <section class="chronicle" aria-label="塔主手记" hidden>
-            <div class="pages">
-              {
-                chapters.map((item: any, i: number) => (
+            {
+              chapters.map((item: any, i: number) => {
+                const pictures = item.album ? albums[item.album as Album] : [];
+                const cover = pictures[item.photo];
+                return (
                   <article
                     class="memory"
                     data-chapter={i + 1}
                     data-scene={item.scene}
                     hidden
                   >
-                    <div class="stamp">✦　{item.period}</div>
-                    <h2>{item.title}</h2>
-                    <p>{item.text}</p>
-                    <div class="links">
-                      {item.demo ? (
-                        <button data-demo={item.demo}>{item.action} →</button>
-                      ) : item.work != null ? (
-                        <button data-work={item.work}>{item.action} →</button>
-                      ) : (
-                        <a href={item.link}>{item.action} →</a>
-                      )}
-                      {item.secondDemo ? (
-                        <button data-demo={item.secondDemo}>{item.more}</button>
-                      ) : item.demo && item.work != null ? (
-                        <button data-work={item.work}>{item.more}</button>
-                      ) : (
-                        <a href={item.extra ?? item.link}>{item.more}</a>
-                      )}
+                    <div class="pages">
+                      <div class="stamp">✦　{item.period}</div>
+                      <h2>{item.title}</h2>
+                      <p>{item.text}</p>
+                      <div class="links">
+                        {cover ? (
+                          <button
+                            data-album={item.album}
+                            data-photo={item.photo}
+                          >
+                            {item.action} →
+                          </button>
+                        ) : (
+                          <a href={item.link}>{item.action} →</a>
+                        )}
+                        {item.second != null ? (
+                          <button
+                            data-album={item.album}
+                            data-photo={item.second}
+                          >
+                            {item.more}
+                          </button>
+                        ) : (
+                          <a href={item.extra ?? item.link}>{item.more}</a>
+                        )}
+                      </div>
                     </div>
+                    {item.featured && cover && (
+                      <aside class="exhibit">
+                        <button
+                          class="print"
+                          data-album={item.album}
+                          data-photo={item.photo}
+                          aria-label={"放大查看" + cover.title}
+                        >
+                          <img
+                            src={cover.src}
+                            width={cover.width}
+                            height={cover.height}
+                            alt={cover.title}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span>
+                            {cover.title}
+                            <small>{pictures.length} 张　⤢</small>
+                          </span>
+                        </button>
+                        <div class="proofs">
+                          {pictures.map(
+                            (photo, j) =>
+                              j !== item.photo && (
+                                <button
+                                  data-album={item.album}
+                                  data-photo={j}
+                                  title={photo.title}
+                                >
+                                  <img
+                                    src={photo.thumbnail}
+                                    alt={photo.title}
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                </button>
+                              ),
+                          )}
+                        </div>
+                      </aside>
+                    )}
                   </article>
-                ))
-              }
-            </div>
+                );
+              })
+            }
             <nav class="trail" aria-label="手记章节">
               <button data-step="-1" aria-label="上一站">←</button>
               <div class="nodes">
@@ -318,9 +370,10 @@ const colors = destinations.map((d) => d.color);
           loading="lazy"
         />
         {
-          works.map((w, i) => (
+          works.map((w) => (
             <button
-              data-work={i}
+              data-album={w.album}
+              data-photo={w.photo}
               aria-label={w.short + " · " + w.name}
               style={`--x:${w.x}%;--y:${w.y}%`}
             >
@@ -331,8 +384,8 @@ const colors = destinations.map((d) => d.color);
       </div>
       <div class="artifacts">
         {
-          works.map((w, i) => (
-            <button data-work={i}>
+          works.map((w) => (
+            <button data-album={w.album} data-photo={w.photo}>
               <b>{w.short}</b>
               {w.name} ↗
             </button>
@@ -340,8 +393,8 @@ const colors = destinations.map((d) => d.color);
         }
       </div>
       <nav class="bench">
-        <span>点选造物，翻看项目原图</span><button data-demo="0-0"
-          >项目演示</button
+        <span>点选造物，翻看项目图集</span><button data-album="factory"
+          >早期看板</button
         ><a href="/blog/xiangmu/">项目手记 ↗</a>
       </nav>
     </section>
@@ -565,42 +618,22 @@ const colors = destinations.map((d) => d.color);
       </nav>
     </header>
     <dialog class="relic" aria-labelledby="project-title">
-      <div class="relic-head">
-        <h2 id="project-title"></h2><form method="dialog">
-          <button aria-label="关闭">×</button>
+      <header>
+        <h2 id="project-title" aria-live="polite"></h2>
+        <a class="credit" target="_blank" rel="noopener noreferrer"></a>
+        <a class="original" target="_blank" rel="noopener">看原图 ↗</a>
+        <form method="dialog">
+          <button aria-label="关闭" autofocus>×</button>
         </form>
-      </div>
-      <div class="relic-body">
-        <p class="role"></p><p class="story"></p>
-        <div id="originals">
-          <a class="shot" target="_blank" rel="noopener noreferrer"
-            ><img alt="" /></a
-          >
-          <p class="status" role="status"></p>
-          <div class="photos"></div>
-          <div class="copyline">
-            <a class="zoomlink" target="_blank" rel="noopener noreferrer"
-              >查看原图 ↗</a
-            ><button class="chip" data-demo="">动手试试</button>
-          </div>
-        </div>
-        <div id="demonstrator" hidden>
-          <p>项目演示 · 使用本地模拟数据</p>
-          <div id="experiment"></div>
-          <button class="to-original">查看项目原图 ↗</button>
-          <label class="demo-picker"
-            ><span>切换演示</span><select aria-label="切换项目演示"
-              >{
-                rooms.map((r, i) =>
-                  r.projects.map((p, j) => (
-                    <option value={i + "-" + j}>{p.name}</option>
-                  )),
-                )
-              }</select
-            >
-          </label>
-        </div>
-      </div>
+      </header>
+      <a class="plate" target="_blank" rel="noopener"><img alt="" /></a>
+      <p class="caption"></p>
+      <nav aria-label="图片浏览">
+        <button class="previous-photo" aria-label="上一张">‹</button>
+        <div class="negatives"></div>
+        <output class="folio-count"></output>
+        <button class="next-photo" aria-label="下一张">›</button>
+      </nav>
     </dialog>
     <noscript
       ><nav class="plain">
