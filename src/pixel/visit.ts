@@ -1,4 +1,5 @@
 import { destinations, works, spells } from "./collection";
+import { tour } from "../atrium/tour";
 import { nightSky } from "./night";
 import { rooms } from "../tower/rooms";
 import { experiment, type Visit } from "../tower/experiments";
@@ -17,7 +18,6 @@ let zone = "gate",
   chosen = 4,
   busy = false,
   returnZone = "gate";
-const player = $("#wanderer");
 const points = all<HTMLAnchorElement>(".room-point");
 const sound = $("button.sound");
 let audio: AudioContext | undefined;
@@ -89,24 +89,42 @@ mail.onclick = (e) => {
   )
     mail.close();
 };
+const journey = tour(root, reduced, points, walk, (inHall) => {
+  if (busy) {
+    busy = false;
+    root.removeAttribute("data-transit");
+    points.forEach((p) => p.classList.remove("chosen"));
+  }
+  zone = inHall ? "tower" : "gate";
+  root.dataset.zone = zone;
+  $(".where").textContent = inHall ? "塔内大厅" : "";
+  document.title = (inHall ? "塔内大厅 · " : "") + "乌日其浪的魔法塔";
+  if (inHall) {
+    back.href = "#gate";
+    $("a.escape span").textContent = "回到塔外";
+  }
+});
 function screen() {
   const dest = location.hash.slice(1);
   const previous = zone;
   zone = screens.some((s) => s.dataset.screen === dest) ? dest : "gate";
-  if (zone === "about" && previous !== "about") returnZone = previous;
+  if (zone === "about" && previous !== "about")
+    returnZone =
+      previous === "gate" && journey.at() > 0
+        ? "chapter-" + journey.at()
+        : previous;
   busy = false;
   root.removeAttribute("data-transit");
   if (relic.open) relic.close();
   if (mail.open) mail.close();
-  player.getAnimations().forEach((a) => a.cancel());
-  player.classList.remove("walking");
   root.dataset.zone = zone;
   screens.forEach((s) => (s.hidden = s.dataset.screen !== zone));
   const parent =
     zone === "about" ? returnZone : zone === "tower" ? "gate" : "tower";
   back.href = "#" + parent;
-  $("a.escape span").textContent =
-    parent === "gate"
+  $("a.escape span").textContent = parent.startsWith("chapter-")
+    ? "继续阅读"
+    : parent === "gate"
       ? "回到塔外"
       : parent === "tower"
         ? "返回大厅"
@@ -127,12 +145,10 @@ function screen() {
   if (zone === "tower") {
     const old = destinations.findIndex((d) => d.key === previous);
     chosen = old >= 0 ? old : 4;
-    const x = old >= 0 ? destinations[old].spot[0] : 50;
-    player.style.left = x + "%";
-    player.style.top = (old >= 0 ? 46 : 84) + "%";
     points.forEach((p) => p.classList.remove("chosen"));
   }
-  window.scrollTo(0, 0);
+  journey.sync(dest, zone === "gate" || zone === "tower");
+  document.body.scrollTop = 0;
   if (!reduced.matches && zone !== previous) {
     active.animate(
       [
@@ -158,44 +174,12 @@ async function walk(index: number) {
   if (busy || zone !== "tower") return;
   busy = true;
   chosen = index;
-  const {
-    key,
-    spot: [x, y],
-  } = destinations[index];
+  const { key } = destinations[index];
   points.forEach((p, i) => p.classList.toggle("chosen", i === index));
   play(index === 4 ? [392, 523, 659, 784, 1047] : [523, 784]);
-  if (!reduced.matches) {
-    const startX = parseFloat(player.style.left),
-      startY = parseFloat(player.style.top);
-    const path = [
-      [startX, startY],
-      [startX, 46],
-      [x, 46],
-      [x, y],
-    ];
-    const lengths = path.map(([a, b], i) =>
-      i ? Math.hypot((a - path[i - 1][0]) * 1.5, b - path[i - 1][1]) : 0,
-    );
-    const distance = lengths.reduce((a, b) => a + b, 0) || 1;
-    let elapsed = 0;
-    const keys = path.map(([a, b], i) => ({
-      left: a + "%",
-      top: b + "%",
-      offset: Math.min(1, (elapsed += lengths[i]) / distance),
-    }));
-    player.classList.add("walking");
-    try {
-      await player.animate(keys, {
-        duration: Math.min(820, 230 + distance * 6),
-        fill: "forwards",
-      }).finished;
-      root.dataset.transit = key;
-      await new Promise((resolve) =>
-        setTimeout(resolve, index === 4 ? 340 : 185),
-      );
-    } catch {
-      return;
-    }
+  if (!reduced.matches && journey.enter(index)) {
+    root.dataset.transit = key;
+    await new Promise((resolve) => setTimeout(resolve, 570));
   }
   if (busy && zone === "tower") arrive(key);
 }
@@ -245,6 +229,34 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (editing || busy) return;
+  if (zone === "gate" && journey.at() > 0) {
+    if (e.key === "Escape") {
+      journey.jump(0);
+      return;
+    }
+    if (
+      [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp",
+        "ArrowRight",
+        "ArrowLeft",
+      ].includes(e.key)
+    ) {
+      e.preventDefault();
+      journey.jump(
+        journey.at() +
+          (["ArrowDown", "PageDown", "ArrowRight"].includes(e.key) ? 1 : -1),
+      );
+    }
+    return;
+  }
+  if (zone === "gate" && ["ArrowDown", "PageDown"].includes(e.key)) {
+    e.preventDefault();
+    journey.jump(1);
+    return;
+  }
   if (
     e.key === "Enter" &&
     zone === "gate" &&
@@ -255,6 +267,11 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (zone !== "tower") return;
+  if (e.key === "PageUp") {
+    e.preventDefault();
+    journey.jump(journey.at() - 1);
+    return;
+  }
   const move = (
     {
       ArrowUp: 0,

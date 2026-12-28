@@ -16,7 +16,9 @@ import { rooms } from "../tower/rooms";
 import "../tower/experiments.css";
 import "../pixel/tower.css";
 import "../pixel/night.css";
-const { banner, biography } = (await getEntry("homepage", "-index"))!.data;
+import "../atrium/tour.css";
+const { banner, biography, chapters } = (await getEntry("homepage", "-index"))!
+  .data;
 const books = sortByDate(await getSinglePage("blog"));
 const featured = new Set([
   "xiangmu",
@@ -52,176 +54,262 @@ const colors = destinations.map((d) => d.color);
     data-zone="gate"
     style={`--sky:${sky};--hall:${hall};--forge:${forge}`}
   >
-    <section class="landscape" data-screen="gate" aria-label="魔法塔外">
-      <div class="horizon">
-        <img
-          src={banner.image}
-          class="mountain"
-          alt="星空下的魔法塔，石阶一直通向亮着灯的木门"
-          width="1672"
-          height="941"
-          fetchpriority="high"
-          draggable="false"
-        />
-        <i class="lantern"></i>
-        <i class="comet"></i>
-        <a href="#tower" class="approach" aria-label="沿石阶进塔" tabindex="-1">
-          <i></i>
-        </a>
-        <button type="button" class="moon" aria-label="召唤流星雨">
-          <i class="glint"></i>
-        </button>
-        <button
-          type="button"
-          class="window-light"
-          aria-label="打开塔主荐读信"
-          aria-haspopup="dialog"
-        >
-          <svg
-            viewBox="0 0 22 16"
-            shape-rendering="crispEdges"
-            aria-hidden="true"
+    <div class="atlas" aria-label="滚动浏览塔主经历" tabindex="-1">
+      <div class="rail" style={`--stops:${chapters.length + 1}`}>
+        <div class="stage">
+          <div class="vault" aria-hidden="true"><canvas></canvas></div>
+          <section class="landscape" data-screen="gate" aria-label="魔法塔外">
+            <div class="horizon">
+              <img
+                src={banner.image}
+                class="mountain"
+                alt="星空下的魔法塔，石阶一直通向亮着灯的木门"
+                width="1672"
+                height="941"
+                fetchpriority="high"
+                draggable="false"
+              />
+              <i class="lantern"></i>
+              <i class="comet"></i>
+              <a
+                href="#tower"
+                class="approach"
+                aria-label="沿石阶进塔"
+                tabindex="-1"
+              >
+                <i></i>
+              </a>
+              <button type="button" class="moon" aria-label="召唤流星雨">
+                <i class="glint"></i>
+              </button>
+              <button
+                type="button"
+                class="window-light"
+                aria-label="打开塔主荐读信"
+                aria-haspopup="dialog"
+              >
+                <svg
+                  viewBox="0 0 22 16"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  <path fill="#341639" d="M1 1h20v1h1v12h-1v2H1v-2H0V2h1z"
+                  ></path>
+                  <path fill="#ffdf92" d="M2 3h18v10H2z"></path>
+                  <path fill="#fff8c2" d="M2 2h18v2h-3v2h-3v2H8V6H5V4H2z"
+                  ></path>
+                  <path
+                    fill="#b45c36"
+                    d="M2 4h3v2H2zM5 6h3v2H5zM14 6h3v2h-3zM17 4h3v2h-3zM2 12h2v-2h3v2H4v1H2zM15 10h3v2h2v1h-2v-1h-3z"
+                  ></path>
+                  <path fill="#ad2546" d="M9 7h4v1h1v3h-1v1H9v-1H8V8h1z"></path>
+                  <path fill="#ff7161" d="M9 7h3v2H9z"></path>
+                </svg>
+              </button>
+            </div>
+            <canvas class="stardust" aria-hidden="true"></canvas>
+            <div class="title-screen">
+              <div class="constellation" aria-hidden="true">
+                <i></i>✦<i></i>
+              </div>
+              <h1>乌日其浪的<strong>魔法塔</strong></h1>
+              <a class="enter pixel-btn" href="#tower"
+                ><b class="play-mark" aria-hidden="true"></b>进入魔法塔</a
+              >
+              <nav class="reading-paths" aria-label="博客快捷入口">
+                <a href="/blog/">
+                  <svg
+                    viewBox="0 0 18 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path fill="#5c9cdf" d="M0 3h18v11h-7v1H7v-1H0z"></path>
+                    <path
+                      fill="#adf8ff"
+                      d="M1 1h5v1h2v11H6v-1H1zM10 2h2V1h5v11h-5v1h-2z"></path>
+                    <path
+                      fill="#4b9cd2"
+                      d="M3 4h3v1H3zM3 7h3v1H3zM12 4h3v1h-3zM12 7h3v1h-3z"
+                    ></path>
+                  </svg>个人博客
+                </a>
+                <a href="#library">
+                  <svg
+                    viewBox="0 0 18 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#ffba46"
+                      d="M8 0h2v2h1v2h1v1h5v2h-2v2h-2v3h1v4h-2v-1h-2v-1H8v1H6v1H4v-4h1V9H3V7H1V5h5V4h1V2h1z"
+                    ></path>
+                    <path
+                      fill="#fff4a3"
+                      d="M8 2h2v4h5v1h-3v2h-2v3H8V9H6V7H3V6h5z"></path>
+                  </svg>精选文章
+                </a>
+                <a class="random-read" href={`/blog/${books[0].id}/`}>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path fill="#a87cde" d="M3 1h10v1h2v12h-2v1H3v-1H1V2h2z"
+                    ></path>
+                    <path fill="#e6c6ff" d="M2 1h11v1h1v10H2z"></path>
+                    <path
+                      fill="#532981"
+                      d="M3 2h2v2H3zM10 2h2v2h-2zM7 6h2v2H7zM3 9h2v2H3zM10 9h2v2h-2z"
+                    ></path>
+                  </svg>随机一篇
+                </a>
+              </nav>
+            </div>
+            <dialog class="mail" aria-labelledby="mail-title">
+              <form method="dialog">
+                <button aria-label="收起信笺">×</button>
+              </form>
+              <div class="seal"><span>✦</span> 塔主荐读</div>
+              <div aria-live="polite" aria-atomic="true">
+                <small></small>
+                <h2 id="mail-title"></h2>
+                <p></p>
+              </div>
+              <div class="mail-actions">
+                <button type="button">换一封</button>
+                <a autofocus>阅读全文 →</a>
+              </div>
+            </dialog>
+            <button type="button" class="trace" data-stop="1">
+              <span>下滑，看看我的经历</span>
+              <svg viewBox="0 0 24 16" aria-hidden="true"
+                ><path d="M4 1l8 7 8-7M4 7l8 7 8-7"></path></svg
+              >
+            </button>
+            <footer>
+              <a
+                href="https://beian.miit.gov.cn/"
+                target="_blank"
+                rel="noopener">蒙ICP备 19002373号-1</a
+              >
+            </footer>
+          </section>
+          <section class="chronicle" aria-label="塔主手记" hidden>
+            <div class="pages">
+              {
+                chapters.map((item: any, i: number) => (
+                  <article class="memory" data-chapter={i + 1} hidden>
+                    <div class="stamp">✦　{item.period}</div>
+                    <h2>{item.title}</h2>
+                    <p>{item.text}</p>
+                    <div class="links">
+                      {item.demo ? (
+                        <button data-demo={item.demo}>{item.action} →</button>
+                      ) : item.work != null ? (
+                        <button data-work={item.work}>{item.action} →</button>
+                      ) : (
+                        <a href={item.link}>{item.action} →</a>
+                      )}
+                      {item.secondDemo ? (
+                        <button data-demo={item.secondDemo}>{item.more}</button>
+                      ) : item.demo && item.work != null ? (
+                        <button data-work={item.work}>{item.more}</button>
+                      ) : (
+                        <a href={item.extra ?? item.link}>{item.more}</a>
+                      )}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+            <nav class="trail" aria-label="手记章节">
+              <button data-step="-1" aria-label="上一站">←</button>
+              <div class="nodes">
+                {
+                  chapters.map((item: any, i: number) => (
+                    <button data-stop={i + 1} aria-label={item.title}>
+                      <i />
+                    </button>
+                  ))
+                }
+              </div>
+              <output aria-live="polite"></output>
+              <button data-step="1" aria-label="下一站">→</button>
+            </nav>
+          </section>
+          <section
+            data-screen="tower"
+            class="floor"
+            hidden
+            aria-label="塔内大厅"
           >
-            <path fill="#341639" d="M1 1h20v1h1v12h-1v2H1v-2H0V2h1z"></path>
-            <path fill="#ffdf92" d="M2 3h18v10H2z"></path>
-            <path fill="#fff8c2" d="M2 2h18v2h-3v2h-3v2H8V6H5V4H2z"></path>
-            <path
-              fill="#b45c36"
-              d="M2 4h3v2H2zM5 6h3v2H5zM14 6h3v2h-3zM17 4h3v2h-3zM2 12h2v-2h3v2H4v1H2zM15 10h3v2h2v1h-2v-1h-3z"
-            ></path>
-            <path fill="#ad2546" d="M9 7h4v1h1v3h-1v1H9v-1H8V8h1z"></path>
-            <path fill="#ff7161" d="M9 7h3v2H9z"></path>
-          </svg>
-        </button>
-      </div>
-      <canvas class="stardust" aria-hidden="true"></canvas>
-      <div class="title-screen">
-        <div class="constellation" aria-hidden="true"><i></i>✦<i></i></div>
-        <h1>乌日其浪的<strong>魔法塔</strong></h1>
-        <a class="enter pixel-btn" href="#tower"
-          ><b class="play-mark" aria-hidden="true"></b>进入魔法塔</a
-        >
-        <nav class="reading-paths" aria-label="博客快捷入口">
-          <a href="/blog/">
-            <svg
-              viewBox="0 0 18 16"
-              shape-rendering="crispEdges"
-              aria-hidden="true"
-            >
-              <path fill="#5c9cdf" d="M0 3h18v11h-7v1H7v-1H0z"></path>
-              <path
-                fill="#adf8ff"
-                d="M1 1h5v1h2v11H6v-1H1zM10 2h2V1h5v11h-5v1h-2z"></path>
-              <path
-                fill="#4b9cd2"
-                d="M3 4h3v1H3zM3 7h3v1H3zM12 4h3v1h-3zM12 7h3v1h-3z"></path>
-            </svg>个人博客
-          </a>
-          <a href="#library">
-            <svg
-              viewBox="0 0 18 16"
-              shape-rendering="crispEdges"
-              aria-hidden="true"
-            >
-              <path
-                fill="#ffba46"
-                d="M8 0h2v2h1v2h1v1h5v2h-2v2h-2v3h1v4h-2v-1h-2v-1H8v1H6v1H4v-4h1V9H3V7H1V5h5V4h1V2h1z"
-              ></path>
-              <path fill="#fff4a3" d="M8 2h2v4h5v1h-3v2h-2v3H8V9H6V7H3V6h5z"
-              ></path>
-            </svg>精选文章
-          </a>
-          <a class="random-read" href={`/blog/${books[0].id}/`}>
-            <svg
-              viewBox="0 0 16 16"
-              shape-rendering="crispEdges"
-              aria-hidden="true"
-            >
-              <path fill="#a87cde" d="M3 1h10v1h2v12h-2v1H3v-1H1V2h2z"></path>
-              <path fill="#e6c6ff" d="M2 1h11v1h1v10H2z"></path>
-              <path
-                fill="#532981"
-                d="M3 2h2v2H3zM10 2h2v2h-2zM7 6h2v2H7zM3 9h2v2H3zM10 9h2v2h-2z"
-              ></path>
-            </svg>随机一篇
-          </a>
-        </nav>
-      </div>
-      <dialog class="mail" aria-labelledby="mail-title">
-        <form method="dialog"><button aria-label="收起信笺">×</button></form>
-        <div class="seal"><span>✦</span> 塔主荐读</div>
-        <div aria-live="polite" aria-atomic="true">
-          <small></small>
-          <h2 id="mail-title"></h2>
-          <p></p>
+            <div class="plan">
+              <img
+                loading="lazy"
+                class="stone"
+                fetchpriority="low"
+                src="/images/pixel/rotunda.webp"
+                width="1536"
+                height="864"
+                alt="法师身后的书架围绕传送门，四件法器分列台阶两侧"
+                decoding="async"
+              />
+              {
+                destinations.map(({ key, title, note, x, y, color }, i) => (
+                  <a
+                    class={"room-point point-" + key}
+                    data-walk={i}
+                    style={`--x:${x}%;--y:${y}%;--tint:${color}`}
+                    href={key === "portal" ? "/game/" : "#" + key}
+                    aria-label={title + " · " + note}
+                    data-astro-reload
+                  >
+                    <span>
+                      <>
+                        <b>{title}</b>
+                        <small>{note}</small>
+                      </>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+            <div class="small-map" aria-label="房间列表">
+              {
+                destinations.map(({ key, title, note, color }, i) => (
+                  <a
+                    href={key === "portal" ? "/game/" : "#" + key}
+                    data-walk={i}
+                    style={"--tint:" + color}
+                  >
+                    <b>{title}</b>
+                    {note}
+                  </a>
+                ))
+              }
+            </div>
+            <nav class="compass" aria-label="大厅视角">
+              <button type="button" data-pan="-1" aria-label="向左看">‹</button>
+              <button type="button" data-pan="0" aria-label="恢复大厅全景"
+                >回正视角</button
+              >
+              <button type="button" data-pan="1" aria-label="向右看">›</button>
+            </nav>
+            <p class="directions">
+              点击法器进入房间 <em>◆</em>
+              <span>拖动环视大厅</span>
+            </p>
+          </section>
         </div>
-        <div class="mail-actions">
-          <button type="button">换一封</button>
-          <a autofocus>阅读全文 →</a>
-        </div>
-      </dialog>
-      <footer>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"
-          >蒙ICP备 19002373号-1</a
-        >
-      </footer>
-    </section>
-    <section data-screen="tower" class="floor" hidden aria-label="塔内大厅">
-      <div class="plan">
-        <img
-          class="stone"
-          fetchpriority="low"
-          src="/images/pixel/atrium.webp"
-          width="1536"
-          height="1024"
-          alt="四间工作室围着中央的传送门"
-          decoding="async"
-        />
-        <i class="vortex" aria-hidden="true"></i>
-        {
-          destinations.map(({ key, title, note, x, y, color }, i) => (
-            <a
-              class={"room-point point-" + key}
-              data-walk={i}
-              style={`--x:${x}%;--y:${y}%;--tint:${color}`}
-              href={key === "portal" ? "/game/" : "#" + key}
-              aria-label={title + " · " + note}
-              data-astro-reload
-            >
-              <span>
-                <>
-                  <b>{title}</b>
-                  <small>{note}</small>
-                </>
-              </span>
-            </a>
-          ))
-        }
-        <div id="wanderer" aria-hidden="true"><Mage /></div>
       </div>
-      <div class="small-map" aria-label="房间列表">
-        {
-          destinations.map(({ key, title, note, color }, i) => (
-            <a
-              href={key === "portal" ? "/game/" : "#" + key}
-              data-walk={i}
-              style={"--tint:" + color}
-            >
-              <b>{title}</b>
-              {note}
-            </a>
-          ))
-        }
-      </div>
-      <p class="directions">点击房间探索 <em>◆</em> 方向键选择，回车进入</p>
-    </section>
+    </div>
     <section data-screen="forge" class="forge" hidden aria-label="炼金造物">
       <div class="cabinet">
         <img
           src="/images/pixel/forge.webp"
           alt="陈列着五件炼金造物的木柜"
           width="1536"
-          height="1024"
+          height="864"
           loading="lazy"
         />
         {
@@ -418,6 +506,7 @@ const colors = destinations.map((d) => d.color);
                   {biography.paragraphs.map((t: string) => (
                     <p>{t}</p>
                   ))}
+                  <a href="#chapter-1">沿途看我的经历 →</a>
                   <a href="/blog/xiangmu/">读我的项目手记 ↗</a>
                   <a href="#forge">去看炼金造物 →</a>
                 </div>
@@ -443,6 +532,7 @@ const colors = destinations.map((d) => d.color);
       <a class="escape" href="#tower">← <span>返回大厅</span></a>
       <b class="where" aria-live="polite"></b>
       <nav>
+        <a href="#tower" class="skip">进入大厅 →</a>
         <a href="#about" class="keeper">关于塔主</a>
         <button
           class="sound"

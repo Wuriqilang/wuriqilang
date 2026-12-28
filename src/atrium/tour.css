@@ -1,0 +1,529 @@
+/* One native scroll track, with the camera and the room links sharing a viewport. */
+.quest:has(.atlas:not([hidden])) {
+  min-height: 0;
+}
+.quest .atlas {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: 0;
+  overflow-anchor: none;
+}
+.atlas::-webkit-scrollbar {
+  display: none;
+}
+.atlas .rail {
+  height: calc(100% * (1 + var(--stops) * 0.86));
+}
+.atlas .stage {
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0f0b2c;
+}
+.quest .stage :is(.landscape, .floor, .vault, .chronicle) {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+.quest .stage .landscape {
+  z-index: 2;
+  opacity: 1;
+}
+.quest:not([data-transit]) .stage .horizon {
+  transition: none;
+  transform: scale(calc(1 + var(--departure, 0) * 0.5));
+}
+.quest .stage .vault {
+  background:
+    linear-gradient(#0b073d85, #27113384),
+    url(/images/pixel/rotunda.webp) center/cover;
+  opacity: 0;
+}
+.quest[data-3d] .stage .vault {
+  background: #19122d;
+}
+.vault canvas {
+  height: 100%;
+  width: 100%;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.vault canvas:active {
+  cursor: grabbing !important;
+}
+.quest[data-reading] .vault canvas {
+  cursor: default;
+}
+.quest .trace {
+  position: absolute;
+  z-index: 2;
+  bottom: 3.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font: 17px/1.35 var(--px);
+  color: #ffe5a1;
+  text-shadow:
+    0 2px 2px #130a1f,
+    0 0 7px #0b0324;
+  padding: 6px 20px;
+  white-space: nowrap;
+}
+.quest .trace svg {
+  width: 21px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  animation: beckon 1.4s ease-in-out infinite;
+}
+@keyframes beckon {
+  50% {
+    transform: translateY(5px);
+  }
+}
+.quest:not([data-reading]) .skip {
+  display: none;
+}
+.quest:is([data-reading], [data-zone="tower"]) .hud {
+  background: linear-gradient(to bottom, #08051bdd, transparent);
+  padding-bottom: 8px;
+}
+.quest[data-reading] .hud nav {
+  flex: none;
+  margin: 0;
+  gap: 1em;
+}
+.quest[data-reading] .keeper {
+  display: none;
+}
+.quest .chronicle {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      #0b071cfa 0%,
+      #140d29ec 23%,
+      #120e29be 37%,
+      #130a2a11 60%,
+      transparent 80%
+    ),
+    linear-gradient(0deg, #090518ab, transparent 25%);
+  pointer-events: none;
+}
+.quest .chronicle .pages {
+  position: absolute;
+  top: 48%;
+  left: 7.7%;
+  width: min(36.5vw, 560px);
+  transform: translateY(-50%);
+}
+.quest .memory {
+  pointer-events: auto;
+}
+.quest .memory .stamp {
+  color: #ffdb94;
+  font: clamp(15px, 1.45vw, 23px) / 1.4 var(--px);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.quest .stamp:after {
+  content: "";
+  height: 1px;
+  width: 20%;
+  background: linear-gradient(90deg, #daa358, transparent);
+}
+.quest .memory h2 {
+  color: #fff1c8;
+  letter-spacing: 0.025em;
+  font-size: clamp(30px, 3.65vw, 68px);
+  line-height: 1.22;
+  margin: 0.42em 0 0.51em;
+  text-wrap: balance;
+  text-shadow:
+    0 4px #632d4e,
+    0 0 22px #febe6d44;
+}
+.quest .memory p {
+  font-size: clamp(16px, 1.32vw, 22px);
+  line-height: 1.95;
+  text-shadow: 0 2px 5px #100723;
+  letter-spacing: 0.03em;
+  color: #f8e8d6;
+}
+.quest .memory .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 24px;
+  margin-top: clamp(17px, 4svh, 42px);
+  font: clamp(16px, 1.32vw, 21px) / 1.3 var(--px);
+}
+.quest .memory .links :first-child {
+  padding: 0.67em 1.02em;
+  background: #ffda84;
+  color: #421e2b;
+  box-shadow:
+    inset 0 -4px #c27c44,
+    0 0 0 2px #392047,
+    0 0 0 4px #edb265;
+}
+.quest .links :last-child {
+  border-bottom: 1px solid #c8ae7a;
+  padding: 0.27em 0;
+}
+.quest .links :is(button, a):hover {
+  filter: brightness(1.15);
+  translate: 0 -2px;
+}
+.quest .trail {
+  position: absolute;
+  bottom: 8%;
+  left: 7.7%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  pointer-events: auto;
+  color: #ffe49f;
+}
+.quest .trail button {
+  font: 24px/1 var(--px);
+  min-width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.quest .trail output {
+  font: 15px Georgia;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.quest .nodes {
+  display: flex;
+  position: relative;
+}
+.quest .nodes:before {
+  content: "";
+  position: absolute;
+  inset: 50% 17px 0;
+  height: 1px;
+  background: #c29b64a3;
+}
+.quest .nodes i {
+  background: #271936;
+  border: 1px solid #ffd790;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+}
+.quest .nodes [aria-current="true"] i {
+  background: #ffdf99;
+  scale: 1.28;
+  box-shadow: 0 0 12px #ffb953;
+}
+.quest .nodes button:hover i {
+  background: #ffd790;
+}
+.quest .compass {
+  display: none;
+}
+.quest[data-3d] .stage .floor {
+  background: linear-gradient(0deg, #0b051adc, transparent 14%);
+  padding: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.quest[data-3d] .plan {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  min-width: 0;
+  filter: none;
+  background: none;
+  transform: none;
+}
+.quest[data-3d] .plan .stone {
+  display: none;
+}
+.quest[data-3d] .room-point {
+  width: max-content;
+  height: auto;
+  transform: translate(-50%, -15%);
+  pointer-events: auto;
+}
+.quest[data-3d] .room-point span {
+  padding: 6px 13px;
+  gap: 0;
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+  background: #130f29ed;
+  border: 1px solid color-mix(in srgb, var(--tint) 80%, transparent);
+  box-shadow:
+    0 0 0 3px #110d24,
+    0 5px 15px #0701128a;
+}
+.quest[data-3d] .room-point b {
+  font-size: clamp(17px, 1.6vw, 29px);
+  letter-spacing: 0.08em;
+}
+.quest[data-3d] .room-point small {
+  font-size: 12px;
+  display: block;
+  margin-top: 0.17em;
+  color: #f8e7cd;
+}
+.quest[data-3d] .room-point span:before {
+  display: none;
+}
+.quest[data-3d] .room-point:is(:hover, :focus-visible, .lit, .chosen) span {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 2px #110d24,
+    0 0 18px var(--tint);
+  background: #271d42;
+}
+.quest[data-3d][data-transit] :is(.room-point, .compass, .directions) {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.quest[data-3d][data-transit] .vault {
+  filter: brightness(1.35);
+  transition: filter 0.45s;
+}
+.quest[data-3d] .compass {
+  display: flex;
+  position: absolute;
+  bottom: 2.5%;
+  right: 4%;
+  pointer-events: auto;
+  gap: 0;
+  align-items: center;
+  font: 16px/1.2 var(--px);
+  background: #100921e3;
+  border: 1px solid #c5975b88;
+  color: #ffe8ab;
+}
+.quest .compass button {
+  min-width: 39px;
+  min-height: 38px;
+  padding: 0 6px;
+}
+.quest .compass button:not(:nth-child(2)) {
+  font: 26px Georgia;
+}
+.quest .compass button:hover {
+  background: #63447680;
+}
+.quest[data-3d] .directions {
+  display: flex;
+  bottom: 3.4%;
+  text-shadow: 0 2px 5px #070516;
+}
+.quest[data-3d] .small-map {
+  display: none;
+}
+.quest[data-reading] .fireflies,
+.quest[data-3d][data-zone="tower"] .fireflies {
+  display: none;
+}
+@media (max-aspect-ratio: 6/5) {
+  .quest .trace {
+    font: 14px/1.2 var(--px);
+    bottom: 19%;
+    background: #160e29bd;
+    border: 1px solid #ffe5a16b;
+    gap: 9px;
+    padding: 8px 17px;
+    display: flex;
+  }
+  .quest .trace svg {
+    width: 16px;
+  }
+}
+@media (max-aspect-ratio: 1.07) {
+  .quest .chronicle {
+    background: linear-gradient(
+      to top,
+      #0b061ffe 5%,
+      #120a26f5 39%,
+      transparent 64%
+    );
+  }
+  .quest .chronicle .pages {
+    width: min(87%, 570px);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 11%;
+    top: auto;
+  }
+  .quest .memory .stamp {
+    font-size: clamp(14px, 2.1svh, 21px);
+  }
+  .quest .memory h2 {
+    font-size: clamp(25px, 4.2svh, 41px);
+    margin: 0.32em 0;
+  }
+  .quest .memory p {
+    font-size: clamp(14px, 1.95svh, 19px);
+    line-height: 1.7;
+  }
+  .quest .memory .links {
+    font-size: clamp(14px, 1.86svh, 18px);
+    gap: 14px 16px;
+    margin-top: 2.5svh;
+  }
+  .quest .trail {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 2%;
+    gap: 6px;
+  }
+  .quest .trail button {
+    min-width: 32px;
+  }
+  .quest[data-3d] .directions {
+    bottom: 10.5%;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .quest[data-3d] .compass {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 3.2%;
+    white-space: nowrap;
+  }
+  .quest[data-3d] .room-point span {
+    padding: 6px 8px;
+  }
+  .quest[data-3d] .room-point b {
+    font-size: clamp(14px, 3.8vw, 20px);
+    letter-spacing: 0;
+  }
+  .quest[data-3d] .room-point small {
+    display: none;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .quest .memory p {
+    font-size: 13px;
+    line-height: 1.58;
+  }
+  .quest .memory .links {
+    font-size: 13px;
+  }
+  .quest .trace {
+    bottom: 21%;
+  }
+}
+@media (max-height: 565px) and (orientation: landscape) {
+  .quest .trace {
+    font-size: 13px;
+    bottom: 1%;
+    left: auto;
+    right: 3%;
+    transform: none;
+    display: flex;
+    gap: 7px;
+  }
+  .quest .memory h2 {
+    font-size: 25px;
+    margin: 0.2em 0;
+  }
+  .quest .memory p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .quest .chronicle .pages {
+    left: 5%;
+    width: 45%;
+    top: 49%;
+  }
+  .quest .memory .stamp {
+    font-size: 13px;
+  }
+  .quest .memory .links {
+    font-size: 13px;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quest .trail {
+    bottom: 0;
+    left: 4%;
+  }
+  .quest[data-3d] .room-point small,
+  .quest[data-3d] .directions {
+    display: none;
+  }
+  .quest[data-3d] .room-point b {
+    font-size: 14px;
+  }
+  .quest[data-3d] .room-point span {
+    padding: 4px 8px;
+  }
+  .quest[data-3d] .compass {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest:not([data-transit]) .stage .horizon {
+    transform: none;
+  }
+}
+@media (max-width: 370px) {
+  .quest[data-reading] .mark span {
+    display: none;
+  }
+  .quest[data-zone="tower"] .where {
+    font-size: 17px;
+  }
+  .quest[data-zone="tower"] .escape {
+    font-size: 14px;
+  }
+}
+/* A still from the WebGL scene keeps links available during startup or context loss. */
+.quest:not([data-3d]) .stage .floor {
+  background: #0f0b2c;
+}
+.quest:not([data-3d]) .plan {
+  background: none;
+  aspect-ratio: 16/9;
+  width: min(98vw, calc((100svh - var(--bar) - 68px) * 1.7778));
+  min-width: 0;
+}
+.quest:not([data-3d]) .plan .stone {
+  height: 100%;
+  image-rendering: auto;
+}
+.quest:not([data-3d]) .room-point {
+  width: 20%;
+  height: 30%;
+}
+.quest:not([data-3d]) .room-point span {
+  padding: 4px;
+  box-shadow:
+    0 0 0 1px var(--tint),
+    0 0 0 3px #110c26;
+}
+.quest:not([data-3d]) .room-point b {
+  font-size: clamp(11px, 1.45vw, 22px);
+}
+.quest:not([data-3d]) .room-point small {
+  display: none;
+}
+.quest:not([data-3d]) .directions span,
+.quest:not([data-3d]) .directions em {
+  display: none;
+}
