@@ -1,99 +1,16 @@
-.quest .chronicle .memory {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.quest .memory :is(.pages, .exhibit) {
-  pointer-events: auto;
-}
-.quest .memory:has(.exhibit) {
-  background: linear-gradient(
-    100deg,
-    transparent 25%,
-    #0b052272 65%,
-    #10092057
-  );
-}
-.quest .exhibit {
-  position: absolute;
-  width: min(49vw, 104svh, 1100px);
-  top: 50%;
-  right: 4.25%;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 16px 24px #0d031da8);
-}
-.quest .exhibit .print {
-  position: relative;
-  display: block;
-  cursor: zoom-in;
-  width: 100%;
-  padding: 5px 5px 0;
-  background: #171126;
-  border: 1px solid #b78958;
-  box-shadow:
-    0 0 0 3px #160c25,
-    0 0 0 4px #d59c5d88,
-    0 3px 20px #20123c;
-}
-.quest .print::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  pointer-events: none;
-  border: 3px solid #ffdc8f;
-  --edge: linear-gradient(#000 0 0) no-repeat;
-  mask:
-    var(--edge) top left / 18px 18px,
-    var(--edge) top right / 18px 18px,
-    var(--edge) bottom left / 18px 18px,
-    var(--edge) bottom right / 18px 18px;
-}
-.quest .print img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 53svh;
-  object-fit: contain;
-  background: #0c0818;
-}
-.quest .print span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.62em 0.8em;
-  font: clamp(14px, 1.22vw, 20px) / 1.25 var(--px);
-  color: #ffdda1;
-}
-.quest .print small {
-  font: 0.85em/1.25 sans-serif;
-  color: #e5d5ec;
-  white-space: nowrap;
-}
-.quest .proofs {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(12px, 2.3svh, 24px);
-  gap: clamp(6px, 0.65vw, 14px);
-}
-.quest .proofs button,
 .quest .negatives button {
   min-width: 0;
   border: 1px solid #cfb69093;
   box-shadow: 0 0 0 2px #0b041b;
   background: #160f21;
 }
-.quest .proofs button {
-  flex: 0 1 auto;
-  width: min(29%, 20svh);
-  aspect-ratio: 1.95;
-}
-.quest :is(.proofs, .negatives) img {
+.quest .negatives img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.quest :is(.proofs, .negatives, .exhibit) button:hover,
+.quest .negatives button:hover,
 .quest .negatives button[aria-pressed="true"] {
   border-color: #fff0ac;
   box-shadow:
@@ -191,69 +108,6 @@
 .quest .folio-count {
   flex: none;
   color: #decfc8;
-}
-@media (max-aspect-ratio: 1.07) {
-  .quest .memory:has(.exhibit) {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    justify-items: center;
-    align-items: center;
-    gap: 3svh;
-    padding: max(60px, 9svh) 0 11svh;
-    background: linear-gradient(#150a2722, #0b031d69 45%, #0d061ac2);
-  }
-  .quest .memory:has(.exhibit) .pages,
-  .quest .memory .exhibit {
-    position: static;
-    transform: none;
-  }
-  .quest .memory:has(.exhibit) .pages {
-    grid-row: 2;
-  }
-  .quest .memory .exhibit {
-    grid-row: 1;
-    width: min(87%, 70svh, 610px);
-    container-type: size;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .quest .print img {
-    max-height: calc(100cqh - 46px - 9svh);
-  }
-  .quest .proofs button {
-    width: min(30%, 12svh);
-  }
-  .quest .print span {
-    padding: 0.55em;
-    font-size: clamp(12px, 3.5vw, 18px);
-  }
-  @container (max-height:270px) {
-    .quest .proofs {
-      display: none;
-    }
-    .quest .print img {
-      max-height: calc(100cqh - 48px);
-    }
-  }
-}
-@media (max-height: 565px) and (orientation: landscape) {
-  .quest .exhibit {
-    width: 42%;
-    right: 4%;
-    top: 52%;
-  }
-  .quest .print span {
-    font-size: 12px;
-    padding: 0.4em;
-  }
-  .quest .print img {
-    max-height: 46svh;
-  }
-  .quest .proofs button {
-    width: min(25%, 15svh);
-  }
 }
 @media (max-width: 720px) {
   .quest .relic .caption {

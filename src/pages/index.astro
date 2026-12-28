@@ -12,7 +12,6 @@ import {
   skills,
   tools,
 } from "../pixel/collection";
-import { albums, type Album } from "../pixel/gallery";
 import "../pixel/tower.css";
 import "../pixel/night.css";
 import "../atrium/tour.css";
@@ -195,90 +194,46 @@ const colors = destinations.map((d) => d.color);
             </footer>
           </section>
           <section class="chronicle" aria-label="塔主手记" hidden>
-            {
-              chapters.map((item: any, i: number) => {
-                const pictures = item.album ? albums[item.album as Album] : [];
-                const cover = pictures[item.photo];
-                return (
+            <div class="pages">
+              {
+                chapters.map((item: any, i: number) => (
                   <article
                     class="memory"
                     data-chapter={i + 1}
                     data-scene={item.scene}
                     hidden
                   >
-                    <div class="pages">
-                      <div class="stamp">✦　{item.period}</div>
-                      <h2>{item.title}</h2>
-                      <p>{item.text}</p>
-                      <div class="links">
-                        {cover ? (
-                          <button
-                            data-album={item.album}
-                            data-photo={item.photo}
-                          >
-                            {item.action} →
-                          </button>
-                        ) : (
-                          <a href={item.link}>{item.action} →</a>
-                        )}
-                        {item.second != null ? (
-                          <button
-                            data-album={item.album}
-                            data-photo={item.second}
-                          >
-                            {item.more}
-                          </button>
-                        ) : (
-                          <a href={item.extra ?? item.link}>{item.more}</a>
-                        )}
-                      </div>
-                    </div>
-                    {item.featured && cover && (
-                      <aside class="exhibit">
+                    <div class="stamp">✦　{item.period}</div>
+                    <h2>{item.title}</h2>
+                    <p>{item.text}</p>
+                    <div class="links">
+                      {item.album ? (
                         <button
-                          class="print"
                           data-album={item.album}
                           data-photo={item.photo}
-                          aria-label={"放大查看" + cover.title}
+                          aria-haspopup="dialog"
                         >
-                          <img
-                            src={cover.src}
-                            width={cover.width}
-                            height={cover.height}
-                            alt={cover.title}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <span>
-                            {cover.title}
-                            <small>{pictures.length} 张　⤢</small>
-                          </span>
+                          {item.action} →
                         </button>
-                        <div class="proofs">
-                          {pictures.map(
-                            (photo, j) =>
-                              j !== item.photo && (
-                                <button
-                                  data-album={item.album}
-                                  data-photo={j}
-                                  title={photo.title}
-                                >
-                                  <img
-                                    src={photo.thumbnail}
-                                    alt={photo.title}
-                                    loading="lazy"
-                                    decoding="async"
-                                  />
-                                </button>
-                              ),
-                          )}
-                        </div>
-                      </aside>
-                    )}
+                      ) : (
+                        <a href={item.link}>{item.action} →</a>
+                      )}
+                      {item.second != null ? (
+                        <button
+                          data-album={item.album}
+                          data-photo={item.second}
+                          aria-haspopup="dialog"
+                        >
+                          {item.more}
+                        </button>
+                      ) : (
+                        <a href={item.extra ?? item.link}>{item.more}</a>
+                      )}
+                    </div>
                   </article>
-                );
-              })
-            }
+                ))
+              }
+            </div>
             <nav class="trail" aria-label="手记章节">
               <button data-step="-1" aria-label="上一站">←</button>
               <div class="nodes">

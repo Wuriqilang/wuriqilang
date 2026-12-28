@@ -31,7 +31,6 @@ chapters:
     photo: 1
     more: 看缺陷分布
     second: 2
-    featured: true
   - period: 2018 — 2020　·　自动化信息部
     scene: flask
     title: 终于轮到我写程序了
@@ -41,7 +40,6 @@ chapters:
     photo: 0
     more: Industry Eyes
     second: 1
-    featured: true
   - period: 2018 — 2020　·　业余工作室
     scene: book
     title: 凌晨三点的工作室
@@ -51,7 +49,6 @@ chapters:
     photo: 0
     more: 房车情报
     second: 2
-    featured: true
   - period: 2020 — 2024　·　阿里云 IoT
     scene: prism
     title: 把画笔交给工程师
@@ -61,7 +58,6 @@ chapters:
     photo: 0
     more: supET 全景
     second: 3
-    featured: true
   - period: 2024 至今　·　字节跳动
     scene: portal
     title: 成了当年羡慕的人
