@@ -1,0 +1,20 @@
+[Unit]
+Description=Collect AI headlines for the Wuriqilang observatory
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/python3 -I /usr/local/lib/wuriqilang-observatory/update.py /var/www/wuriqilang/dist/observatory/news.json
+TimeoutStartSec=80
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ReadWritePaths=/var/www/wuriqilang/dist/observatory
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=160M
+UMask=0022

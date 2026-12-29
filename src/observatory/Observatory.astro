@@ -1,0 +1,62 @@
+---
+const topics = ["全部", "模型", "智能体", "应用", "产业"];
+---
+
+<section
+  data-screen="observatory"
+  class="observatory"
+  hidden
+  aria-label="占星台"
+>
+  <div class="star-field" aria-hidden="true"></div>
+  <div class="sky-room">
+    <div class="ephemeris">
+      <h2>占星台</h2>
+      <div class="astrolabe" aria-hidden="true">
+        <div class="orbit"><i></i></div>
+        <div class="orbit second"><i></i></div>
+      </div>
+      <time class="sky-date"></time>
+      <nav class="sky-week" aria-label="近七天，按北京时间选择日期"></nav>
+    </div>
+    <section class="bulletin" aria-labelledby="daily-heading">
+      <header>
+        <h3 id="daily-heading">每日 AI 讯息</h3>
+        <button
+          class="sync"
+          aria-label="刷新资讯"
+          title="刷新资讯 · 北京时间每半小时同步"
+        >
+          <span></span>
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 11a9 9 0 1 0-1 5M21 4v7h-7"></path>
+          </svg>
+        </button>
+      </header>
+      <nav class="sky-topics" aria-label="资讯分类">
+        {
+          topics.map((tag, i) => (
+            <button data-topic={tag} aria-pressed={String(!i)}>
+              {tag}
+              <small />
+            </button>
+          ))
+        }
+      </nav>
+      <p role="status" class="sky-notice"></p>
+      <ol class="sky-list" tabindex="0" aria-label="资讯列表"></ol>
+      <div class="sky-empty" hidden>
+        <p></p>
+        <button></button>
+      </div>
+    </section>
+  </div>
+</section>

@@ -1,6 +1,7 @@
 import { destinations, spells } from "./collection";
 import { tour } from "../atrium/tour";
 import { nightSky } from "./night";
+import { mountObservatory } from "../observatory/news";
 import { mountGallery } from "./gallery";
 
 const root = document.querySelector<HTMLElement>(".quest")!;
@@ -13,6 +14,8 @@ const back = $<HTMLAnchorElement>(".escape");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const relic = $<HTMLDialogElement>(".relic");
 const mail = $<HTMLDialogElement>(".mail");
+const observatory = mountObservatory($(".observatory"));
+let observatoryParent = "tower";
 let zone = "gate",
   chosen = 4,
   busy = false,
@@ -107,6 +110,8 @@ function screen() {
   const dest = location.hash.slice(1);
   const previous = zone;
   zone = screens.some((s) => s.dataset.screen === dest) ? dest : "gate";
+  if (zone === "observatory" && previous !== zone)
+    observatoryParent = previous === "gate" && !journey.at() ? "gate" : "tower";
   if (zone === "about" && previous !== "about")
     returnZone =
       previous === "gate" && journey.at() > 0
@@ -118,8 +123,15 @@ function screen() {
   if (mail.open) mail.close();
   root.dataset.zone = zone;
   screens.forEach((s) => (s.hidden = s.dataset.screen !== zone));
+  observatory.setActive(zone === "observatory");
   const parent =
-    zone === "about" ? returnZone : zone === "tower" ? "gate" : "tower";
+    zone === "observatory"
+      ? observatoryParent
+      : zone === "about"
+        ? returnZone
+        : zone === "tower"
+          ? "gate"
+          : "tower";
   back.href = "#" + parent;
   $("a.escape span").textContent = parent.startsWith("chapter-")
     ? "继续阅读"
@@ -131,10 +143,12 @@ function screen() {
   const label =
     destinations.find((d) => d.key === zone)?.title ??
     (
-      { gate: "", about: "关于塔主", tower: "塔内大厅" } as Record<
-        string,
-        string
-      >
+      {
+        gate: "",
+        observatory: "占星台 · 每日 AI 讯息",
+        about: "关于塔主",
+        tower: "塔内大厅",
+      } as Record<string, string>
     )[zone];
   $(".where").textContent = zone === "tower" || zone === "forge" ? label : "";
   document.title = (label ? label + " · " : "") + "乌日其浪的魔法塔";

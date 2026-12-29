@@ -1,0 +1,609 @@
+.quest .hud .stargaze {
+  display: none;
+  align-items: center;
+  gap: 0.35em;
+  color: #ffe5a0;
+}
+.quest:is([data-zone="gate"]:not([data-reading]), [data-zone="tower"])
+  .stargaze {
+  display: flex;
+}
+.quest .stargaze svg {
+  width: 1.1em;
+  height: 1.1em;
+  filter: drop-shadow(0 0 6px #ffbd598c);
+}
+.quest .stargaze small {
+  font: 14px/1 var(--px);
+  color: #ddcaff;
+  margin-left: 2px;
+}
+@media (aspect-ratio > 6/5) {
+  .quest[data-zone="gate"] .stargaze {
+    margin-right: auto;
+  }
+}
+@media (max-width: 960px) {
+  .quest[data-zone="tower"] .stargaze small {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .quest[data-zone="tower"] .hud .keeper {
+    display: none;
+  }
+
+  .quest[data-zone="gate"]:not([data-reading]) .hud nav {
+    justify-content: flex-end;
+    gap: 1em;
+  }
+}
+@media (max-width: 560px) {
+  .quest[data-zone="gate"]:not([data-reading]) .mark span {
+    display: none;
+  }
+  .quest[data-zone="gate"] .stargaze small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .quest .stargaze small {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .quest[data-zone="tower"] .where {
+    display: none;
+  }
+}
+
+.quest [data-screen].observatory {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 22% 46%, #423a8b8a, transparent 43%),
+    radial-gradient(ellipse at bottom left, #38266c, #100f38 48%, #090921 88%);
+  padding: var(--bar) 4% 5svh;
+  isolation: isolate;
+}
+.quest .star-field,
+.quest .star-field::before,
+.quest .star-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.quest .star-field {
+  background:
+    radial-gradient(circle at 81px 132px, #ebe3ff 1px, transparent 1.5px) 0
+      0/239px 293px,
+    radial-gradient(circle at 34px 31px, #e4abff88 0.8px, transparent 1.6px) 0
+      0/135px 179px,
+    radial-gradient(circle at 15px 17px, #e8e8ff77 0.7px, transparent 1.3px) 0
+      0/88px 103px,
+    radial-gradient(circle at 58px 56px, #c5c1ff4d 0.9px, transparent 1.3px) 0
+      0/73px 71px;
+}
+.quest .star-field::before {
+  background:
+    radial-gradient(ellipse 1.3px 7px at 78px 142px, #ffeca2, transparent),
+    radial-gradient(ellipse 7px 1.3px at 78px 142px, #fff8d1, transparent),
+    radial-gradient(ellipse 13px 13px at 78px 142px, #ffd78355, transparent);
+  background-size: 324px 251px;
+  animation: twinkle-sky 3s ease-in-out infinite alternate;
+}
+.quest .star-field::after {
+  background: linear-gradient(transparent 70%, #08051f 100%);
+}
+.quest .sky-room {
+  display: grid;
+  width: min(100%, 1410px);
+  height: min(100%, 950px);
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: clamp(24px, 4vw, 80px);
+  z-index: 1;
+}
+.quest .ephemeris {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 24px);
+  min-height: 0;
+}
+.quest .ephemeris h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #ffedb5;
+  font-size: clamp(34px, 5svh, 61px);
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 4px #6a3650,
+    0 0 22px #efb75357;
+}
+.quest .ephemeris h2::before,
+.quest .ephemeris h2::after {
+  content: "";
+  width: 1.7em;
+  height: 10px;
+  background:
+    linear-gradient(90deg, transparent, #edbb65) left center / calc(100% - 9px)
+      1px no-repeat,
+    linear-gradient(#ffcf7e, #ffcf7e) right center / 10px 10px no-repeat;
+  clip-path: polygon(
+    0 38%,
+    calc(100% - 9px) 38%,
+    calc(100% - 5px) 0,
+    100% 50%,
+    calc(100% - 5px) 100%,
+    calc(100% - 9px) 62%,
+    0 62%
+  );
+}
+.quest .ephemeris h2::after {
+  transform: scaleX(-1);
+}
+.quest .astrolabe {
+  position: relative;
+  width: min(100%, 53svh, 528px);
+  aspect-ratio: 1;
+  background: url("/images/observatory/dial.svg") center/contain no-repeat;
+  filter: drop-shadow(0 10px 18px #0604199e) drop-shadow(0 0 28px #9066eb45);
+}
+.quest .orbit {
+  position: absolute;
+  inset: 5%;
+  border: 1px dashed #efe0f234;
+  border-radius: 50%;
+  animation: sky-turn 90s linear infinite;
+}
+.quest .orbit.second {
+  inset: 23%;
+  animation: sky-turn 70s linear infinite reverse;
+  border: 0;
+}
+.quest .orbit i {
+  position: absolute;
+  left: 14.65%;
+  top: 14.65%;
+  width: 3.7%;
+  aspect-ratio: 1;
+  border: 1px solid #ffda90;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 30% 20%, white, #ffcb62 28%, #9d4521);
+  box-shadow: 0 0 12px #ffbc43;
+}
+.quest .orbit.second i {
+  left: 85.35%;
+  top: 85.35%;
+  background: #b5fcff;
+  border-color: #e6fcff;
+  box-shadow: 0 0 11px #60ebff;
+}
+@keyframes sky-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle-sky {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.quest .sky-date {
+  color: #ffe3a4;
+  font: clamp(17px, 1.48vw, 23px) / 1.4 var(--px);
+}
+.quest .sky-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #100e30a8;
+  border-block: 1px solid #d5a77952;
+  width: min(100%, 440px);
+  padding: 6px 0;
+  color: #ebe7ff;
+}
+.quest .sky-week button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px 0;
+  font: 19px/1.15 var(--px);
+}
+.quest .sky-week button span {
+  font: 13px/1.3 sans-serif;
+  opacity: 0.82;
+}
+.quest .sky-week [data-empty]:not([aria-pressed="true"]) {
+  color: #a09bbb;
+}
+.quest .sky-week [aria-pressed="true"] {
+  background: #ffdb8c;
+  color: #34213b;
+  box-shadow: inset 0 -3px #b97543;
+}
+.quest .sky-week button:hover:not([aria-pressed="true"]) {
+  background: #af91ff2e;
+}
+.quest .bulletin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(22px, 3.6vh, 40px) clamp(22px, 2.7vw, 46px) 12px;
+  background: linear-gradient(140deg, #201a46eb, #0e0c24f7 88%);
+  border: 1px solid #c1955f;
+  box-shadow:
+    0 0 0 4px #100924,
+    0 0 0 5px #a67852a6,
+    0 13px 40px #0503199e,
+    inset 0 0 52px #331f5f4d;
+}
+.quest .bulletin::before {
+  content: "";
+  inset: -6px;
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid #ffdc8f;
+  --cap: linear-gradient(#000 0 0) no-repeat;
+  mask:
+    var(--cap) top left/23px 23px,
+    var(--cap) top right/23px 23px,
+    var(--cap) bottom left/23px 23px,
+    var(--cap) bottom right/23px 23px;
+}
+.quest .bulletin header,
+.quest .sky-topics,
+.quest .sky-list small,
+.quest .sync {
+  display: flex;
+  align-items: center;
+}
+.quest .bulletin header {
+  justify-content: space-between;
+  gap: 6px;
+}
+.quest .bulletin h3 {
+  font-size: clamp(25px, 2.3vw, 35px);
+  line-height: 1.3;
+  color: #fff0c6;
+}
+.quest .sync {
+  gap: 7px;
+  color: #d0c5e3;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 7px 0;
+}
+.quest .sync:enabled:hover {
+  color: var(--gold);
+}
+.quest .sync:disabled svg {
+  animation: sky-turn 1.6s linear infinite;
+}
+.quest .sky-topics {
+  gap: clamp(16px, 2vw, 36px);
+  margin-top: 12px;
+  border-bottom: 1px solid #d9ad775e;
+}
+.quest .sky-topics button {
+  position: relative;
+  padding: 9px 0 14px;
+  display: flex;
+  gap: 0.48em;
+  align-items: baseline;
+  white-space: nowrap;
+  font: clamp(15px, 1.23vw, 19px) / 1.2 var(--px);
+  color: #ccc2e3;
+}
+.quest .sky-topics small {
+  font: 12px/1 sans-serif;
+  opacity: 0.82;
+}
+.quest .sky-topics [aria-pressed="true"],
+.quest .sky-topics button:hover {
+  color: #ffdc8b;
+}
+.quest .sky-topics [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 3px;
+  left: 0;
+  right: 0;
+  background: #ffda80;
+  box-shadow: 0 0 10px #ffbe644d;
+}
+.quest .sky-list {
+  margin: 0 -14px;
+  padding: 0 14px;
+  list-style: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #554675 transparent;
+}
+.quest .sky-list li + li {
+  border-top: 1px solid #a999cb2b;
+}
+.quest .sky-list a {
+  position: relative;
+  display: block;
+  padding: 17px 32px 18px 0;
+  color: #f8f4ff;
+  font-size: clamp(16px, 1.33vw, 20px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.quest .sky-list a::after {
+  content: "↗";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 19px/1 sans-serif;
+  color: #aea2cf;
+}
+.quest .sky-list a:hover,
+.quest .sky-list a:hover::after {
+  color: #ffdc8b;
+}
+.quest .sky-list a:focus-visible {
+  outline-offset: -1px;
+  outline-width: 1px;
+}
+.quest .sky-list small {
+  font: 14px/1.4 sans-serif;
+  font-variant-numeric: tabular-nums;
+  gap: 12px;
+  margin-bottom: 7px;
+  color: #c4bbd9;
+}
+.quest .sky-list small [data-topic] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #87dfff;
+}
+.quest .sky-list small [data-topic="模型"] {
+  color: #cfa6ff;
+}
+.quest .sky-list small [data-topic="智能体"] {
+  color: #82edd3;
+}
+.quest .sky-list small [data-topic="产业"] {
+  color: #ffc77b;
+}
+.quest .sky-list small [data-topic]::before {
+  content: "";
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 9px currentColor;
+}
+.quest .sky-empty {
+  margin: auto;
+  text-align: center;
+  color: #c9c3dd;
+}
+.quest .sky-empty button {
+  margin: 12px auto;
+  padding: 8px 12px;
+  color: #ffda80;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.quest .sky-notice {
+  color: #f9d391;
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+@media (max-width: 950px), (max-height: 610px) {
+  .quest [data-screen].observatory {
+    padding-inline: 3%;
+  }
+  .quest .sky-room {
+    gap: 22px;
+  }
+  .quest .sky-topics {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .quest .sky-topics button {
+    gap: 0.25em;
+  }
+  .quest .sky-week button {
+    font-size: 16px;
+  }
+  .quest .sky-week button span {
+    font-size: 12px;
+  }
+  .quest .ephemeris {
+    gap: 8px;
+  }
+  .quest .astrolabe {
+    width: min(96%, 45svh);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .quest [data-screen].observatory {
+    padding: var(--bar) 0 0;
+  }
+  .quest .sky-room {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+  .quest .ephemeris {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 0;
+    padding: 0 5%;
+    flex: none;
+  }
+  .quest .ephemeris h2 {
+    font-size: 32px;
+    align-self: end;
+    letter-spacing: 0.05em;
+  }
+  .quest .ephemeris h2::before {
+    display: none;
+  }
+  .quest .ephemeris h2::after {
+    transform: none;
+  }
+  .quest .astrolabe {
+    grid-area: 1/2/3/3;
+    width: clamp(84px, 13svh, 148px);
+  }
+  .quest .sky-date {
+    font-size: 16px;
+    align-self: start;
+  }
+  .quest .sky-week {
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .quest .sky-week button {
+    padding-block: 6px;
+  }
+  .quest .bulletin {
+    flex: 1;
+    border: 0;
+    border-top: 1px solid #c1955f;
+    box-shadow:
+      0 -3px #0b0621,
+      0 -4px #b4966999;
+    padding: 17px 5% 0;
+  }
+  .quest .bulletin::before {
+    display: none;
+  }
+  .quest .bulletin h3 {
+    font-size: 23px;
+  }
+  .quest .sky-topics {
+    margin-top: 4px;
+  }
+  .quest .sky-topics button {
+    padding: 8px 0 12px;
+  }
+  .quest .sky-list {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .quest .sky-list a {
+    padding-block: 14px;
+    padding-right: 22px;
+  }
+  .quest .sky-list small {
+    font-size: 13px;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .quest .sky-topics small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .quest .sky-topics small {
+    display: none;
+  }
+  .quest .sky-topics button {
+    padding-inline: 4px;
+  }
+  .quest .bulletin h3 {
+    font-size: 21px;
+  }
+}
+@media (max-height: 660px) and (max-width: 760px) {
+  .quest .ephemeris h2 {
+    font-size: 24px;
+  }
+  .quest .sky-date {
+    font-size: 14px;
+  }
+  .quest .astrolabe {
+    width: 64px;
+  }
+  .quest .bulletin {
+    padding-top: 10px;
+  }
+}
+@media (max-height: 490px) {
+  .quest[data-zone="observatory"] {
+    --bar: 48px;
+  }
+  .quest .sky-room {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 14px;
+  }
+  .quest .ephemeris {
+    display: flex;
+    padding: 0;
+    gap: 6px;
+  }
+  .quest .ephemeris h2 {
+    font-size: 23px;
+    align-self: center;
+  }
+  .quest .ephemeris h2::before,
+  .quest .ephemeris h2::after {
+    display: none;
+  }
+  .quest .sky-date {
+    font-size: 14px;
+    align-self: center;
+  }
+  .quest .astrolabe {
+    width: 38svh;
+  }
+  .quest .sky-week {
+    padding: 0;
+  }
+  .quest .sky-week button span {
+    font-size: 10px;
+  }
+  .quest .bulletin {
+    padding: 8px 15px 0;
+  }
+  .quest .bulletin h3 {
+    font-size: 21px;
+  }
+  .quest .sky-topics {
+    margin-top: 0;
+  }
+  .quest .sky-topics small {
+    display: none;
+  }
+  .quest .sky-topics button {
+    padding-block: 7px;
+  }
+  .quest .sky-list a {
+    font-size: 15px;
+    padding-block: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest .orbit,
+  .quest .star-field::before,
+  .quest .sync:disabled svg {
+    animation: none;
+  }
+}

@@ -25,3 +25,7 @@ package-lock.json
 # ignore .astro directory
 .astro
 node_modules
+
+# Live RSS index and local Python tests
+/public/observatory/news.json
+/scripts/observatory/__pycache__/

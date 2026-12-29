@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-220 -220 440 440">
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff7c2"/><stop offset=".3" stop-color="#fece7d"/>
+      <stop offset=".67" stop-color="#bb784b"/><stop offset=".9" stop-color="#fff0a7"/><stop offset="1" stop-color="#cf8648"/>
+    </linearGradient>
+    <radialGradient id="sky" cx=".42" cy=".3" r=".7">
+      <stop stop-color="#4743a7"/><stop offset=".5" stop-color="#272269"/><stop offset="1" stop-color="#100f3d"/>
+    </radialGradient>
+    <radialGradient id="glow"><stop stop-color="#fffad3"/><stop offset=".23" stop-color="#ffd488" stop-opacity=".55"/><stop offset="1" stop-color="#e58e4e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gem" cx=".35" cy=".25" r=".72"><stop stop-color="#e7ffff"/><stop offset=".2" stop-color="#93f9ff"/><stop offset=".66" stop-color="#7199ff"/><stop offset="1" stop-color="#322169"/></radialGradient>
+    <path id="star" d="M0 -11 2 -3 9 0 2 3 0 11 -2 3 -9 0 -2 -3Z"/>
+    <g id="ray">
+      <path d="M-7 -171 L0 -211 7 -171 0 -144Z" fill="#181342" stroke="#f0bd74" stroke-width="1.6"/>
+      <path d="M0 -208 V-154 L-5 -171Z" fill="url(#gold)"/>
+      <circle cy="-173" r="10" fill="#160f32" stroke="#fdda89" stroke-width="2"/>
+      <circle cy="-173" r="6.5" fill="url(#gem)"/>
+    </g>
+    <g id="quadrant" stroke="#eeb873">
+      <path d="M0 -148L0 -131M74 -128L65 -113M128 -74L113 -65M0 -171L0 -154M85 -147L78 -135M147 -85L135 -78" />
+      <g fill="none" stroke-opacity=".6" stroke-width=".9">
+        <path d="M0 -131L113 -65 113 65 M0 -131L92.6 -92.6 131 0M0 -131L65.5 -113.4 113.4 -65.5 131 0"/>
+        <path d="M0 -131L113 65M0 -131L131 0" stroke-opacity=".5"/>
+      </g>
+      <use xlink:href="#star" transform="rotate(15) translate(0 -160) scale(.61)"/>
+      <use xlink:href="#star" transform="rotate(45) translate(0 -161) scale(.81)"/>
+      <use xlink:href="#star" transform="rotate(75) translate(0 -160) scale(.61)"/>
+      <circle cy="-131" r="3"/><circle cx="65.5" cy="-113.4" r="3"/><circle cx="113.4" cy="-65.5" r="3"/>
+    </g>
+    <g id="constellation" fill="#fff4ce">
+      <path d="M-96 -16L-70 -59 -38 -99 -4 -91 24 -105 49 -76 80 -70 102 -32" stroke="#9cc2ff" stroke-width=".85" fill="none"/>
+      <circle cx="-96" cy="-16" r="2"/><circle cx="-70" cy="-59" r="3"/>
+      <circle cx="-38" cy="-99" r="2"/><circle cx="-4" cy="-91" r="1.8"/>
+      <circle cx="24" cy="-105" r="3"/><circle cx="49" cy="-76" r="2.4"/>
+      <circle cx="80" cy="-70" r="2"/><circle cx="102" cy="-32" r="3"/>
+      <use xlink:href="#star" transform="translate(-77 -36) scale(.55)"/>
+      <use xlink:href="#star" transform="translate(6 -74) scale(.45)"/>
+      <use xlink:href="#star" transform="translate(94 -50) scale(.66)"/>
+      <circle cx="-105" cy="-8" r="1.1"/><circle cx="-32" cy="-83" r="1.4"/>
+      <circle cx="-9" cy="-116" r="1.4"/><circle cx="46" cy="-95" r="1.5"/>
+      <circle cx="72" cy="-43" r="1.9"/><circle cx="86" cy="-6" r="1.35"/>
+    </g>
+  </defs>
+  <circle r="176" fill="#110d28" stroke="#94594b" stroke-width="6"/>
+  <circle r="174" fill="url(#sky)" stroke="url(#gold)" stroke-width="3"/>
+  <g fill="none">
+    <circle r="168" stroke="#f8ce80"/>
+    <circle r="153" stroke="#ca8954" stroke-width="2"/>
+    <circle r="149" stroke="#ffd384"/>
+    <circle r="141" stroke="#ffdb98" stroke-width="8" stroke-dasharray="1.3 4.605"/>
+    <circle r="131" stroke="#ffdb98"/>
+    <circle r="112" stroke="#cea3ff" stroke-dasharray="1 6"/>
+    <circle r="74" stroke="#ada2ff" opacity=".55"/>
+  </g>
+  <g fill="#ffde99">
+    <use xlink:href="#quadrant"/><use xlink:href="#quadrant" transform="rotate(90)"/>
+    <use xlink:href="#quadrant" transform="rotate(180)"/><use xlink:href="#quadrant" transform="rotate(270)"/>
+  </g>
+  <use xlink:href="#constellation"/><use xlink:href="#constellation" transform="rotate(180)"/>
+  <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(90)"/>
+  <use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(270)"/>
+  <ellipse rx="212" ry="61" transform="rotate(-29)" fill="none" stroke="#ffe3a5" stroke-width="1.2" opacity=".8"/>
+  <g transform="translate(167 -53) rotate(-27)">
+    <circle r="14" fill="url(#gem)" stroke="#e7ce94" stroke-width="1.5"/>
+    <path d="M-13 -4C-34 -2 -34 6 0 6S34 -2 13 -4" stroke="#ffe9a5" stroke-width="2.8" fill="none"/>
+  </g>
+  <circle cx="-174" cy="100" r="6" fill="url(#gold)"/>
+  <circle r="72" fill="url(#sky)"/>
+  <circle r="71" stroke="#9784ea" stroke-dasharray="1 4" fill="none"/>
+  <circle cx="-19" cy="18" r="88" fill="url(#glow)" opacity=".65"/>
+  <path fill="#cc7a45" d="M-10 -58A60 60 0 1 0 58 15A52 52 0 0 1 -10 -58"/>
+  <path fill="url(#gold)" stroke="#fff4bc" stroke-width="1.6" d="M-10 -58A58 58 0 1 0 58 15A52 52 0 0 1 -10 -58"/>
+  <path fill="#fff8d1" d="M-15 -54A56 56 0 0 0 -49 25Q-61 -22 -15 -54"/>
+  <circle cx="14" cy="-13" r="43" fill="url(#glow)"/>
+  <g transform="translate(14 -13)" fill="#ffe49c">
+    <use xlink:href="#star" transform="rotate(45) scale(1.65)"/>
+    <use xlink:href="#star" transform="scale(2.65)" fill="#fffbd2"/>
+    <use xlink:href="#star" transform="translate(29 -16) scale(.75)"/>
+    <use xlink:href="#star" transform="translate(-24 20) scale(.52)"/>
+  </g>
+</svg>
