@@ -15,19 +15,20 @@ export function tour(
   reduced: MediaQueryList,
   points: HTMLElement[],
   room: (i: number) => void,
-  change: (hall: boolean) => void,
+  change: (zone: "gate" | "tower" | "observatory") => void,
 ) {
   const get = <T extends HTMLElement = HTMLElement>(s: string) =>
     root.querySelector<T>(s)!;
   const atlas = get(".atlas"),
     gate = get(".landscape"),
     hall = get(".floor"),
+    upstairs = get(".observatory"),
     story = get(".chronicle");
   const canvas = get<HTMLCanvasElement>(".vault canvas"),
     vault = get(".vault");
   const stops = [...story.querySelectorAll<HTMLElement>(".memory")];
   const buttons = [...story.querySelectorAll<HTMLButtonElement>("[data-stop]")];
-  const end = stops.length + 1;
+  const hallPage = stops.length + 1;
   const flight: Flight = {
     progress: 0,
     scenes: stops.map((s) => s.dataset.scene!),
@@ -75,15 +76,17 @@ export function tour(
     });
   }
   canvas.addEventListener("webglcontextlost", fallback);
-  const track = chapterScroll(atlas, end, reduced, (progress) => {
+  const track = chapterScroll(atlas, hallPage + 1, reduced, (progress) => {
     const page =
-      progress < 0.48
-        ? 0
-        : progress >= end - 0.12
-          ? end
-          : Math.min(end - 1, Math.round(progress));
-    const isHall = page === end,
-      reading = page > 0 && !isHall;
+      progress >= hallPage + 0.64
+        ? hallPage + 1
+        : progress < 0.48
+          ? 0
+          : progress >= hallPage - 0.12
+            ? hallPage
+            : Math.min(hallPage - 1, Math.round(progress));
+    const isHall = page === hallPage,
+      reading = page > 0 && page < hallPage;
     if (progress > 0.005) load();
     flight.active = !failed && progress > 0.005;
     flight.progress = reduced.matches ? page : progress;
@@ -99,10 +102,24 @@ export function tour(
     gate.style.pointerEvents = page === 0 ? "" : "none";
     vault.style.opacity = String(clamp(mix * 1.4));
     if (!isHall) flight.enter = -1;
+    if (isHall) {
+      const visible = reduced.matches
+        ? 1
+        : clamp(1 - (progress - hallPage) * 3);
+      hall.style.opacity = String(visible);
+      hall.inert = visible < 0.25;
+    } else if (page > hallPage) {
+      upstairs.style.opacity = String(
+        reduced.matches ? 1 : clamp((progress - hallPage - 0.64) / 0.28),
+      );
+    }
     if (page !== chapter) {
+      if (chapter === hallPage) hover(-1);
+      drag = undefined;
       chapter = page;
       root.toggleAttribute("data-reading", reading);
       hall.hidden = !isHall;
+      upstairs.hidden = page !== hallPage + 1;
       story.hidden = !reading;
       stops.forEach((p, i) => (p.hidden = i + 1 !== page));
       buttons.forEach((b, i) =>
@@ -112,8 +129,9 @@ export function tour(
         story.dataset.page = String(page);
         get(".trail output").textContent = "0" + page + " / 0" + stops.length;
       }
-      change(isHall);
-      const hash = page === 0 ? "gate" : isHall ? "tower" : "chapter-" + page;
+      const zone = page > hallPage ? "observatory" : isHall ? "tower" : "gate";
+      change(zone);
+      const hash = reading ? "chapter-" + page : zone;
       if ((location.hash || page) && location.hash !== "#" + hash)
         history.replaceState(history.state, "", "#" + hash);
     }
@@ -122,7 +140,8 @@ export function tour(
       const fade = reduced.matches
         ? 1
         : clamp(
-            ((page === end - 1 && offset > 0 ? 0.87 : 0.5) - Math.abs(offset)) /
+            ((page === hallPage - 1 && offset > 0 ? 0.87 : 0.5) -
+              Math.abs(offset)) /
               0.23,
           );
       const panel = stops[page - 1];
@@ -184,7 +203,7 @@ export function tour(
     | { x: number; y: number; yaw: number; lift: number; id: number }
     | undefined;
   canvas.onpointerdown = (e) => {
-    if (chapter !== end || !e.isPrimary || e.button !== 0) return;
+    if (chapter < hallPage || !e.isPrimary || e.button !== 0) return;
     drag = {
       x: e.clientX,
       y: e.clientY,
@@ -196,9 +215,9 @@ export function tour(
     turned = false;
   };
   canvas.onpointermove = (e) => {
-    if (!world || chapter !== end) return;
+    if (!world || chapter < hallPage) return;
     if (!drag) {
-      hover(world.over(e.clientX, e.clientY));
+      if (chapter === hallPage) hover(world.over(e.clientX, e.clientY));
       return;
     }
     if (drag.id !== e.pointerId) return;
@@ -214,8 +233,9 @@ export function tour(
   canvas.onpointerup = (e) => {
     if (!drag || drag.id !== e.pointerId) return;
     drag = undefined;
-    const hit = world?.over(e.clientX, e.clientY) ?? -1;
-    if (!turned && hit !== -1) room(hit);
+    if (chapter !== hallPage || turned || hall.inert) return;
+    const hit = world?.over(e.clientX, e.clientY, true) ?? -1;
+    if (hit !== -1) room(hit);
   };
   canvas.onpointercancel = () => {
     drag = undefined;
@@ -231,7 +251,14 @@ export function tour(
       return;
     }
     const num = Number(/^chapter-([0-9]+)$/.exec(dest)?.[1] ?? 0);
-    const page = dest === "tower" ? end : num < end ? num : 0;
+    const page =
+      dest === "observatory"
+        ? hallPage + 1
+        : dest === "tower"
+          ? hallPage
+          : num < hallPage
+            ? num
+            : 0;
     chapter = -1;
     hover(-1);
     pan(0, 0);

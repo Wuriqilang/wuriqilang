@@ -597,7 +597,6 @@ export function buildHall(scene: T.Scene) {
       [3.06, -2.34, 0.78],
       [7.58, 3.55, 0],
       [8.41, 1.2, 0],
-      [7.97, -4.8, 1.15],
     ]) {
       pool(scene, side * x, y + 0.023, z, 2.34, 2.34);
       const lamp = group(fixed, x * side, y, z);

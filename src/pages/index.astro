@@ -56,7 +56,7 @@ const colors = destinations.map((d) => d.color);
     style={`--sky:${sky};--hall:${hall};--forge:${forge}`}
   >
     <div class="atlas" aria-label="滚动浏览塔主经历" tabindex="-1">
-      <div class="rail" style={`--stops:${chapters.length + 1}`}>
+      <div class="rail" style={`--stops:${chapters.length + 2}`}>
         <div class="stage">
           <div class="vault" aria-hidden="true"><canvas></canvas></div>
           <section class="landscape" data-screen="gate" aria-label="魔法塔外">
@@ -262,10 +262,10 @@ const colors = destinations.map((d) => d.color);
                 loading="lazy"
                 class="stone"
                 fetchpriority="low"
-                src="/images/pixel/rotunda.webp"
+                src="/images/observatory/rotunda.webp"
                 width="1536"
                 height="864"
-                alt="法师身后的书架围绕传送门，四件法器分列台阶两侧"
+                alt="大厅两侧的楼梯通往传送门上方的占星台，露台上架着望远镜"
                 decoding="async"
               />
               {
@@ -310,14 +310,14 @@ const colors = destinations.map((d) => d.color);
               <button type="button" data-pan="1" aria-label="向右看">›</button>
             </nav>
             <p class="directions">
-              点击法器进入房间 <em>◆</em>
+              点楼梯或下滑上二楼 <em>◆</em>
               <span>拖动环视大厅</span>
             </p>
           </section>
+          <Observatory />
         </div>
       </div>
     </div>
-    <Observatory />
     <section data-screen="forge" class="forge" hidden aria-label="炼金造物">
       <div class="cabinet">
         <img
@@ -550,31 +550,7 @@ const colors = destinations.map((d) => d.color);
       <nav>
         <a href="#tower" class="skip">进入大厅 →</a>
         <a href="#about" class="keeper">关于塔主</a>
-        <a
-          href="#observatory"
-          class="stargaze"
-          aria-label="占星台 · 每日 AI 讯息"
-          title="每日 AI 讯息"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            shape-rendering="crispEdges"
-          >
-            <path
-              fill="#c07845"
-              d="M9 3h2v6h3v2h5v3h-5v2h-3v6H8v-6H6v-2H1v-3h5V9h2z"></path>
-            <path
-              fill="#ffda7b"
-              d="M9 2h2v5h2v2h2v2h5v2h-5v2h-2v2h-2v4H9v-4H7v-2H5v-2H0v-2h5V9h2V7h2z"
-            ></path>
-            <path
-              fill="#fff9d2"
-              d="M9 7h2v3h2v3h-2v3H9v-3H7v-3h2zM20 1h1v2h2v1h-2v2h-1V4h-2V3h2zM19 18h2v2h-2z"
-            ></path>
-          </svg>
-          占星台<small>AI 日报</small>
-        </a>
+
         <button
           class="sound"
           aria-label="开启音效"

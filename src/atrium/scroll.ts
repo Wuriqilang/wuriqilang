@@ -30,7 +30,7 @@ export function chapterScroll(
     // changes and cap a dropped frame so a slow GPU cannot skip the approach.
     const dt = Math.min(0.064, Math.max(0, (now - last) / 1000));
     last = now;
-    const omega = 9;
+    const omega = Math.max(position, target) > end - 1 ? 5.6 : 9;
     const offset = position - target,
       decay = Math.exp(-omega * dt);
     const drift = (speed + omega * offset) * dt;

@@ -1,5 +1,6 @@
 import * as T from "three";
 import { buildHall, stations } from "./architecture";
+import { balcony, buildLoft, telescope } from "./loft";
 import type { Flight } from "./tour";
 
 export function mount(
@@ -18,12 +19,14 @@ export function mount(
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.01;
   const advance = buildHall(scene);
+  const loft = buildLoft(scene);
   const ray = new T.Raycaster(),
     mouse = new T.Vector2(),
     tmp = new T.Vector3();
   const anchors = stations.map(
     ([x, y, z], i) => new T.Vector3(x, y - 0.12, z + (i === 4 ? 2.06 : 1.42)),
   );
+  anchors.push(balcony);
   const hits = stations.map(
     ([x, y, z], i) =>
       new T.Sphere(
@@ -32,14 +35,22 @@ export function mount(
       ),
   );
   const mix = T.MathUtils.lerp;
-  function over(x: number, y: number) {
+  let stairSide = 1;
+  function over(x: number, y: number, select = false) {
     const rect = canvas.getBoundingClientRect();
     mouse.set(
       ((x - rect.left) / rect.width) * 2 - 1,
       1 - ((y - rect.top) / rect.height) * 2,
     );
     ray.setFromCamera(mouse, camera);
-    return hits.findIndex((s) => ray.ray.intersectsSphere(s));
+    const room = hits.findIndex((s) => ray.ray.intersectsSphere(s));
+    if (room !== -1) return room;
+    const target = loft.hit(ray.ray);
+    if (!target) return -1;
+    // Use the chosen stair on both legs, even if the visitor reverses mid-flight.
+    if (select && Math.abs(target.center.x) > 2.6)
+      stairSide = Math.sign(target.center.x);
+    return stations.length;
   }
   let width = 0,
     height = 0,
@@ -49,7 +60,7 @@ export function mount(
     yaw = 0,
     lift = 0,
     zoom = 0;
-  const end = flight.scenes.length + 1;
+  const hallPage = flight.scenes.length + 1;
   const subject: Record<string, number> = {
     globe: 2,
     flask: 0,
@@ -58,21 +69,47 @@ export function mount(
     portal: 4,
   };
   function pose(page: number, mobile: boolean, aspect: number) {
-    if (page === 0 || page === end) {
-      const distance = mobile ? 13.8 : Math.max(13.35, 4.5 + 15.5 / aspect);
+    if (page === hallPage + 1) {
+      // The reading desk occupies the right half in landscape and sits below the lens in portrait.
+      const portrait = height > 490 && (width <= 760 || aspect <= 0.8);
+      const short = height <= 490;
+      // Reserve enough horizontal room for both ends of the tube during its sweep.
+      const span = short ? 8.66 : 7.8;
+      const distance = portrait
+        ? 12.6
+        : Math.min(13, Math.max(9.68, span / (0.404 * aspect)));
+      const angle = 0.14 + yaw * 0.68;
+      const fov = (halfWidth: number) =>
+        (Math.atan(halfWidth / (aspect * distance)) * 360) / Math.PI;
+      return [
+        Math.sin(angle) * distance,
+        telescope.y + 1.22 + lift * 0.46,
+        telescope.z + Math.cos(angle) * distance,
+        0,
+        telescope.y - 0.18,
+        telescope.z,
+        portrait ? 0 : short ? 0.322 : 0.287,
+        portrait ? 0.284 : 0.069,
+        portrait
+          ? Math.max(height < 680 ? 65 : 55, fov(3.54))
+          : Math.max(44, fov(span)),
+      ];
+    }
+    if (page === 0 || page === hallPage) {
+      const distance = mobile ? 14.65 : Math.max(14.6, 5.2 + 15 / aspect);
       const a = page === 0 ? -0.12 : yaw;
       const fov = mobile
-        ? Math.max(59, (Math.atan(7.68 / (aspect * distance)) * 360) / Math.PI)
-        : 47;
+        ? Math.max(57, (Math.atan(7.51 / (aspect * distance)) * 360) / Math.PI)
+        : 56;
       return [
         Math.sin(a) * distance,
-        (mobile ? 11.2 : 7.67) + lift,
+        (mobile ? 8.85 : 8.35) + lift,
         Math.cos(a) * distance,
         0,
-        2.17,
+        mobile ? 4.05 : 3.81,
         -1.9,
         0,
-        mobile ? 0.019 : 0,
+        0,
         fov,
       ];
     }
@@ -116,15 +153,22 @@ export function mount(
     lift = mix(lift, flight.lift, r);
     zoom = mix(zoom, flight.enter === -1 ? 0 : 1, r);
     const travel = flight.progress;
-    const start = Math.min(end - 1, Math.floor(travel)),
+    const start = Math.min(hallPage, Math.floor(travel)),
       t = travel - start;
     const a = pose(start, mobile, aspect),
       b = pose(start + 1, mobile, aspect);
     // A shallow arc clears the plinths when crossing between alcoves.
     const p = a.map((v, j) => mix(v, b[j], t));
     const bow = Math.sin(t * Math.PI) ** 2;
-    p[1] += bow * 0.89;
-    p[2] += bow * 1.15;
+    if (start === hallPage) {
+      p[0] += stairSide * bow * 4.4;
+      p[1] += bow * 1.38;
+      p[2] -= bow * 2.6;
+      p[3] += stairSide * bow * 1.8;
+    } else {
+      p[1] += bow * 0.89;
+      p[2] += bow * 1.15;
+    }
     p[0] += Math.sin(travel * Math.PI * 2) * 0.32;
     if (flight.enter >= 0) {
       const [x, y, z] = stations[flight.enter];
@@ -148,7 +192,7 @@ export function mount(
     camera.position.set(p[0], p[1], p[2]);
     camera.lookAt(p[3], p[4], p[5]);
     camera.updateMatrixWorld();
-    if (flight.progress > end - 0.5) {
+    if (travel > hallPage - 0.5 && travel < hallPage + 0.45) {
       // Reserve the bottom row for the compass and keep labels inside the glass.
       const edge = Math.max(
         0.085,
@@ -177,6 +221,7 @@ export function mount(
     last = now;
     compose(dt);
     advance(flight.still ? 0 : dt, flight.hover, zoom);
+    loft.update(flight.still ? 0 : dt, flight.hover === stations.length);
     renderer.render(scene, camera);
     if (first) {
       first = false;

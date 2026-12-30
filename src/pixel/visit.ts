@@ -15,7 +15,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const relic = $<HTMLDialogElement>(".relic");
 const mail = $<HTMLDialogElement>(".mail");
 const observatory = mountObservatory($(".observatory"));
-let observatoryParent = "tower";
 let zone = "gate",
   chosen = 4,
   busy = false,
@@ -91,27 +90,42 @@ mail.onclick = (e) => {
   )
     mail.close();
 };
-const journey = tour(root, reduced, points, walk, (inHall) => {
+const journey = tour(root, reduced, points, walk, (place) => {
   if (busy) {
     busy = false;
     root.removeAttribute("data-transit");
     points.forEach((p) => p.classList.remove("chosen"));
   }
-  zone = inHall ? "tower" : "gate";
+  zone = place;
   root.dataset.zone = zone;
-  $(".where").textContent = inHall ? "塔内大厅" : "";
-  document.title = (inHall ? "塔内大厅 · " : "") + "乌日其浪的魔法塔";
-  if (inHall) {
-    back.href = "#gate";
-    $("a.escape span").textContent = "回到塔外";
-  }
+  observatory.setActive(zone === "observatory");
+  const upstairs = zone === "observatory";
+  const title = upstairs
+    ? "二楼·占星台"
+    : zone === "tower"
+      ? "一楼·塔内大厅"
+      : "";
+  $(".where").textContent = title;
+  document.title = (title ? title + " · " : "") + "乌日其浪的魔法塔";
+  back.href = upstairs ? "#tower" : "#gate";
+  $("a.escape span").textContent = upstairs ? "下到一楼" : "回到塔外";
+});
+back.addEventListener("click", (e) => {
+  if (
+    zone !== "observatory" ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  e.preventDefault();
+  journey.jump(journey.at() - 1);
 });
 function screen() {
   const dest = location.hash.slice(1);
   const previous = zone;
   zone = screens.some((s) => s.dataset.screen === dest) ? dest : "gate";
-  if (zone === "observatory" && previous !== zone)
-    observatoryParent = previous === "gate" && !journey.at() ? "gate" : "tower";
   if (zone === "about" && previous !== "about")
     returnZone =
       previous === "gate" && journey.at() > 0
@@ -125,13 +139,7 @@ function screen() {
   screens.forEach((s) => (s.hidden = s.dataset.screen !== zone));
   observatory.setActive(zone === "observatory");
   const parent =
-    zone === "observatory"
-      ? observatoryParent
-      : zone === "about"
-        ? returnZone
-        : zone === "tower"
-          ? "gate"
-          : "tower";
+    zone === "about" ? returnZone : zone === "tower" ? "gate" : "tower";
   back.href = "#" + parent;
   $("a.escape span").textContent = parent.startsWith("chapter-")
     ? "继续阅读"
@@ -145,7 +153,6 @@ function screen() {
     (
       {
         gate: "",
-        observatory: "占星台 · 每日 AI 讯息",
         about: "关于塔主",
         tower: "塔内大厅",
       } as Record<string, string>
@@ -160,7 +167,10 @@ function screen() {
     chosen = old >= 0 ? old : 4;
     points.forEach((p) => p.classList.remove("chosen"));
   }
-  journey.sync(dest, zone === "gate" || zone === "tower");
+  journey.sync(
+    dest,
+    zone === "gate" || zone === "tower" || zone === "observatory",
+  );
   document.body.scrollTop = 0;
   if (!reduced.matches && zone !== previous) {
     active.animate(
@@ -185,9 +195,13 @@ function arrive(id: string) {
 }
 async function walk(index: number) {
   if (busy || zone !== "tower") return;
-  busy = true;
   chosen = index;
   const { key } = destinations[index];
+  if (key === "observatory") {
+    journey.jump(journey.at() + 1);
+    return;
+  }
+  busy = true;
   points.forEach((p, i) => p.classList.toggle("chosen", i === index));
   play(index === 4 ? [392, 523, 659, 784, 1047] : [523, 784]);
   if (!reduced.matches && journey.enter(index)) {
@@ -279,7 +293,21 @@ window.addEventListener("keydown", (e) => {
     $(".enter").click();
     return;
   }
+  if (
+    zone === "observatory" &&
+    e.key === "PageUp" &&
+    !(e.target as Element).closest(".bulletin")
+  ) {
+    e.preventDefault();
+    back.click();
+    return;
+  }
   if (zone !== "tower") return;
+  if (e.key === "PageDown") {
+    e.preventDefault();
+    journey.jump(journey.at() + 1);
+    return;
+  }
   if (e.key === "PageUp") {
     e.preventDefault();
     journey.jump(journey.at() - 1);
@@ -306,7 +334,8 @@ window.addEventListener("keydown", (e) => {
       [3, 0, 4, 0],
       [4, 3, 0, 3],
       [4, 2, 1, 2],
-      [0, 1, 3, 2],
+      [5, 1, 3, 2],
+      [4, 1, 4, 0],
     ][chosen][move];
     points[chosen].focus({ preventScroll: true });
   } else if (e.key === "Enter" && !(e.target as Element).closest("button,a")) {

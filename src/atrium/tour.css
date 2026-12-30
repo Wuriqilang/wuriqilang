@@ -43,7 +43,7 @@
 .quest .stage .vault {
   background:
     linear-gradient(#0b073d85, #27113384),
-    url(/images/pixel/rotunda.webp) center/cover;
+    url(/images/observatory/rotunda.webp) center/cover;
   opacity: 0;
 }
 .quest[data-3d] .stage .vault {
@@ -542,5 +542,36 @@
   }
   .quest .memory .stamp {
     font-size: 13px;
+  }
+}
+
+.quest .small-map a:last-child {
+  grid-column: auto;
+  flex-direction: column;
+  gap: 0;
+}
+.quest[data-3d] .point-observatory span {
+  display: flex;
+  padding: 0.24em 1.12em;
+  gap: 0.6em;
+  align-items: center;
+  border: 0;
+  background: linear-gradient(#413050, #17152f);
+  border-block: 2px solid #d6a36a;
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+}
+.quest[data-3d] .point-observatory b {
+  letter-spacing: 0;
+}
+.quest[data-3d] .point-observatory:is(:hover, :focus-visible, .lit) span {
+  background: linear-gradient(#634271, #30225b);
+}
+.quest[data-3d] .point-observatory small {
+  margin: 0;
+}
+@media (max-height: 565px), (max-aspect-ratio: 1.07) {
+  .quest[data-3d] .point-observatory span {
+    padding: 3px 12px;
   }
 }
