@@ -34,7 +34,7 @@ const featured = new Set([
   "prompt-engineering",
 ]);
 const picks = books.filter(({ id }) => featured.has(id));
-const categories = [...new Set(tools.map(([c]) => c))];
+const categories = [...new Set(tools.map((tool) => tool.group))];
 const [sky, hall, forge] = await Promise.all(
   ["exterior", "atrium", "forge"].map((name) =>
     pixelPreview("public/images/pixel/" + name + ".webp"),
@@ -380,7 +380,7 @@ const colors = destinations.map((d) => d.color);
                 {
                   [
                     "写下要解决的问题，带一条咒语回去试试。",
-                    "按手头的任务，挑一件趁手的 AI 工具。",
+                    "我的工具收藏夹。小到打印一张网格纸，大到给整座魔法塔布光，按用途找就行。",
                     "项目手记、编程笔记和学习记录。",
                     biography.lead,
                   ][j]
@@ -451,29 +451,57 @@ const colors = destinations.map((d) => d.color);
               )}
               {zone === "tools" && (
                 <>
-                  <nav class="tabs" aria-label="AI 工具类别">
+                  <nav class="tabs" aria-label="工具分类">
                     {["全部", ...categories].map((c, i) => (
                       <button data-filter={c} aria-pressed={String(i === 0)}>
                         {c}
                       </button>
                     ))}
                   </nav>
+                  <div class="tool-search">
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M3 1h6v1h2v2h1v5h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H3v-1H2v-1H1V3h1V2h1zM4 3v1H3v5h1v1h4V9h1V8h1V5H9V4H8V3z"
+                      />
+                    </svg>
+                    <input
+                      id="find-tool"
+                      type="search"
+                      placeholder="搜名称或用途，如打印、取色"
+                      aria-label="搜索工具名称或用途"
+                    />
+                    <output for="find-tool">{tools.length} 件</output>
+                  </div>
                   <div class="scroll">
-                    {tools.map(([c, n, url, d]) => (
+                    {tools.map(({ group, name, url, desc, task, tags }) => (
                       <a
-                        class="resource"
-                        data-group={c}
+                        class="resource tool"
+                        data-group={group}
+                        data-tags={
+                          group + " " + tags + " " + new URL(url).hostname
+                        }
                         href={url}
                         rel="noopener noreferrer"
                         target="_blank"
                       >
-                        <b>
-                          {n}
-                          <small>{c}</small>
-                        </b>
-                        <p>{d}</p>
+                        <b>{name}</b>
+                        <small>{task}</small>
+                        <p>{desc}</p>
                       </a>
                     ))}
+                    <p class="none" hidden>
+                      没找到合适的工具。
+                      <button type="button" class="side-link" data-clear-tools>
+                        查看全部
+                      </button>
+                    </p>
                   </div>
                 </>
               )}

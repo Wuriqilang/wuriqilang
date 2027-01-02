@@ -353,17 +353,22 @@ for (const room of all(".wing")) {
     room.querySelectorAll<HTMLElement>("[data-group]"),
   );
   const input = room.querySelector<HTMLInputElement>("input");
+  const empty = room.querySelector<HTMLElement>(".none");
+  const count = room.querySelector("output");
   const filter = () => {
     const choice = tabs.find((b) => b.getAttribute("aria-pressed") === "true")!
       .dataset.filter;
     const query = input?.value.toLowerCase().trim() ?? "";
+    let shown = 0;
     for (const a of entries) {
       const match = (a.textContent + " " + (a.dataset.tags || ""))
         .toLowerCase()
         .includes(query);
       a.hidden = !(match && (choice === "全部" || choice === a.dataset.group));
+      if (!a.hidden) shown++;
     }
-    if (input) $(".none").hidden = entries.some((a) => !a.hidden);
+    if (empty) empty.hidden = shown > 0;
+    if (count) count.textContent = shown + " 件";
     room.querySelector(".scroll")!.scrollTop = 0;
   };
   tabs.forEach(
@@ -374,7 +379,14 @@ for (const room of all(".wing")) {
         play([587]);
       }),
   );
-  if (input) input.oninput = filter;
+  if (input) {
+    input.oninput = filter;
+    room.querySelector("[data-clear-tools]")?.addEventListener("click", () => {
+      input.value = "";
+      tabs[0].click();
+      input.focus({ preventScroll: true });
+    });
+  }
 }
 for (const [i, entry] of all(".spell").entries()) {
   const box = entry.querySelector("textarea")!;

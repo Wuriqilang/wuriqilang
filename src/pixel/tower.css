@@ -1062,3 +1062,134 @@
     transition: none !important;
   }
 }
+
+.quest [data-screen="tools"] .tabs {
+  flex-wrap: nowrap;
+  gap: clamp(4px, 0.7vw, 10px);
+  margin: 0 5% 12px;
+  padding: 0;
+  border: 0;
+}
+.quest [data-screen="tools"] .tabs button {
+  flex: 1;
+  padding: 7px 0;
+  white-space: nowrap;
+}
+.quest .tool-search {
+  margin: 0 5% 4px;
+  background: #0d0c24;
+  border: 1px solid #595380;
+  display: flex;
+  gap: 10px;
+  padding: 0 12px;
+  align-items: center;
+  color: var(--tint);
+}
+.quest .tool-search:focus-within {
+  border-color: var(--gold);
+}
+.quest .tool-search input {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  padding: 9px 0;
+  color: #fff4e3;
+  color-scheme: dark;
+}
+.quest .tool-search input::placeholder {
+  color: #aaa6c5;
+}
+.quest .tool-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.quest .tool-search output {
+  color: #c6bfe0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.quest .tool {
+  --ink-color: #a9ebff;
+  padding-block: 15px;
+}
+.quest .tool[data-group="日常"] {
+  --ink-color: #ffda8e;
+}
+.quest .tool[data-group="设计"] {
+  --ink-color: #ffaecd;
+}
+.quest .tool[data-group="开发"] {
+  --ink-color: #abedb6;
+}
+.quest .tool[data-group="AI"] {
+  --ink-color: #cbb3ff;
+}
+.quest .tool small {
+  display: inline-block;
+  color: var(--ink-color);
+  margin: 0 0 0 0.7em;
+  font-size: 13px;
+}
+.quest .tool:after {
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-color);
+}
+.quest .tool:is(:hover, :focus-visible) b {
+  color: var(--ink-color);
+}
+@media (max-width: 580px) {
+  .quest .tool-search {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .quest .tool-search input::placeholder {
+    font-size: 13px;
+  }
+  .quest .tool-search output {
+    font-size: 12px;
+  }
+  .quest .tool {
+    padding: 12px 23px 12px 0;
+  }
+  .quest .tool:after {
+    top: 12px;
+    right: 0;
+    transform: none;
+    line-height: 1.3;
+  }
+  .quest .tool p {
+    font-size: 14px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .quest [data-screen="tools"] .folio {
+    min-height: 0;
+    grid-template-columns: 26% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100svh - var(--bar) - 28px);
+  }
+  .quest [data-screen="tools"] aside {
+    height: auto;
+    padding: 0;
+    flex-direction: column;
+    border-bottom: 0;
+  }
+  .quest [data-screen="tools"] .vista {
+    width: 100%;
+    height: 60%;
+  }
+  .quest [data-screen="tools"] aside p,
+  .quest [data-screen="tools"] .crest {
+    display: none;
+  }
+  .quest [data-screen="tools"] h2 {
+    font-size: 21px;
+  }
+  .quest [data-screen="tools"] .reading-room {
+    padding: 10px 0 0;
+  }
+}
